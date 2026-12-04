@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraFormer Geological Registry — real specimens, real owners</title>
+<meta name="description" content="Every real mineral specimen sold through Merlin's Mineral & Gem Shop on TerraFormer.Online: photos, locality, provenance, owner, and the royalties its in-game resource has earned.">
+<link rel="icon" href="images/brand/energy-coin-32.webp">
+<script src="terramine-config.js"></script>
+<!-- 🏛️ Public registry for Merlin's Mineral & Gem Shop (Ryan 2026-10-20). specimen.html?id=TFM-LSA-MN-000127 → certificate;
+     no id → the archive. Data: game-api GET /shop/specimens?status=registry|shop, GET /shop/specimen?id= (public — no addresses or emails). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 20% -10%, #2a1d3d, transparent), #0b0a10; color: #eee; font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  a { color: #ffd86b; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,216,107,.25); background: rgba(0,0,0,.35); position: sticky; top: 0; backdrop-filter: blur(6px); z-index: 3; }
+  header img { width: 44px; height: 44px; border-radius: 50%; }
+  header h1 { margin: 0; font-size: 18px; color: #ffd86b; letter-spacing: .4px; }
+  header .sp { flex: 1; }
+  header a.btn { text-decoration: none; padding: 7px 12px; border: 1px solid rgba(255,216,107,.4); border-radius: 10px; font-weight: 700; font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 18px calc(60px + env(safe-area-inset-bottom)); }
+  header a.btn, .panel a { min-height: 40px; display: inline-flex; align-items: center; }
+  @media (max-width: 600px) { header { flex-wrap: wrap; } header h1 { font-size: 15px; } main { padding: 12px 12px calc(70px + env(safe-area-inset-bottom)); } }
+  .intro { color: #cbbd9c; font-size: 14px; max-width: 760px; }
+  .tabs { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+  .tabs button { padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,216,107,.3); background: rgba(255,255,255,.04); color: #eee; font-weight: 700; cursor: pointer; }
+  .tabs button.on { background: rgba(255,216,107,.16); border-color: #ffd86b; color: #ffd86b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; overflow: hidden; background: #110f18; text-decoration: none; color: inherit; display: block; }
+  .card .ph { aspect-ratio: 4/3; background: #191523 center/cover no-repeat; }
+  .card .b { padding: 10px 12px; }
+  .card .n { font-weight: 800; color: #fff; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #cbbd9c; }
+  .m { font-size: 12.5px; color: #aaa; }
+  .cert { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .cert { grid-template-columns: 1fr; } }
+  .big { width: 100%; border-radius: 14px; background: #000; max-height: 70vh; object-fit: contain; }
+  .gal { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; }
+  .gal img { height: 70px; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+  .gal img.on { border-color: #ffd86b; }
+  .panel { border: 1px solid rgba(255,216,107,.3); border-radius: 14px; padding: 14px 16px; background: rgba(255,255,255,.03); margin-bottom: 14px; }
+  .panel h2 { margin: 0 0 6px; font-size: 22px; color: #ffd86b; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+  td:first-child { color: #aaa; width: 40%; }
+  .seal { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #ffd86b; color: #ffd86b; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 12px; letter-spacing: .5px; }
+  .hist li { margin: 4px 0; font-size: 13.5px; }
+  .empty { text-align: center; color: #999; padding: 40px 10px; }
+  .royal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .royal div { background: rgba(255,255,255,.04); border-radius: 10px; padding: 8px 4px; }
+  .royal b { display: block; font-size: 18px; color: #7cff9b; }
+  .royal span { font-size: 11px; color: #aaa; }
+</style>
+</head>
+<body>
+<header>
+  <img src="images/brand/energy-coin-64.webp" alt="">
+  <h1>🏛️ TerraFormer Geological Registry</h1>
+  <span class="sp"></span>
+  <a class="btn" href="./specimen.html">Archive</a>
+  <a class="btn" href="./index.html" target="_top">Play TerraFormer</a>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<script>
+(function () {
+  'use strict';
+  var rc = window.RUNTIME_CONFIG || {}, API = (rc.GAME_API || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api').replace(/\/$/, '');
+  var M = document.getElementById('main');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function usd(n) { return n ? '$' + Number(n).toFixed(2) : '—'; }
+  function day(s) { return s ? new Date(s).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '—'; }
+  function get(p) { return fetch(API + p, { headers: { apikey: rc.SUPABASE_ANON_KEY || '' } }).then(function (r) { return r.json(); }).then(function (j) { if (!j || j.ok === false) throw new Error((j && j.error) || 'Not found'); return j; }); }
+  var id = new URLSearchParams(location.search).get('id');
+  var view = new URLSearchParams(location.search).get('view');
+  if (id) cert(id); else archive(view === 'shop' ? 'shop' : 'registry');
+
+  function archive(st) {
+    M.innerHTML = '<p class="intro">Every specimen here is a <b>real mineral or gemstone</b> from the TerraFormer collection. When someone buys one in <b>Merlin\'s Mineral &amp; Gem Shop</b>, it ships to them with a printed ID tag, they get a permanent one-of-one Specimen Card, '
+      + 'and the specimen becomes a new mineable resource in the game near where it was really found. Its owner earns a royalty every time it\'s mined, traded or cut — forever. This registry is the public record.</p>'
+      + '<div class="tabs"><button data-s="registry">📜 Owned specimens</button><button data-s="shop">🛍️ For sale now</button></div><div id="list"><div class="empty">Loading…</div></div>';
+    M.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === st); b.onclick = function () { archive(b.dataset.s); }; });
+    get('/shop/specimens?status=' + st).then(function (j) {
+      var L = j.specimens || [], box = document.getElementById('list');
+      if (!L.length) { box.innerHTML = '<div class="empty">' + (st === 'shop' ? 'Nothing is for sale right now — new specimens are added regularly.' : 'No specimens have been claimed yet. The first buyer becomes the Original Discoverer of a brand-new resource.') + '</div>'; return; }
+      box.innerHTML = '<div class="grid">' + L.map(function (s) {
+        return '<a class="card" href="?id=' + encodeURIComponent(s.id) + '"><div class="ph" style="background-image:url(\'' + esc((s.photos || {}).front || '') + '\')"></div><div class="b"><div class="n">' + esc(s.name) + '</div><div class="mono">' + esc(s.id) + '</div>'
+          + '<div class="m">📍 ' + esc(s.locality || '') + '</div>' + (s.owner ? '<div class="m">🪪 ' + esc(s.owner.name) + ' · 💰 ' + Number(s.royalties.gold || 0).toLocaleString() + ' gold royalties</div>' : '<div class="m">' + (s.mode === 'auction' ? '🔨 Auction' : '🛒 ' + usd(s.priceUsd)) + '</div>') + '</div></a>';
+      }).join('') + '</div>';
+    }).catch(function (e) { document.getElementById('list').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+  }
+
+  function cert(id) {
+    get('/shop/specimen?id=' + encodeURIComponent(id)).then(function (j) {
+      var s = j.specimen, P = s.photos || {}, R = s.royalties || {};
+      document.title = s.name + ' · ' + s.id + ' — TerraFormer Geological Registry';
+      var slots = [['front', 'Front'], ['back', 'Back'], ['scale', 'With scale'], ['uv', 'Under UV light'], ['extra1', 'Detail'], ['extra2', 'Detail'], ['extra3', 'Detail']].filter(function (x) { return P[x[0]]; });
+      M.innerHTML = '<div class="cert"><div>' + (slots.length ? '<img class="big" id="big" src="' + esc(P[slots[0][0]]) + '" alt="' + esc(s.name) + '"><div class="gal">' + slots.map(function (x, i) { return '<img src="' + esc(P[x[0]]) + '" data-src="' + esc(P[x[0]]) + '" title="' + x[1] + '" alt="' + x[1] + '" class="' + (i ? '' : 'on') + '">'; }).join('') + '</div>' : '')
+        + (s.description ? '<div class="panel" style="margin-top:14px"><b>About this specimen</b><p style="margin:6px 0 0;color:#ddd">' + esc(s.description) + '</p></div>' : '')
+        + (s.provenance ? '<div class="panel"><b>Provenance</b><p style="margin:6px 0 0;color:#ddd">' + esc(s.provenance) + '</p></div>' : '') + '</div>'
+        + '<div><div class="panel"><span class="seal">✔ CERTIFIED GEOLOGICAL SPECIMEN · ONE OF ONE</span><h2 style="margin-top:10px">' + esc(s.name) + '</h2>'
+        + '<div class="mono" style="font-size:14px">Mineral ID <b style="color:#fff">' + esc(s.id) + '</b> · NFT card <b style="color:#fff">' + esc(s.cardId) + '</b></div>'
+        + '<table style="margin-top:10px">' + [['Species', s.species + (s.variety ? ' (' + s.variety + ')' : '')], ['Locality', s.locality], ['Region', [s.region, s.country].filter(Boolean).join(', ')], ['Weight', s.weightG ? s.weightG + ' g' : ''], ['Size', s.sizeMm ? s.sizeMm + ' mm' : ''],
+          ['Rarity', String(s.rarity || '').replace('_', ' ')], ['Catalogued', day(s.createdAt)], ['Status', s.owner ? 'Owned' : s.status === 'live' ? (s.mode === 'auction' ? 'In auction' : 'For sale · ' + usd(s.priceUsd)) : s.status],
+          ['Owner', s.owner ? s.owner.name + ' (since ' + day(s.owner.since) + ')' : '—'], ['Royalty share', s.royaltyPct + '% of every in-game mine, trade and cut']]
+          .filter(function (r) { return r[1]; }).map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table></div>'
+        + (s.owner ? '<div class="panel"><b>💰 Royalties earned by this specimen</b><div class="royal" style="margin-top:8px"><div><b>' + Number(R.gold || 0).toLocaleString() + '</b><span>gold</span></div><div><b>' + (R.mined || 0) + '</b><span>times mined</span></div><div><b>' + (R.traded || 0) + '</b><span>trades</span></div><div><b>' + (R.crafted || 0) + '</b><span>gems cut</span></div></div>'
+          + (R.tm ? '<div class="m" style="margin-top:6px">+ ' + R.tm + ' ⚡ ARAYA Energy from Energy trades</div>' : '') + '</div>' : '')
+        + '<div class="panel"><b>🗺️ In the game</b><p class="m" style="margin:6px 0">' + (s.owner ? 'This specimen is a <b>master deposit</b>: players mining, panning or prospecting within ~25 km of its locality can find "' + esc(s.name) + '" (worth ' + Number(s.goldValue || 0).toLocaleString() + ' gold), and its owner earns from every find.' : 'Once bought, this specimen becomes a master deposit near its locality in the game.') + '</p>'
+        + (s.lat != null ? '<a class="btn" href="./index.html?lat=' + s.lat + '&lng=' + s.lng + '&z=11&spec=' + encodeURIComponent(s.id) + '" target="_top" style="font-weight:800;text-decoration:none;padding:8px 14px;border:1px solid rgba(255,216,107,.45);border-radius:10px;min-height:40px;display:inline-flex;align-items:center">🗺️ Show it on the TerraFormer map</a>' : '') + '</div>'
+        + ((s.history || []).length ? '<div class="panel"><b>📜 History</b><ul class="hist">' + s.history.map(function (h) { return '<li><span class="m">' + day(h.at) + '</span> — ' + esc(h.event) + (h.who ? ' · ' + esc(h.who) : '') + '</li>'; }).join('') + '</ul></div>' : '')
+        + (!s.owner && s.status === 'live' ? '<div class="panel"><b>🛒 Want it?</b><p class="m" style="margin:6px 0">Browsing is free. To bid or buy, sign in (or create a free account) and open <b>Market → 🏛️ Real Specimens</b>. Pay with PayPal or ⚡ ARAYA Energy — the stone is shipped to you, and you get its one-of-one card plus royalties every time it\'s mined, traded or cut in the game.</p><a href="./index.html" target="_top" style="font-weight:800">🔑 Sign in / create an account →</a></div>' : '')
+        + '</div></div>';
+      M.querySelectorAll('.gal img').forEach(function (im) { im.onclick = function () { M.querySelectorAll('.gal img').forEach(function (x) { x.classList.remove('on'); }); im.classList.add('on'); document.getElementById('big').src = im.getAttribute('data-src'); }; });
+    }).catch(function (e) { M.innerHTML = '<div class="empty">No specimen with the id <b>' + esc(id) + '</b> (' + esc(e.message) + '). <a href="./specimen.html">Browse the registry</a>.</div>'; });
+  }
+})();
+</script>
+</body>
+</html>

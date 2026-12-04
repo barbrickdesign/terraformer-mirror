@@ -1,0 +1,489 @@
+{
+ "generator": "SeedThree (MIT) via scripts/build-trees.mjs",
+ "built": "2026-10-10T07:25:06.701Z",
+ "species": {
+  "whiteOak": {
+   "name": "White Oak",
+   "latin": "Quercus alba",
+   "variants": [
+    {
+     "file": "tex/whiteOak_11.glb",
+     "h": 15.2,
+     "r": 12.59,
+     "tris": 7560,
+     "lo": "tex/whiteOak_11_lo.glb",
+     "loTris": 3840,
+     "loH": 15.17
+    },
+    {
+     "file": "tex/whiteOak_23.glb",
+     "h": 15.71,
+     "r": 11.92,
+     "tris": 7560,
+     "lo": "tex/whiteOak_23_lo.glb",
+     "loTris": 3840,
+     "loH": 14.9
+    },
+    {
+     "file": "tex/whiteOak_37.glb",
+     "h": 14.35,
+     "r": 10.12,
+     "tris": 7560,
+     "lo": "tex/whiteOak_37_lo.glb",
+     "loTris": 3840,
+     "loH": 14.1
+    }
+   ]
+  },
+  "redMaple": {
+   "name": "Red Maple",
+   "latin": "Acer rubrum",
+   "variants": [
+    {
+     "file": "tex/redMaple_11.glb",
+     "h": 16.57,
+     "r": 9.31,
+     "tris": 5520,
+     "lo": "tex/redMaple_11_lo.glb",
+     "loTris": 2616,
+     "loH": 16.18
+    },
+    {
+     "file": "tex/redMaple_23.glb",
+     "h": 17.5,
+     "r": 8.8,
+     "tris": 5524,
+     "lo": "tex/redMaple_23_lo.glb",
+     "loTris": 2616,
+     "loH": 17.4
+    }
+   ]
+  },
+  "tulipPoplar": {
+   "name": "Tulip Poplar",
+   "latin": "Liriodendron tulipifera",
+   "variants": [
+    {
+     "file": "tex/tulipPoplar_11.glb",
+     "h": 30.59,
+     "r": 12.4,
+     "tris": 5852,
+     "lo": "tex/tulipPoplar_11_lo.glb",
+     "loTris": 2768,
+     "loH": 30.59
+    },
+    {
+     "file": "tex/tulipPoplar_23.glb",
+     "h": 30.22,
+     "r": 12.98,
+     "tris": 5844,
+     "lo": "tex/tulipPoplar_23_lo.glb",
+     "loTris": 2772,
+     "loH": 30.22
+    }
+   ]
+  },
+  "sweetgum": {
+   "name": "Sweetgum",
+   "latin": "Liquidambar styraciflua",
+   "variants": [
+    {
+     "file": "tex/sweetgum_11.glb",
+     "h": 17.73,
+     "r": 10.19,
+     "tris": 6996,
+     "lo": "tex/sweetgum_11_lo.glb",
+     "loTris": 3252,
+     "loH": 17.73
+    },
+    {
+     "file": "tex/sweetgum_23.glb",
+     "h": 15.95,
+     "r": 8.07,
+     "tris": 6996,
+     "lo": "tex/sweetgum_23_lo.glb",
+     "loTris": 3252,
+     "loH": 15.95
+    }
+   ]
+  },
+  "americanBeech": {
+   "name": "American Beech",
+   "latin": "Fagus grandifolia",
+   "variants": [
+    {
+     "file": "tex/americanBeech_11.glb",
+     "h": 20.96,
+     "r": 13.54,
+     "tris": 11843,
+     "lo": "tex/americanBeech_11_lo.glb",
+     "loTris": 11843,
+     "loH": 22.15
+    },
+    {
+     "file": "tex/americanBeech_23.glb",
+     "h": 22.18,
+     "r": 15.61,
+     "tris": 11847,
+     "lo": "tex/americanBeech_23_lo.glb",
+     "loTris": 11847,
+     "loH": 23.6
+    }
+   ]
+  },
+  "paperBirch": {
+   "name": "Paper Birch",
+   "latin": "Betula papyrifera",
+   "variants": [
+    {
+     "file": "tex/paperBirch_11.glb",
+     "h": 18.81,
+     "r": 7.57,
+     "tris": 5364,
+     "lo": "tex/paperBirch_11_lo.glb",
+     "loTris": 2436,
+     "loH": 18.81
+    },
+    {
+     "file": "tex/paperBirch_23.glb",
+     "h": 17.92,
+     "r": 6.71,
+     "tris": 5364,
+     "lo": "tex/paperBirch_23_lo.glb",
+     "loTris": 2436,
+     "loH": 17.92
+    }
+   ]
+  },
+  "quakingAspen": {
+   "name": "Quaking Aspen",
+   "latin": "Populus tremuloides",
+   "variants": [
+    {
+     "file": "tex/quakingAspen_11.glb",
+     "h": 18.53,
+     "r": 4.79,
+     "tris": 3756,
+     "lo": "tex/quakingAspen_11_lo.glb",
+     "loTris": 1740,
+     "loH": 18.74
+    },
+    {
+     "file": "tex/quakingAspen_23.glb",
+     "h": 20.57,
+     "r": 5.6,
+     "tris": 3756,
+     "lo": "tex/quakingAspen_23_lo.glb",
+     "loTris": 1740,
+     "loH": 20.57
+    },
+    {
+     "file": "tex/quakingAspen_37.glb",
+     "h": 19.45,
+     "r": 6.13,
+     "tris": 3756,
+     "lo": "tex/quakingAspen_37_lo.glb",
+     "loTris": 1740,
+     "loH": 19.42
+    }
+   ]
+  },
+  "americanSycamore": {
+   "name": "American Sycamore",
+   "latin": "Platanus occidentalis",
+   "variants": [
+    {
+     "file": "tex/americanSycamore_11.glb",
+     "h": 32.86,
+     "r": 22.9,
+     "tris": 13640,
+     "lo": "tex/americanSycamore_11_lo.glb",
+     "loTris": 10516,
+     "loH": 34.22
+    },
+    {
+     "file": "tex/americanSycamore_23.glb",
+     "h": 29.03,
+     "r": 23.87,
+     "tris": 13646,
+     "lo": "tex/americanSycamore_23_lo.glb",
+     "loTris": 10526,
+     "loH": 29.98
+    }
+   ]
+  },
+  "apple": {
+   "name": "Cultivated Apple",
+   "latin": "Malus domestica",
+   "variants": [
+    {
+     "file": "tex/apple_11.glb",
+     "h": 5.85,
+     "r": 4.22,
+     "tris": 6513,
+     "lo": "tex/apple_11_lo.glb",
+     "loTris": 3633,
+     "loH": 6.01
+    },
+    {
+     "file": "tex/apple_23.glb",
+     "h": 6.07,
+     "r": 4.98,
+     "tris": 6513,
+     "lo": "tex/apple_23_lo.glb",
+     "loTris": 3633,
+     "loH": 6.2
+    }
+   ]
+  },
+  "cherry": {
+   "name": "Sweet Cherry",
+   "latin": "Prunus avium",
+   "variants": [
+    {
+     "file": "tex/cherry_11.glb",
+     "h": 7.79,
+     "r": 4.05,
+     "tris": 5421,
+     "lo": "tex/cherry_11_lo.glb",
+     "loTris": 3565,
+     "loH": 7.86
+    },
+    {
+     "file": "tex/cherry_23.glb",
+     "h": 8.12,
+     "r": 4.06,
+     "tris": 5449,
+     "lo": "tex/cherry_23_lo.glb",
+     "loTris": 3569,
+     "loH": 8.15
+    }
+   ]
+  },
+  "floweringDogwood": {
+   "name": "Flowering Dogwood",
+   "latin": "Cornus florida",
+   "variants": [
+    {
+     "file": "tex/floweringDogwood_11.glb",
+     "h": 6.7,
+     "r": 5.75,
+     "tris": 9390,
+     "lo": "tex/floweringDogwood_11_lo.glb",
+     "loTris": 9390,
+     "loH": 7.25
+    }
+   ]
+  },
+  "pine": {
+   "name": "Ponderosa Pine",
+   "latin": "Pinus ponderosa",
+   "variants": [
+    {
+     "file": "tex/pine_11.glb",
+     "h": 32.91,
+     "r": 11.86,
+     "tris": 6390,
+     "lo": "tex/pine_11_lo.glb",
+     "loTris": 3078,
+     "loH": 32.36
+    },
+    {
+     "file": "tex/pine_23.glb",
+     "h": 31.37,
+     "r": 10.83,
+     "tris": 6390,
+     "lo": "tex/pine_23_lo.glb",
+     "loTris": 3078,
+     "loH": 31.37
+    },
+    {
+     "file": "tex/pine_37.glb",
+     "h": 32.67,
+     "r": 12.28,
+     "tris": 6390,
+     "lo": "tex/pine_37_lo.glb",
+     "loTris": 3078,
+     "loH": 32.72
+    }
+   ]
+  },
+  "loblolly": {
+   "name": "Loblolly Pine",
+   "latin": "Pinus taeda",
+   "variants": [
+    {
+     "file": "tex/loblolly_11.glb",
+     "h": 31.82,
+     "r": 13.84,
+     "tris": 5562,
+     "lo": "tex/loblolly_11_lo.glb",
+     "loTris": 2682,
+     "loH": 31.82
+    },
+    {
+     "file": "tex/loblolly_23.glb",
+     "h": 27.53,
+     "r": 12.14,
+     "tris": 5562,
+     "lo": "tex/loblolly_23_lo.glb",
+     "loTris": 2682,
+     "loH": 27.53
+    }
+   ]
+  },
+  "douglasFir": {
+   "name": "Douglas Fir",
+   "latin": "Pseudotsuga menziesii",
+   "variants": [
+    {
+     "file": "tex/douglasFir_11.glb",
+     "h": 32.42,
+     "r": 12.11,
+     "tris": 7842,
+     "lo": "tex/douglasFir_11_lo.glb",
+     "loTris": 3738,
+     "loH": 32.42
+    },
+    {
+     "file": "tex/douglasFir_23.glb",
+     "h": 36.15,
+     "r": 13.89,
+     "tris": 7842,
+     "lo": "tex/douglasFir_23_lo.glb",
+     "loTris": 3738,
+     "loH": 36.15
+    },
+    {
+     "file": "tex/douglasFir_37.glb",
+     "h": 32.41,
+     "r": 11.87,
+     "tris": 7842,
+     "lo": "tex/douglasFir_37_lo.glb",
+     "loTris": 3738,
+     "loH": 32.77
+    }
+   ]
+  },
+  "joshuaTree": {
+   "name": "Joshua Tree",
+   "latin": "Yucca brevifolia",
+   "variants": [
+    {
+     "file": "tex/joshuaTree_11.glb",
+     "h": 4.98,
+     "r": 3.88,
+     "tris": 12968,
+     "lo": "tex/joshuaTree_11_lo.glb",
+     "loTris": 12968,
+     "loH": 5.08
+    },
+    {
+     "file": "tex/joshuaTree_23.glb",
+     "h": 5.07,
+     "r": 3.74,
+     "tris": 10100,
+     "lo": "tex/joshuaTree_23_lo.glb",
+     "loTris": 10100,
+     "loH": 5.17
+    }
+   ]
+  },
+  "saguaro": {
+   "name": "Saguaro",
+   "latin": "Carnegiea gigantea",
+   "variants": [
+    {
+     "file": "tex/saguaro_11.glb",
+     "h": 7.13,
+     "r": 1.39,
+     "tris": 960,
+     "lo": "tex/saguaro_11_lo.glb",
+     "loTris": 960,
+     "loH": 7.13
+    },
+    {
+     "file": "tex/saguaro_23.glb",
+     "h": 6.75,
+     "r": 0.42,
+     "tris": 608,
+     "lo": "tex/saguaro_23_lo.glb",
+     "loTris": 608,
+     "loH": 6.75
+    },
+    {
+     "file": "tex/saguaro_37.glb",
+     "h": 7.9,
+     "r": 1.83,
+     "tris": 2592,
+     "lo": "tex/saguaro_37_lo.glb",
+     "loTris": 2592,
+     "loH": 7.9
+    }
+   ]
+  },
+  "creosote": {
+   "name": "Creosote Bush",
+   "latin": "Larrea tridentata",
+   "variants": [
+    {
+     "file": "tex/creosote_11.glb",
+     "h": 2.13,
+     "r": 2.09,
+     "tris": 2624,
+     "lo": "tex/creosote_11_lo.glb",
+     "loTris": 2624,
+     "loH": 2.31
+    },
+    {
+     "file": "tex/creosote_23.glb",
+     "h": 2.73,
+     "r": 2.12,
+     "tris": 2812,
+     "lo": "tex/creosote_23_lo.glb",
+     "loTris": 2812,
+     "loH": 3.08
+    }
+   ]
+  },
+  "blackbrush": {
+   "name": "Blackbrush",
+   "latin": "Coleogyne ramosissima",
+   "variants": [
+    {
+     "file": "tex/blackbrush_11.glb",
+     "h": 1.41,
+     "r": 1.19,
+     "tris": 2892,
+     "lo": "tex/blackbrush_11_lo.glb",
+     "loTris": 2892,
+     "loH": 1.6
+    }
+   ]
+  },
+  "sagebrush": {
+   "name": "Big Sagebrush",
+   "latin": "Artemisia tridentata",
+   "variants": [
+    {
+     "file": "tex/sagebrush_11.glb",
+     "h": 1.65,
+     "r": 1.42,
+     "tris": 1660,
+     "lo": "tex/sagebrush_11_lo.glb",
+     "loTris": 1660,
+     "loH": 1.91
+    },
+    {
+     "file": "tex/sagebrush_23.glb",
+     "h": 1.58,
+     "r": 1.37,
+     "tris": 1162,
+     "lo": "tex/sagebrush_23_lo.glb",
+     "loTris": 1162,
+     "loH": 1.74
+    }
+   ]
+  }
+ }
+}

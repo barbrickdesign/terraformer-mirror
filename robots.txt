@@ -1,0 +1,9 @@
+# TerraFormer.Online
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /_deploy/
+Disallow: /supabase/
+Disallow: /scripts/
+
+Sitemap: https://terraformer.online/sitemap.xml

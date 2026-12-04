@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Specimen ID tags — TerraFormer Geological Registry</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="terramine-config.js"></script>
+<!-- Printable specimen ID tags (Ryan 2026-10-20) — Ryan's own TerraFormer.Online tag design (images/brand/specimen-tag-template.png)
+     with the specimen's details filled into its boxes: Mineral, Locality, Weight, Price, Mineral ID (TFM-…), NFT Asset ID (NFT-…), notes.
+     • "Full tag" prints the whole design with the details filled in.
+     • "Text only" prints just the details, lined up with the boxes, to run your already-printed blank tags back through the printer.
+     Opened from Admin → 🏛️ Mineral Shop ("Tag" / "Print selected tags"), which hands the listings over in localStorage (tmTagPrint),
+     or for one public specimen: specimen-tag.html?id=TFM-LSA-MN-000127 -->
+<style>
+  @page { size: letter; margin: 0.4in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e6e6; font-family: system-ui, sans-serif; color: #000; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #111; color: #eee; font: 13px/1.4 system-ui, sans-serif; padding: 10px 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .bar select, .bar input, .bar button { font: inherit; padding: 5px 9px; border-radius: 6px; border: 1px solid #555; background: #222; color: #fff; }
+  .bar input[type=number] { width: 64px; }
+  .bar button.pri { background: #2f7d43; border-color: #2f7d43; font-weight: 700; }
+  .bar .hint { color: #aaa; font-size: 12px; }
+  .page { width: 7.7in; margin: 18px auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.25); padding: 0.1in; display: flex; flex-wrap: wrap; gap: 0.08in; align-content: flex-start; }
+  .tag { position: relative; break-inside: avoid; page-break-inside: avoid; }
+  .tag svg { display: block; width: 100%; height: 100%; }
+  .tag.cut { outline: 0.5px dashed #999; }
+  .empty { text-align: center; color: #666; font: 14px system-ui, sans-serif; padding: 40px; }
+  @media print {
+    html, body { background: #fff; }
+    .bar { display: none; }
+    .page { margin: 0; box-shadow: none; padding: 0; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>🏷️ Specimen ID tags</b>
+  <label>Print <select id="mode"><option value="full">Full tag (design + details)</option><option value="text">Text only (for my pre-printed tags)</option></select></label>
+  <label>Tag width <select id="w"><option value="3.5">3.5″ (3.5 × 2.33″)</option><option value="4">4″ (4 × 2.67″)</option><option value="5">5″ (5 × 3.33″)</option><option value="6">6″ (6 × 4″)</option></select></label>
+  <label>Copies <input id="copies" type="number" min="1" max="20" value="1"></label>
+  <label title="Nudge the text to line up with your pre-printed tags">Nudge → <input id="nx" type="number" step="0.5" value="0"> mm ↓ <input id="ny" type="number" step="0.5" value="0"> mm</label>
+  <label><input type="checkbox" id="hideprice"> hide price</label>
+  <label><input type="checkbox" id="cut" checked> cut lines</label>
+  <button class="pri" onclick="window.print()">🖨️ Print</button>
+  <span class="hint">Print at 100% (“Actual size”), no headers/footers.</span>
+</div>
+<div id="out"></div>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.RUNTIME_CONFIG || {};
+  var TPL = 'images/brand/specimen-tag-template.png', TW = 1536, TH = 1024;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(v) { return v ? Number(v).toFixed(2) : ''; }
+  var items = [];
+  try { items = JSON.parse(localStorage.getItem('tmTagPrint') || '[]') || []; } catch (_) {}
+  // where each value goes on the tag artwork (pixels of the 1536 × 1024 template): x, baseline y, max width, font size
+  var F = {
+    mineral:  { x: 848, y: 289, w: 600, s: 40 },
+    locality: { x: 848, y: 370, w: 600, s: 34 },
+    weight:   { x: 919, y: 447, w: 270, s: 34, mid: 1 },
+    price:    { x: 1276, y: 446, w: 180, s: 36 },
+    mid:      { x: 960, y: 523, w: 490, s: 40 },
+    nft:      { x: 960, y: 597, w: 490, s: 40 },
+    n1:       { x: 632, y: 800, w: 600, s: 27 },
+    n2:       { x: 632, y: 838, w: 600, s: 27 },
+    n3:       { x: 632, y: 873, w: 600, s: 21 }
+  };
+  function t(k, v, bold) {
+    if (!v) return ''; var f = F[k];
+    return '<text data-max="' + f.w + '" x="' + f.x + '" y="' + f.y + '" font-size="' + f.s + '"' + (f.mid ? ' text-anchor="middle"' : '') + ' font-weight="' + (bold === false ? 400 : 700) + '">' + esc(v) + '</text>';
+  }
+  function tag(L, o) {
+    var place = [L.locality, L.region, L.country].filter(Boolean).join(', ');
+    var price = L.soldUsd || (L.payment && L.payment.usd) || (L.winner && L.winner.usd) || L.priceUsd || '';
+    var id = String(L.id || ''), card = String(L.cardId || '');
+    var site = (location.host || 'terraformer.online').replace(/^www\./, '');
+    var nx = o.nx * TW / (o.w * 25.4), ny = o.ny * TW / (o.w * 25.4);   // mm → template pixels
+    var svg = '<svg viewBox="0 0 ' + TW + ' ' + TH + '" xmlns="http://www.w3.org/2000/svg" font-family="\'Times New Roman\', Georgia, serif" fill="#000">'
+      + (o.mode === 'full' ? '<image href="' + TPL + '" x="0" y="0" width="' + TW + '" height="' + TH + '"/>' : '')
+      + '<g transform="translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ')">'
+      + t('mineral', L.name) + t('locality', place)
+      + t('weight', L.weightG ? L.weightG + ' g' : '')
+      + (o.hidePrice ? '' : t('price', money(price)))
+      + t('mid', id.replace(/^TFM-/, '')) + t('nft', card.replace(/^NFT-/, ''))
+      + t('n1', [L.species, L.variety].filter(Boolean).join(' · ') + (L.sizeMm ? '  ·  ' + L.sizeMm + ' mm' : ''), false)
+      + t('n2', L.rarity ? 'Rarity: ' + String(L.rarity).replace('_', ' ') + '   ·   Registry #' + String(L.serial || '').padStart(6, '0') : 'Registry #' + String(L.serial || '').padStart(6, '0'), false)
+      + t('n3', 'Verify: ' + site + '/specimen.html?id=' + id, false)
+      + '</g></svg>';
+    return '<div class="tag' + (o.cut ? ' cut' : '') + '" style="width:' + o.w + 'in;height:' + (o.w * TH / TW).toFixed(3) + 'in">' + svg + '</div>';
+  }
+  function fit() {   // shrink any value that's wider than its box
+    document.querySelectorAll('text[data-max]').forEach(function (el) { try { var m = +el.getAttribute('data-max'); if (el.getComputedTextLength() > m) { el.setAttribute('textLength', m); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch (_) {} });
+  }
+  function draw() {
+    var o = { mode: document.getElementById('mode').value, w: +document.getElementById('w').value, hidePrice: document.getElementById('hideprice').checked, cut: document.getElementById('cut').checked,
+      nx: +document.getElementById('nx').value || 0, ny: +document.getElementById('ny').value || 0 };
+    var n = Math.max(1, Math.min(20, +document.getElementById('copies').value || 1)), list = [];
+    items.forEach(function (L) { for (var i = 0; i < n; i++) list.push(L); });
+    var out = document.getElementById('out');
+    if (!list.length) { out.innerHTML = '<div class="empty">No specimens to print. Open this page from Admin → 🏛️ Mineral Shop (🏷️ Tag), or add ?id=TFM-… to the address.</div>'; return; }
+    out.innerHTML = '<div class="page">' + list.map(function (L) { return tag(L, o); }).join('') + '</div>';
+    setTimeout(fit, 0);
+  }
+  ['mode', 'w', 'copies', 'nx', 'ny', 'hideprice', 'cut'].forEach(function (id) { document.getElementById(id).addEventListener('change', draw); });
+  var id = new URLSearchParams(location.search).get('id');
+  if (id && !items.some(function (x) { return x.id === id; })) {
+    var api = (cfg.GAME_API || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api').replace(/\/$/, '');
+    fetch(api + '/shop/specimen?id=' + encodeURIComponent(id), { headers: { apikey: cfg.SUPABASE_ANON_KEY || '' } }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.specimen) items = [j.specimen]; draw(); }).catch(draw);
+  } else draw();
+})();
+</script>
+</body>
+</html>

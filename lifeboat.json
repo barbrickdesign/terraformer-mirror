@@ -1,0 +1,4 @@
+{
+  "note": "Backup servers players are moved to when Supabase stops answering. Put the Lifeboat's public https address here (a Cloudflare named tunnel such as lifeboat.terraformer.online, or the trycloudflare.com link the Lifeboat prints).",
+  "origins": ["https://lifeboat.terraformer.online"]
+}

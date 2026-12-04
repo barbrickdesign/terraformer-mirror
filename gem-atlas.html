@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Gem &amp; Mineral Atlas · TerraFormer.Online</title>
+<meta name="description" content="Every mineral, gem and precious stone in TerraFormer.Online by chemical group and A–Z: formula, crystal system, hardness, refractive index, specific gravity, lustre, colours, phenomena and treatments — with pictures drawn from each mineral's real crystal forms and ray-traced cut stones." />
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png?v=2" />
+<style>
+:root{--gold:#ffd86b;--ink:#eaf0ff;--mute:#9aa8c8;--line:rgba(80,140,255,.25)}
+*{box-sizing:border-box}html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14234a 0%,#060912 60%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px 60px}a{color:#8fb8ff}
+h1{margin:6px 0 2px;font-size:32px;background:linear-gradient(90deg,#8fd8ff,#9be29b,#ffe46b,#ff9a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{color:var(--gold);margin:30px 0 6px;font-size:22px;border-bottom:1px solid var(--line);padding-bottom:4px}h3{color:#cfe0ff;margin:16px 0 2px;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.sub{color:var(--mute);font-size:12.5px;margin:0 0 6px}
+.btn{display:inline-block;padding:8px 13px;border-radius:10px;border:1px solid #4f86ff;background:rgba(40,90,220,.22);color:#dfe9ff;text-decoration:none;font-weight:700;margin:4px 6px 4px 0;font-size:14px;cursor:pointer}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}.toc a{display:inline-block;margin:3px 12px 3px 0}
+.note{background:rgba(255,216,107,.08);border:1px solid rgba(255,216,107,.35);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(6,9,18,.92);backdrop-filter:blur(6px);padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar input,.bar select{background:#0d1426;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:14px}.bar input{flex:1 1 220px}
+.box{border:1px solid var(--line);border-radius:14px;padding:8px 10px 10px;margin:10px 0;background:rgba(255,255,255,.02)}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.it{width:96px;text-align:center;font-size:10.5px;color:#cdd6ea;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:5px 3px;cursor:pointer;line-height:1.2}
+.it:hover{border-color:#ffd86b}.it .im{width:64px;height:64px;margin:0 auto 3px;display:block}.it b{display:block;font-size:10.5px;color:#eef3ff;letter-spacing:.02em}.it small{display:block;color:var(--mute);font-size:9.5px}
+.it .tg{display:inline-block;font-size:8.5px;border-radius:6px;padding:0 4px;margin-top:2px;background:rgba(255,120,80,.2);color:#ffb08a}
+.az{columns:2 340px;column-gap:14px}.azr{display:flex;gap:8px;align-items:center;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);break-inside:avoid;cursor:pointer;border-radius:8px}.azr:hover{background:rgba(255,255,255,.05)}
+.azr .im{width:40px;height:40px;flex:none}.azr b{font-size:13px}.azr small{color:var(--mute);font-size:11px;display:block}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#dlg .p{background:#0b1222;border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:92vh;max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;padding:0 16px 14px;position:relative;-webkit-overflow-scrolling:touch}
+#dlg .db{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 6px;padding:8px 10px;background:rgba(11,18,34,.96);border-bottom:1px solid var(--line)}#dlg .db .bk{background:none;border:1px solid #4f86ff;color:#dfe9ff;border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:13px}
+@media (max-width:640px){#dlg{padding:0}#dlg .p{max-height:100vh;max-height:100dvh;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top)}#dlg .db{top:0}}
+html,body{overflow-x:hidden}td{overflow-wrap:anywhere}.wrap{overflow-wrap:anywhere}
+#dlg .x{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:rgba(160,40,55,.95);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+#gv360{width:100%;max-width:400px;aspect-ratio:1;margin:4px auto;border-radius:14px;background:radial-gradient(circle at 50% 40%,#1c2846,#070b16);overflow:hidden}.tgl{display:flex;gap:6px;justify-content:center;margin:6px 0}.tgl button{padding:6px 12px;border-radius:9px;border:1px solid #4f86ff;background:rgba(40,90,220,.18);color:#dfe9ff;font-weight:700;cursor:pointer}.tgl button.on{background:#ffd86b;color:#1a1300;border-color:#ffd86b}
+#dlg .pics{display:flex;gap:10px;justify-content:center;margin:6px 0}#dlg .pics figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
+#dlg table{width:100%;border-collapse:collapse;font-size:13.5px}#dlg td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}#dlg td:first-child{color:var(--mute);width:38%}
+.tr{color:#ffb08a}
+.rb{display:inline-block;font-size:8.5px;border-radius:6px;padding:0 4px;margin-top:2px;background:rgba(255,216,107,.16);color:#ffd86b}.pin{white-space:nowrap}
+.wl{display:flex;flex-wrap:wrap;gap:8px}.wc{flex:1 1 300px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.wc h3{margin:0 0 4px}.wc .grid{gap:4px}.wc .it{width:84px}.wc .it .im{width:52px;height:52px}
+.ptab{width:100%;border-collapse:collapse;font-size:12.5px}.ptab td{padding:2px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
+.bar select{max-width:220px}
+html.embed .wrap{padding-top:8px}
+.lv{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}.lv .im{width:56px;height:56px;flex:none;cursor:pointer}.lv b{color:#ffd86b}.lv small{color:var(--mute);display:block}.pr{display:inline-block;font-size:10px;border-radius:6px;padding:0 5px;background:rgba(124,255,155,.14);color:#9be29b;margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Minerals, Gems &amp; Precious Stones</h1>
+  <div style="color:var(--mute)">The TerraFormer.Online atlas — by chemical composition group and A–Z, with the real data behind every stone.</div>
+  <div style="margin:8px 0"><a class="btn" href="./">⛏️ Back to the game</a><a class="btn" href="./gembot-manual.html">🤖 Gem Bot manual</a><a class="btn" href="./help.html">📖 Help</a></div>
+  <div class="toc"><b>Contents</b><br><a href="#world">Where in the world</a><a href="#groups">By chemical group</a><a href="#az">Gemstone A–Z</a><a href="#localities">Famous localities</a><a href="#habits">Crystal habits</a><a href="#rocks">Host rocks</a><a href="#env">Where minerals form</a><a href="#cleavage">Cleavage &amp; fracture</a><a href="#ores">Types of ore</a><a href="#systems">Crystal systems</a><a href="#phenomena">Optical phenomena</a><a href="#treated">Treated &amp; assembled</a><a href="#montana">Montana &amp; Idaho specimens</a><a href="#how">How the pictures are made</a></div>
+  <div class="note">Tap any stone for its <b>formula, crystal system, Mohs hardness, refractive index (RI), specific gravity (SG), lustre, colours, phenomena and treatments</b>, plus a Mindat link. Values are standard reference values (Mindat, GIA, Dana, Webmineral); natural stones vary, so ranges are shown where they matter. Rough pictures follow each mineral's real crystal system and habit; faceted stones are ray-traced through Gem Bot designs using the gem's real RI, dispersion and colour.</div>
+  <div class="bar"><input id="q" placeholder="🔎 Search — name, formula, colour, phenomenon, locality…"><select id="fg"><option value="">All groups</option></select><select id="fc"><option value="">Any use</option><option value="f">Faceted</option><option value="c">Cabochon / polished</option><option value="x">Specimen only</option></select><select id="floc"><option value="">Anywhere in the world</option></select><select id="fhab"><option value="">Any habit</option></select><select id="fmx"><option value="">Any host rock</option></select><select id="frar"><option value="">Any rarity</option><option value="1">Very common</option><option value="2">Common</option><option value="3">Uncommon</option><option value="4">Rare</option><option value="5">Very rare</option><option value="6">Single known deposit</option></select><select id="fsort"><option value="">Sort: by group</option><option value="value">Sort: real-world value</option><option value="rarity">Sort: rarity</option><option value="near">Sort: nearest to me</option><option value="name">Sort: A–Z</option></select><label style="font-size:12px;color:var(--mute)"><input type="checkbox" id="fcrit"> critical minerals only</label><span id="cnt" style="color:var(--mute);font-size:12px"></span></div>
+  <div id="nearbox"></div>
+  <div id="gamehint" class="note" style="display:none;margin-top:8px">🧭 <b>Planning where to mine?</b> Every locality has <b>📍 map</b> (fly the game map there) and <b>🧭 travel</b> (plan the trip). Buy plots near a locality to mine its minerals — famous localities can drop their rare specimens.</div>
+
+  <h2 id="world">Where in the world</h2>
+  <p class="sub">Every locality is a real place — tap 📍 to fly the game map there and see the plots you can claim and mine. Production figures: USGS Mineral Commodity Summaries 2026 (2025 estimates).</p>
+  <div id="worldl"></div>
+
+  <h2 id="groups">By chemical composition group</h2>
+  <div id="g"></div>
+
+  <h2 id="az">Gemstone A–Z</h2>
+  <p class="sub">Every gem material that is cut or polished — faceted stones ray-traced, cabochons with their phenomenon.</p>
+  <div class="az" id="azl"></div>
+
+  <h2 id="localities">Famous localities — why “where” matters</h2>
+  <p class="sub">The same mineral looks different depending on where it grew: trace elements, temperature and the host rock change its colour, zoning, habit and glow — and the trade pays a premium for the classic sources. Each of these is a real locality you can mine in the game (tap 📍); specimens found there carry that locality's look and value.</p>
+  <div id="locl"></div>
+
+  <h2 id="habits">Crystal habits</h2>
+  <p class="sub"><b>Habit</b> is the typical external shape a mineral grows in — the way its crystals or aggregates look. It helps geologists identify minerals, understand how crystals grew, read the environment they formed in and study how minerals form. The same mineral can take different habits depending on conditions. Every specimen picture in the game is drawn in its mineral's real habit, growing from its real host rock.</p>
+  <div id="why"></div>
+  <div id="habl"></div>
+
+  <h2 id="rocks">Host rocks &amp; matrix — what minerals grow in</h2>
+  <p class="sub">Minerals grow from (or inside) a particular kind of rock — its <b>matrix</b>. The host rock tells you how the mineral formed, and the soil it weathers into is what you see on the surface of a plot. Tap a mineral to turn its specimen 360°.</p>
+  <div id="rockl"></div>
+
+  <h2 id="env">Where minerals form</h2>
+  <div id="envl"></div>
+
+  <h2 id="cleavage">Cleavage &amp; fracture</h2>
+  <p class="sub"><b>Cleavage</b> is the tendency of a mineral to break along flat planes where the bonds in its crystal structure are weakest; <b>fracture</b> is how it breaks when it has no cleavage. Both are fixed by the atomic structure, so they are key identification clues — and they matter to gem cutters, because a stone with perfect cleavage (topaz, kunzite, fluorite) can split if it is knocked or polished the wrong way.</p>
+  <div id="clvl"></div>
+
+  <h2 id="ores">Types of ore</h2>
+  <p class="sub">An <b>ore</b> is rock containing a mineral that can be mined at a profit. Ores are grouped by what is extracted from them (source: gelogia.com, USGS).</p>
+  <div id="orel"></div>
+
+  <h2 id="systems">The seven crystal systems</h2>
+  <p class="sub">How the atoms repeat sets the shapes a mineral can grow. Amorphous materials (opal, obsidian, amber) have no crystal lattice.</p>
+  <div id="sys"></div>
+
+  <h2 id="phenomena">Optical phenomena</h2>
+  <div id="ph"></div>
+
+  <h2 id="treated">Treated &amp; assembled gems</h2>
+  <p class="sub">Honest labelling matters: these are common treatments, coatings and assemblies you'll meet in the trade.</p>
+  <div class="grid" id="trl"></div>
+
+  <h2 id="montana">Montana &amp; Idaho specimens in the game</h2>
+  <div class="grid" id="spec"></div>
+
+  <h2 id="how">How the pictures are made</h2>
+  <p style="font-size:13.5px;color:#cdd6ea">Rough crystals are solids built from the planes of each mineral's real forms (e.g. quartz {10-10} prism + {10-11} rhombohedra at 51.8° from the c axis, corundum rhombohedra 57.6°, calcite cleavage rhomb 44.6°, zircon bipyramid ~48°, garnet dodecahedron {110} + trapezohedron {211}), lit by a studio environment: glassy stones show internal facets, metals reflect their own colour, water-worn stones are frosted, and striations sit on the faces that really carry them. Specimens are built from the same solids: each mineral's crystals are arranged in its real habit — prismatic groups, radiating sprays, intergrown cubes, plates standing on edge, embedded porphyroblasts, mica books, reticulated lattices, staurolite twins or massive chunks — growing out of (and cut off where they enter) a lump of its real host rock, whose grains are coloured like the rock (pink feldspar and grey quartz in pegmatite, silvery mica bands in schist, rusty limonite in a gossan). Aggregates (botryoidal, druzy, radiating balls, sheaves) sit on that same host rock. Cut stones are ray-traced through real Gem Bot design tables with Fresnel reflection, total internal reflection, absorption and dispersion. Chemical groups follow the Dana/Strunz classes (a few minerals, like danburite and prehnite, sit in different silicate sub-classes depending on the scheme).</p>
+</div>
+<div id="dlg" role="dialog" aria-modal="true"><div class="p"><div class="db"><button class="bk" type="button">← Back to the atlas</button><button class="x" type="button" aria-label="Close">✕</button></div><div id="dlgc"></div></div></div>
+<script src="./tm-gemrender.js"></script>
+<script src="./terramine-config.js"></script>
+  <script src="./tm-uilayout.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./tm-gemdata.js"></script>
+<script src="./tm-gemgeo.js"></script>
+<script src="./tm-gemhab.js"></script>
+<script src="./tm-gemloc.js"></script>
+<script src="./tm-gemart.js"></script>
+<script src="./tm-gemview.js"></script>
+<script>
+(function () {
+  var A = window.TMGemArt, D = window.TMGemData; if (!A || !D) return;
+  // opened inside the game: map links fly the game's map (and close the atlas) instead of reloading the page
+  var GAME = null; try { if (window.parent !== window && /[?&]embed=1/.test(location.search) && window.parent.tmFlyTo) GAME = window.parent; } catch (_) {}
+  if (GAME) { document.documentElement.classList.add('embed');
+    document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return; var h = a.getAttribute('href') || '';
+      if (a.hasAttribute('data-tv')) { var tp = a.getAttribute('data-tv').split(','); ev.preventDefault(); ev.stopPropagation(); GAME.tmTravelTo(+tp[0], +tp[1], a.getAttribute('data-tn') || ''); return; }
+      if (h === './' || h === './index.html') { ev.preventDefault(); ev.stopPropagation(); GAME.tmCloseAtlas(); return; }
+      if (/^\.\/\?/.test(h) && /[?&]lat=/.test(h)) { var u = new URL(a.href); ev.preventDefault(); ev.stopPropagation(); GAME.tmFlyTo(+u.searchParams.get('lat'), +u.searchParams.get('lng'), +u.searchParams.get('z') || 12); } }, true); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var SYSN = { cubic: 'Cubic (isometric)', tetragonal: 'Tetragonal', hexagonal: 'Hexagonal', trigonal: 'Trigonal', orthorhombic: 'Orthorhombic', monoclinic: 'Monoclinic', triclinic: 'Triclinic', amorphous: 'Amorphous' };
+  var CUTN = { f: 'faceted', c: 'cabochon / polished', fc: 'faceted & cabochon', o: 'ornamental / carving / specimen', x: 'collector specimen' };
+  var GN = {}; D.GROUPS.forEach(function (g) { GN[g[0]] = g[1]; });
+  // lazy pictures: render only when a tile scrolls into view
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { draw(en.target); io.unobserve(en.target); } }); }, { rootMargin: '300px' }) : null;
+  function draw(el) { var lid = el.getAttribute('data-loc'); if (lid) { var u0 = null; try { u0 = A.url({ specId: lid }, +el.getAttribute('data-px') || 56); } catch (_) {} if (u0) el.src = u0; return; } var e = D.get(el.getAttribute('data-id')); if (!e) return; var cut = el.getAttribute('data-cut') === '1', px = +el.getAttribute('data-px') || 64; var u = null; try { u = A.url({ name: e.name }, px, cut ? { cut: true } : null); } catch (_) {} if (u) el.src = u; }
+  function img(e, px, cut) { return '<img class="im" alt="" data-id="' + esc(e.id) + '" data-px="' + px + '" data-cut="' + (cut ? 1 : 0) + '" width="' + px + '" height="' + px + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'; }
+  function tile(e) { return '<div class="it" data-open="' + esc(e.id) + '">' + img(e, 64, false) + '<b>' + esc(e.name.replace(/\s*\(.*\)$/, '')) + '</b>' + (e.p && D.get(e.p) ? '<small>— ' + esc(D.get(e.p).name.replace(/\s*\(.*\)$/, '')) + '</small>' : '') + (e.tr ? '<span class="tg">treated/assembled</span>' : '') + (e.rarity ? '<span class="rb">' + esc(RARS[e.rarity]) + (e.crit ? ' · critical' : '') + '</span>' : '') + '</div>'; }
+  var RARS = ['', 'very common', 'common', 'uncommon', 'rare', 'very rare', 'single deposit'], GEO = D.geo || { RAR: [], CC: {}, CONT: {}, PROD: {}, prodFor: function () { return null; } };
+  var LOC = window.TMGemLoc;
+  function tv(lat, lng, name) { return GAME && GAME.tmTravelTo ? ' <a class="pin" href="#" data-tv="' + lat + ',' + lng + '" data-tn="' + esc(name) + '" title="Plan a trip there in the game">🧭 travel</a>' : ''; }
+  function limg(v, px) { return '<img class="im" alt="" data-loc="' + esc(v.id) + '" data-px="' + px + '" width="' + px + '" height="' + px + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'; }
+  function lvRow(v) { return '<div class="lv" data-oloc="' + esc(v.id) + '">' + limg(v, 56) + '<div><b>' + esc(v.name) + '</b><span class="pr">×' + v.prem + ' trade premium</span><small>' + esc(v.place) + ', ' + esc(GEO.CC[v.cc] || v.cc) + ' · <a class="pin" href="./?lat=' + v.lat + '&lng=' + v.lng + '&z=11" onclick="event.stopPropagation()">📍 mine here</a>' + tv(v.lat, v.lng, v.place.split(',')[0]) + '</small><div style="font-size:12.5px;color:#cdd6ea">' + esc(v.trait) + '</div></div></div>'; }
+  function mapUrl(l) { return './?lat=' + l[2] + '&lng=' + l[3] + '&z=12'; }
+  function kmTo(e, p) { var best = 1e9; (e.locs || []).forEach(function (l) { var x = (l[3] - p[1]) * Math.PI / 180 * Math.cos((l[2] + p[0]) / 2 * Math.PI / 180), y = (l[2] - p[0]) * Math.PI / 180, d = Math.sqrt(x * x + y * y) * 6371; if (d < best) best = d; }); return best; }
+  var Q = '', FG = '', FC = '', FL = '', FR = '', FS = '', FH = '', FM = '', FCR = false, HERE = null, HB = window.TMGemHab;
+  function match(e) { if (FG && e.group !== FG) return false; if (FC && (FC === 'x' ? !/[xo]/.test(e.cut) : e.cut.indexOf(FC) < 0)) return false;
+    if (FL && (e.countries || []).indexOf(FL) < 0 && (e.continents || []).indexOf(FL) < 0) return false; if (FR && String(e.rarity) !== FR) return false; if (FH && (!HB || HB.terms(e.habit).indexOf(FH) < 0)) return false; if (FM && e.matrix !== FM) return false; if (FCR && !e.crit) return false;
+    if (!Q) return true; var h = (e.name + ' ' + e.formula + ' ' + e.colors + ' ' + (e.ph || '') + ' ' + (e.loc || '') + ' ' + (e.al || []).join(' ') + ' ' + e.sys + ' ' + e.note + ' ' + (GN[e.group] || '') + ' ' + (e.uses || '') + ' ' + (e.habit || '') + ' ' + (e.mxName || '') + ' ' + (e.lv || []).map(function (v) { return v.name + ' ' + v.place; }).join(' ') + ' ' + (e.cleave || '') + ' ' + (e.countries || []).join(' ') + ' ' + (e.locs || []).map(function (l) { return l[0]; }).join(' ')).toLowerCase(); return Q.split(/\s+/).every(function (w) { return h.indexOf(w) >= 0; }); }
+  function sorter(a, b) { if (FS === 'value') return (b.value || 0) - (a.value || 0); if (FS === 'rarity') return (b.rarity || 0) - (a.rarity || 0) || (b.value || 0) - (a.value || 0); if (FS === 'near' && HERE) return kmTo(a, HERE) - kmTo(b, HERE); if (FS === 'name') return a.name.localeCompare(b.name); return 0; }
+  function render() {
+    var L = D.list.filter(match).sort(sorter), n = 0; document.getElementById('cnt').textContent = L.length + ' of ' + D.list.length;
+    document.getElementById('g').innerHTML = D.GROUPS.map(function (g) { var es = L.filter(function (e) { return e.group === g[0]; }); if (!es.length) return '';
+      var body = g[0] === 'silicate' ? Object.keys(D.SUB).map(function (s) { var ss = es.filter(function (e) { return e.s === s; }); return ss.length ? '<div style="margin-top:6px;color:#9fd0ff;font-size:12px;font-weight:700">' + esc(D.SUB[s]) + '</div><div class="grid">' + ss.map(tile).join('') + '</div>' : ''; }).join('') : '<div class="grid">' + es.map(tile).join('') + '</div>';
+      return '<div class="box"><h3>' + esc(g[1]) + '</h3><div class="sub">' + esc(g[2]) + '</div>' + body + '</div>'; }).join('') || '<p class="sub">Nothing matches.</p>';
+    var az = L.filter(function (e) { return /[fc]/.test(e.cut); }); if (!FS) az.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    // where in the world: continents → countries → minerals (each with a 📍 map link)
+    var byC = {}; L.forEach(function (e) { (e.locs || []).forEach(function (l) { var c = GEO.CONT[l[1]] || 'Other', n = GEO.CC[l[1]] || l[1]; byC[c] = byC[c] || {}; (byC[c][n] = byC[c][n] || []).push([e, l]); }); });
+    document.getElementById('worldl').innerHTML = '<div class="wl">' + Object.keys(byC).sort().map(function (c) { return '<div class="wc"><h3>' + esc(c) + '</h3>' + Object.keys(byC[c]).sort(function (a, b) { return byC[c][b].length - byC[c][a].length; }).map(function (n) { var seen = {}, items = byC[c][n].filter(function (x) { if (seen[x[0].id]) return false; seen[x[0].id] = 1; return true; });
+        return '<details><summary style="cursor:pointer;color:#cfe0ff;font-size:13px">' + esc(n) + ' <span style="color:var(--mute)">· ' + items.length + '</span></summary><div class="grid" style="margin:4px 0 8px">' + items.slice(0, 60).map(function (x) { return '<div class="it" data-open="' + esc(x[0].id) + '">' + img(x[0], 52, false) + '<b>' + esc(x[0].name.replace(/\s*\(.*\)$/, '')) + '</b><small>' + esc(x[1][0]) + '</small><a class="pin" href="' + mapUrl(x[1]) + '" onclick="event.stopPropagation()" title="Open this place on the game map">📍 map</a>' + tv(x[1][2], x[1][3], x[1][0]) + '</div>'; }).join('') + '</div></details>'; }).join('') + '</div>'; }).join('') + '</div>';
+    document.getElementById('azl').innerHTML = az.map(function (e) { return '<div class="azr" data-open="' + esc(e.id) + '">' + img(e, 40, true) + '<div><b>' + esc(e.name) + '</b><small>' + esc((D.get(e.p) || {}).name || GN[e.group]) + ' · H ' + esc(e.H) + ' · ' + esc(CUTN[e.cut] || '') + (e.ph ? ' · ' + esc(e.ph) : '') + '</small></div></div>'; }).join('');
+    document.getElementById('sys').innerHTML = Object.keys(SYSN).map(function (s) { var es = L.filter(function (e) { return e.sys === s && !e.p; }); return es.length ? '<div class="box"><h3>' + SYSN[s] + '</h3><div class="sub">' + esc(SYSAX[s]) + '</div><div class="grid">' + es.map(tile).join('') + '</div></div>' : ''; }).join('');
+    var PH = [['chatoyancy', "Chatoyancy (cat's eye)", 'Parallel fibres or tubes reflect a single line of light across a domed stone.'], ['asterism', 'Asterism (stars)', 'Two or three sets of needles make a 4- or 6-rayed star.'], ['colour change', 'Colour change', 'Looks different in daylight and incandescent light.'], ['play-of-color', 'Play-of-color', 'Silica spheres in opal diffract light into flashes of spectral colour.'], ['adularescence', 'Adularescence', 'A soft floating sheen from thin feldspar layers (moonstone).'], ['labradorescence', 'Labradorescence', 'Metallic flashes of colour from layers in labradorite.'], ['aventurescence', 'Aventurescence', 'Glitter from tiny reflective platelets (aventurine, sunstone).'], ['iridescence', 'Iridescence', 'Thin films or layers splitting light into rainbow colours.'], ['druzy', 'Druzy', 'A sparkling crust of tiny crystals.'], ['fluorescence', 'Fluorescence', 'Glows under ultraviolet light.'], ['pleochroism', 'Pleochroism', 'Different colours along different crystal directions.'], ['tenebrescence', 'Tenebrescence', 'Reversible colour change on exposure to light.']];
+    document.getElementById('ph').innerHTML = PH.map(function (p) { var es = L.filter(function (e) { return e.ph && e.ph.toLowerCase().indexOf(p[0]) >= 0; }); return es.length ? '<div class="box"><h3>' + p[1] + '</h3><div class="sub">' + p[2] + '</div><div class="grid">' + es.map(tile).join('') + '</div></div>' : ''; }).join('');
+    document.getElementById('trl').innerHTML = L.filter(function (e) { return e.tr; }).map(tile).join('');
+    if (LOC) {   // famous localities, grouped by mineral (filters apply to the mineral)
+      var seenL = {}, groups = []; L.forEach(function (e) { (e.lv || []).forEach(function (v) { if (seenL[v.id]) return; seenL[v.id] = 1; var g = v.e && v.e.p && D.get(v.e.p) && /^(corundum|beryl|chrysoberyl|garnet|tourmaline|quartz|chalcedony|opal|jade|orthoclase)$/.test(v.e.p) ? D.get(v.e.p) : v.e || e; var gi = groups.filter(function (x) { return x[0] === g; })[0]; if (!gi) groups.push(gi = [g, []]); gi[1].push(v); }); });
+      document.getElementById('locl').innerHTML = groups.map(function (g) { return '<div class="box"><h3>' + esc(g[0].name) + ' <span style="color:var(--mute);font-size:11px;text-transform:none">· ' + g[1].length + ' localit' + (g[1].length > 1 ? 'ies' : 'y') + '</span></h3>' + g[1].map(lvRow).join('') + '</div>'; }).join('') || '<p class="sub">Nothing matches.</p>'; }
+    if (HB) {   // habits, host rocks, environments, cleavage, ores — each with the minerals that show it
+      var few = function (es, n) { return '<div class="grid" style="margin-top:4px">' + es.slice(0, n || 14).map(tile).join('') + (es.length > (n || 14) ? '<span class="sub" style="align-self:center">+' + (es.length - (n || 14)) + ' more — use the filters above</span>' : '') + '</div>'; };
+      var sp = L.filter(function (e) { return !e.p || e.arr !== (D.get(e.p) || {}).arr || e.matrix !== (D.get(e.p) || {}).matrix; });
+      document.getElementById('why').innerHTML = '<div class="box"><h3>Why habit varies</h3><div class="wl">' + HB.WHY.map(function (w0) { return '<div class="wc" style="flex:1 1 220px"><b style="color:#cfe0ff">' + esc(w0[0]) + '</b><div class="sub" style="margin:2px 0 0">' + esc(w0[1]) + '</div></div>'; }).join('') + '</div></div>';
+      document.getElementById('habl').innerHTML = Object.keys(HB.HABIT).map(function (k) { var H0 = HB.HABIT[k], es = sp.filter(function (e) { return HB.terms(e.habit).indexOf(k) >= 0; }).sort(function (a, b) { return HB.pos(a.habit, k) - HB.pos(b.habit, k) || (b.value || 0) - (a.value || 0); }); return '<div class="box"><h3>' + esc(H0[0]) + '</h3><div class="sub">' + esc(H0[1]) + ' <i>e.g. ' + esc(H0[2]) + '</i></div>' + (es.length ? few(es, 12) : '') + '</div>'; }).join('');
+      document.getElementById('rockl').innerHTML = Object.keys(HB.MX).filter(function (k) { return k !== 'none'; }).map(function (k) { var M = HB.MX[k], es = sp.filter(function (e) { return e.matrix === k; }); if (!es.length) return '';
+        return '<div class="box"><h3><span style="display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:linear-gradient(135deg,' + M.c.map(function (c) { return c[0]; }).join(',') + ');border:1px solid rgba(255,255,255,.3)"></span> ' + esc(M.n) + ' <span style="color:var(--mute);font-size:11px;text-transform:none">· ' + esc(M.k) + '</span></h3><div class="sub">' + esc(M.d) + ' <i>' + esc(M.soil) + '</i></div>' + few(es, 14) + '</div>'; }).join('');
+      document.getElementById('envl').innerHTML = Object.keys(HB.ENV).map(function (k) { var es = sp.filter(function (e) { return e.env === k; }); if (!es.length) return ''; return '<div class="box"><h3>' + esc(HB.ENV[k][0]) + '</h3><div class="sub">' + esc(HB.ENV[k][1]) + '</div>' + few(es, 14) + '</div>'; }).join('');
+      document.getElementById('clvl').innerHTML = '<div class="box"><table class="ptab">' + HB.CLEAVE.map(function (c) { return '<tr><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td style="color:var(--mute)">' + esc(c[2]) + '</td></tr>'; }).join('') + '</table></div>';
+      document.getElementById('orel').innerHTML = Object.keys(HB.ORE).map(function (k) { var O = HB.ORE[k], es = sp.filter(function (e) { return e.ore === k; }); return '<div class="box"><h3>' + esc(O[0]) + '</h3><div class="sub">' + esc(O[1]) + ' <i>e.g. ' + esc(O[2]) + '</i></div>' + (es.length ? few(es, 16) : '') + '</div>'; }).join('')
+        + '<div class="box"><h3>How ore deposits form</h3><table class="ptab">' + HB.OREFORM.map(function (f) { return '<tr><td><b>' + esc(f[0]) + '</b></td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table></div>';
+    }
+    var imgs = document.querySelectorAll('img.im[data-id],img.im[data-loc]'); Array.prototype.forEach.call(imgs, function (el) { if (io) io.observe(el); else draw(el); });
+  }
+  var SYSAX = { cubic: 'a = b = c · α = β = γ = 90° — four 3-fold axes: cubes, octahedra, dodecahedra, tetrahedra', tetragonal: 'a = b ≠ c · all 90° — one 4-fold axis: square prisms and dipyramids', hexagonal: 'a = b ≠ c · γ = 120° — one 6-fold axis: six-sided prisms and plates',
+    trigonal: 'a = b ≠ c · γ = 120° (3-fold axis) — rhombohedra, scalenohedra, trigonal prisms', orthorhombic: 'a ≠ b ≠ c · all 90° — three 2-fold axes: prisms with wedge or pyramid ends', monoclinic: 'a ≠ b ≠ c · α = γ = 90° ≠ β — one 2-fold axis: tilted prisms and plates',
+    triclinic: 'a ≠ b ≠ c · α ≠ β ≠ γ ≠ 90° — no rotation axes: blades and skewed plates', amorphous: 'no crystal lattice — opal, obsidian, tektites, amber, jet' };
+  function open(id) { var e = D.get(id); if (!e) return; var par = e.p && D.get(e.p), rows = [['Chemical group', (GN[e.group] || e.group) + (e.s ? ' · ' + D.SUB[e.s] : '')], ['Species / parent', par ? '<a href="#" data-open="' + esc(par.id) + '">' + esc(par.name) + '</a>' : '—'], ['Formula', esc(e.formula)], ['Crystal system', SYSN[e.sys] || e.sys],
+      ['Mohs hardness', esc(e.H)], ['Refractive index', esc(e.RI)], ['Specific gravity', esc(e.SG)], ['Dispersion', e.d ? e.d.toFixed(3) : '—'], ['Lustre', esc(e.luster)], ['Colours', esc(e.colors)], ['Phenomena', esc(e.ph || '—')], ['Used as', esc(CUTN[e.cut] || '')]];
+    if (HB && e.habit) rows.splice(4, 0, ['Crystal habit', esc(e.habit) + '<br>' + HB.terms(e.habit).map(function (t) { return '<a href="#habits" class="rb" title="' + esc(HB.HABIT[t][1]) + '" style="text-decoration:none">' + esc(HB.HABIT[t][0]) + '</a>'; }).join(' ')], ['Cleavage / fracture', esc(e.cleave || '—')]);
+    if (HB && e.matrix && HB.MX[e.matrix] && e.matrix !== 'none') { var MXe = HB.MX[e.matrix]; rows.push(['Grows in (host rock)', '<span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:' + MXe.c[0][0] + ';border:1px solid rgba(255,255,255,.3)"></span> <b>' + esc(MXe.n) + '</b> — ' + esc(MXe.d) + (MXe.soil ? '<br><span style="color:var(--mute)">Soil: ' + esc(MXe.soil) + '</span>' : '')]); }
+    if (HB && HB.ENV[e.env]) rows.push(['How it formed', '<b>' + esc(HB.ENV[e.env][0]) + '</b> — ' + esc(HB.ENV[e.env][1])]);
+    if (HB && e.ore && HB.ORE[e.ore]) rows.push(['Ore type', '<a href="#ores">' + esc(HB.ORE[e.ore][0]) + '</a>']);
+    if (e.tr) rows.push(['Treatment / assembly', '<span class="tr">' + esc(e.tr) + '</span>']); if (e.al && e.al.length) rows.push(['Also called', esc(e.al.join(', '))]);
+    if (e.rarity) rows.push(['Rarity', '<b>' + esc(GEO.RAR[e.rarity] || '') + '</b>' + (e.rnote ? '<br><span style="color:var(--mute)">' + esc(e.rnote) + '</span>' : e.p ? ' <span style="color:var(--mute)">(how rare gem-quality material is)</span>' : ' <span style="color:var(--mute)">(how widespread the mineral is, from Mindat locality counts)</span>')]);
+    if (e.uses) rows.push(['Industrial & economic uses', esc(e.uses) + (e.crit ? ' <span class="rb">U.S. critical mineral</span>' : '')]);
+    if (e.price) rows.push(['Reference value', '≈ $' + Number(e.price[0]).toLocaleString() + ' ' + esc(e.price[1])]);
+    if (e.value) rows.push(['Real-world value index', '<b>' + e.value + '</b> / 100 <span style="color:var(--mute)">(price × rarity × industrial importance — sets its value in the game)</span>']);
+    if (e.locs && e.locs.length) rows.push(['Where it\'s found', e.locs.map(function (l) { return esc(l[0]) + ', ' + esc(GEO.CC[l[1]] || l[1]) + ' <a class="pin" href="' + mapUrl(l) + '">📍 plots here</a>' + tv(l[2], l[3], l[0]); }).join('<br>')]);
+    if (e.loc) rows.push(['Notes on localities', esc(e.loc)]);
+    var vars = D.list.filter(function (v) { return v.p === e.id; }), lvs = (e.lv || []);
+    document.getElementById('dlgc').innerHTML = '<h2 style="margin:4px 0 4px 0;border:0">' + esc(e.name) + '</h2><div class="tgl"><button data-v="0" class="on">Rough / crystal</button>' + (/[fc]/.test(e.cut) ? '<button data-v="1">' + (/f/.test(e.cut) ? 'Faceted (ray-traced)' : 'Polished') + '</button>' : '') + '</div><div id="gv360"></div><div class="sub" style="text-align:center">Drag to turn it 360° · pinch or scroll to zoom</div>'
+      + '<p style="font-size:14px">' + esc(e.note) + '</p><table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'
+      + (lvs.length ? '<h3 style="margin-top:12px">Famous localities</h3><div class="sub">Tap one to see the locality\'s own look in 360°.</div>' + lvs.map(lvRow).join('') : '')
+      + '<div id="mdvar" class="sub" style="margin-top:8px"></div>'
+      + (vars.length ? '<h3 style="margin-top:12px">Varieties</h3><div class="grid">' + vars.map(tile).join('') + '</div>' : '')
+      + (function () { var P = GEO.prodFor(e); if (!P) return ''; return '<h3 style="margin-top:12px">World mine production 2025</h3><table class="ptab">' + P.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td style="text-align:right">' + Number(r[1]).toLocaleString() + ' ' + esc(P.unit) + '</td></tr>'; }).join('') + '<tr><td><b>World</b></td><td style="text-align:right"><b>' + esc(P.world) + '</b></td></tr></table><div class="sub">' + esc(P.price) + ' · Source: ' + esc(P.src) + '</div>'; })()
+      + '<div id="mdlive" class="sub" style="margin-top:10px">Checking Mindat…</div>'
+      + '<p style="margin-top:6px"><a href="' + D.mindat(e) + '" target="_blank" rel="noopener">Look up on Mindat ↗</a></p>';
+    liveMindat(e); liveVarieties(e);
+    document.getElementById('dlg').style.display = 'flex'; document.querySelector('#dlg .p').scrollTop = 0; Array.prototype.forEach.call(document.querySelectorAll('#dlgc img.im[data-id],#dlgc img.im[data-loc]'), draw);
+    var box = document.getElementById('gv360'); function view(cut) { stopView(); if (window.TMGemView) VIEW = window.TMGemView.mount(box, { name: e.name }, { cut: cut }); if (!VIEW) box.innerHTML = bigImg(e, cut);
+      Array.prototype.forEach.call(document.querySelectorAll('#dlgc .tgl button'), function (b) { b.classList.toggle('on', (b.getAttribute('data-v') === '1') === cut); }); }
+    Array.prototype.forEach.call(document.querySelectorAll('#dlgc .tgl button'), function (b) { b.onclick = function () { view(b.getAttribute('data-v') === '1'); }; });
+    view(false); }
+  // live record from Mindat via the game server (the API key stays on the server)
+  var API = (window.RUNTIME_CONFIG && window.RUNTIME_CONFIG.GAME_API) || '';
+  function liveMindat(e) { var el = document.getElementById('mdlive'); if (!el || !API) { if (el) el.textContent = ''; return; } var nm = (D.get(e.p) && !/opal|garnet|tourmaline|quartz|chalcedony/i.test(e.p) ? e.name : e.name).replace(/\s*\(.*\)$/, '').replace(/ Garnet$| Tourmaline$/, '');
+    fetch(API + '/mindat/mineral?name=' + encodeURIComponent(nm)).then(function (r) { return r.json(); }).then(function (d) { var m = d && d.mineral; if (!el.isConnected) return; if (!d.ok || !m || !m.found) { el.textContent = d && d.configured === false ? '' : 'No exact Mindat record for "' + nm + '".'; return; }
+      var bits = [['Mindat ID', m.id], ['Formula (Mindat)', m.mindat_formula || m.ima_formula], ['IMA status', m.ima_status], ['Crystal system', m.csystem], ['Hardness', m.hmin ? m.hmin + (m.hmax && m.hmax !== m.hmin ? '–' + m.hmax : '') : null], ['Density', m.dmeas || m.dcalc], ['Streak', m.streak], ['Type locality', m.type_locality], ['Discovered', m.discovery_year], ['Industrial uses (Mindat)', m.industrial], ['Geological occurrence', m.occurrence], ['Fluorescence', m.luminescence], ['Localities on Mindat', m.loccount || m.locality_count || m.mindat_loccount]].filter(function (b) { return b[1] != null && b[1] !== ''; });
+      el.innerHTML = '<b style="color:#9fd0ff">Live from Mindat.org</b><table class="ptab">' + bits.map(function (b) { return '<tr><td>' + esc(b[0]) + '</td><td>' + esc(String(b[1]).replace(/<[^>]*>/g, '')) + '</td></tr>'; }).join('') + '</table><a href="' + esc(m.url) + '" target="_blank" rel="noopener">Open the Mindat page ↗</a>'; }).catch(function () { if (el.isConnected) el.textContent = ''; }); }
+  // Mindat's own list of named varieties of the species (Blue John, chlorophane …)
+  function liveVarieties(e) { var el = document.getElementById('mdvar'); if (!el || !API) return; var sp = (e.p && D.get(e.p) && !/^(quartz|chalcedony|beryl|corundum|garnet|tourmaline|opal)$/.test(e.id) ? D.get(e.p) : e).name.replace(/\s*\(.*\)$/, '').replace(/ Garnet$| Tourmaline$/, '');
+    fetch(API + '/mindat/varieties?name=' + encodeURIComponent(sp)).then(function (r) { return r.json(); }).then(function (d) { if (!el.isConnected || !d || !d.ok || !(d.varieties || []).length) return;
+      el.innerHTML = '<b style="color:#9fd0ff">Varieties of ' + esc(d.name) + ' recognised by Mindat</b><div style="font-size:12.5px;line-height:1.7">' + d.varieties.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' + (x.colour ? ' <span style="color:var(--mute)">(' + esc(x.colour) + ')</span>' : ''); }).join(' · ') + '</div>'; }).catch(function () {}); }
+  // a famous-locality specimen: its own look, signature, premium, map pin and Mindat's notes on the locality
+  function openLoc(id) { var v = LOC && LOC.get(id); if (!v) return; var e = v.e || {};
+    document.getElementById('dlgc').innerHTML = '<h2 style="margin:4px 0 2px 0;border:0">' + esc(v.name) + '</h2><div class="sub">' + esc(v.place) + ', ' + esc(GEO.CC[v.cc] || v.cc) + ' · ' + v.lat.toFixed(2) + ', ' + v.lng.toFixed(2) + '</div>'
+      + '<div class="tgl"><button data-v="0" class="on">Specimen</button>' + (/[fc]/.test(e.cut || '') ? '<button data-v="1">' + (/f/.test(e.cut) ? 'Cut (ray-traced)' : 'Polished') + '</button>' : '') + '</div><div id="gv360"></div><div class="sub" style="text-align:center">Drag to turn it 360° · pinch or scroll to zoom</div>'
+      + '<p style="font-size:14px">' + esc(v.trait) + '</p><table>' + [['Mineral', e.id ? '<a href="#" data-open="' + esc(e.id) + '">' + esc(e.name) + '</a>' : esc(v.species)], ['Trade premium', '×' + v.prem + ' over typical ' + esc(e.name || '') + ' <span style="color:var(--mute)">(what the trade pays for this origin)</span>'], ['In the game', esc(v.rar) + ' find on plots within ~' + v.km + ' km · <a class="pin" href="./?lat=' + v.lat + '&lng=' + v.lng + '&z=11">📍 mine here</a>' + tv(v.lat, v.lng, v.place.split(',')[0])]]
+        .concat(e.habit ? [['Typical habit of the species', esc(e.habit)]] : []).map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'
+      + '<div id="mdloc" class="sub" style="margin-top:10px">' + (API ? 'Asking Mindat about this locality…' : '') + '</div>'
+      + '<p><a href="https://www.mindat.org/search.php?search=' + encodeURIComponent(v.place.split(/[,(–]/)[0].trim()) + '" target="_blank" rel="noopener">Search Mindat ↗</a></p>';
+    document.getElementById('dlg').style.display = 'flex'; document.querySelector('#dlg .p').scrollTop = 0;
+    var box = document.getElementById('gv360'); function view(cut) { stopView(); if (window.TMGemView) VIEW = window.TMGemView.mount(box, { specId: v.id, name: v.name }, { cut: cut });
+      Array.prototype.forEach.call(document.querySelectorAll('#dlgc .tgl button'), function (b) { b.classList.toggle('on', (b.getAttribute('data-v') === '1') === cut); }); }
+    Array.prototype.forEach.call(document.querySelectorAll('#dlgc .tgl button'), function (b) { b.onclick = function () { view(b.getAttribute('data-v') === '1'); }; }); view(false);
+    if (API) fetch(API + '/mindat/locality?q=' + encodeURIComponent(v.place.split(/[,(–]/)[0].trim()) + '&lat=' + v.lat + '&lng=' + v.lng).then(function (r) { return r.json(); }).then(function (d) { var el = document.getElementById('mdloc'); if (!el || !el.isConnected) return; var L0 = d && d.locality;
+      if (!d || !d.ok || !L0 || !L0.found) { el.textContent = ''; return; }
+      el.innerHTML = '<b style="color:#9fd0ff">Mindat.org locality</b><br><a href="' + esc(L0.url) + '" target="_blank" rel="noopener">' + esc(L0.name) + '</a>' + (L0.description ? '<div style="color:#cdd6ea;font-size:12.5px;margin-top:3px">' + esc(L0.description) + '</div>' : ''); }).catch(function () { var el = document.getElementById('mdloc'); if (el) el.textContent = ''; }); }
+  var VIEW = null; function stopView() { if (VIEW && VIEW.stop) VIEW.stop(); VIEW = null; var b = document.getElementById('gv360'); if (b) b.innerHTML = ''; }
+  function bigImg(e, cut) { var u = null; try { u = A.url({ name: e.name }, 150, cut ? { cut: true } : null); } catch (_) {} return u ? '<img src="' + u + '" width="150" height="150" alt="">' : ''; }
+  document.addEventListener('click', function (ev) { var t = ev.target.closest ? ev.target.closest('[data-open],[data-oloc]') : null; if (!t || (ev.target.closest('a.pin'))) return; ev.preventDefault(); if (t.hasAttribute('data-oloc')) openLoc(t.getAttribute('data-oloc')); else open(t.getAttribute('data-open')); });
+  function shown() { return document.getElementById('dlg').style.display === 'flex'; }
+  function hideDlg() { stopView(); document.getElementById('dlg').style.display = 'none'; document.body.style.overflow = ''; }
+  function closeDlg() { if (!shown()) return; if (history.state && history.state.tmAtlas) history.back(); else hideDlg(); }   // the back button / gesture closes the card too
+  window.addEventListener('popstate', function () { if (shown()) hideDlg(); });
+  // every card opened pushes one history entry so “back” returns to the list instead of leaving the page
+  (function () { var d0 = document.getElementById('dlg'), mo = new MutationObserver(function () { if (shown() && !(history.state && history.state.tmAtlas)) { try { history.pushState({ tmAtlas: 1 }, ''); } catch (_) {} document.body.style.overflow = 'hidden'; } }); mo.observe(d0, { attributes: true, attributeFilter: ['style'] }); })();
+  document.querySelector('#dlg .x').onclick = closeDlg; document.querySelector('#dlg .bk').onclick = closeDlg;
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeDlg(); });
+  document.getElementById('dlg').addEventListener('click', function (ev) { if (ev.target.id === 'dlg') closeDlg(); });
+  var fg = document.getElementById('fg'); D.GROUPS.forEach(function (g) { fg.insertAdjacentHTML('beforeend', '<option value="' + g[0] + '">' + esc(g[1]) + '</option>'); });
+  var t0; document.getElementById('q').addEventListener('input', function (ev) { clearTimeout(t0); t0 = setTimeout(function () { Q = ev.target.value.trim().toLowerCase(); render(); }, 200); });
+  fg.onchange = function () { FG = fg.value; render(); }; document.getElementById('fc').onchange = function (ev) { FC = ev.target.value; render(); };
+  var fl = document.getElementById('floc'), conts = {}, ctry = {}; D.list.forEach(function (e) { (e.continents || []).forEach(function (c) { conts[c] = (conts[c] || 0) + 1; }); (e.countries || []).forEach(function (c) { ctry[c] = (ctry[c] || 0) + 1; }); });
+  fl.insertAdjacentHTML('beforeend', '<optgroup label="Continents">' + Object.keys(conts).sort().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</optgroup><optgroup label="Countries">' + Object.keys(ctry).sort().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</optgroup>');
+  if (HB) { var fh = document.getElementById('fhab'), fm = document.getElementById('fmx');
+    Object.keys(HB.HABIT).forEach(function (k) { fh.insertAdjacentHTML('beforeend', '<option value="' + k + '">' + esc(HB.HABIT[k][0]) + '</option>'); });
+    Object.keys(HB.MX).forEach(function (k) { if (k !== 'none') fm.insertAdjacentHTML('beforeend', '<option value="' + k + '">' + esc(HB.MX[k].n) + '</option>'); });
+    fh.onchange = function () { FH = fh.value; render(); }; fm.onchange = function () { FM = fm.value; render(); }; }
+  fl.onchange = function () { FL = fl.value; render(); }; document.getElementById('frar').onchange = function (ev) { FR = ev.target.value; render(); }; document.getElementById('fcrit').onchange = function (ev) { FCR = ev.target.checked; render(); };
+  document.getElementById('fsort').onchange = function (ev) { FS = ev.target.value; if (FS === 'near' && !HERE && navigator.geolocation) navigator.geolocation.getCurrentPosition(function (p) { HERE = [p.coords.latitude, p.coords.longitude]; render(); }, function () { HERE = [46.87, -113.99]; render(); }); render(); };
+  // ?near=lat,lng — opened from a plot: sort by distance and show what Mindat records around that spot
+  (function () { var m = /[?&]near=(-?[\d.]+),(-?[\d.]+)/.exec(location.search); if (!m) return; HERE = [parseFloat(m[1]), parseFloat(m[2])]; FS = 'near'; document.getElementById('fsort').value = 'near';
+    var nb = document.getElementById('nearbox'); nb.innerHTML = '<div class="box"><h3>Minerals recorded near ' + HERE[0].toFixed(3) + ', ' + HERE[1].toFixed(3) + '</h3><div class="sub" id="nearlive">Asking Mindat…</div><a class="btn" href="./?lat=' + HERE[0] + '&lng=' + HERE[1] + '&z=14">📍 Back to this spot on the map</a></div>';
+    if (!API) return; fetch(API + '/mindat/near?lat=' + HERE[0] + '&lng=' + HERE[1] + '&km=25').then(function (r) { return r.json(); }).then(function (d) { var el = document.getElementById('nearlive'); if (!d || !d.ok) { el.textContent = 'Live Mindat data isn\'t available right now.'; return; }
+      var known = d.minerals.map(function (x) { return [x, D.get(x.name)]; });
+      el.innerHTML = 'Mindat lists <b>' + d.minerals.length + '</b> minerals at ' + d.localities.length + ' localities within ~' + d.km + ' km (in the game atlas: ' + known.filter(function (k) { return k[1]; }).length + ').'
+        + '<div class="grid" style="margin-top:6px">' + known.filter(function (k) { return k[1]; }).map(function (k) { return '<div class="it" data-open="' + esc(k[1].id) + '">' + img(k[1], 52, false) + '<b>' + esc(k[1].name) + '</b><small>' + k[0].localities + ' localit' + (k[0].localities === 1 ? 'y' : 'ies') + '</small></div>'; }).join('') + '</div>'
+        + '<details style="margin-top:6px"><summary>All ' + d.minerals.length + ' minerals (Mindat)</summary><div style="font-size:12px;line-height:1.7">' + d.minerals.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>'; }).join(' · ') + '</div></details>'
+        + '<details><summary>Localities</summary><div style="font-size:12px;line-height:1.6">' + d.localities.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + '</a>' + (l.km != null ? ' · ' + l.km + ' km' : ''); }).join('<br>') + '</div></details>';
+      Array.prototype.forEach.call(el.querySelectorAll('img.im[data-id]'), draw); }).catch(function () { var el = document.getElementById('nearlive'); if (el) el.textContent = 'Live Mindat data isn\'t available right now.'; }); })();
+  if (GAME) { var gh = document.getElementById('gamehint'); if (gh) gh.style.display = 'block'; }
+  render();
+  var SP = [['yogo_sapphire', 'Yogo Sapphire'], ['bitterroot_sapphire', 'Bitterroot Sapphire'], ['rock_creek_garnet', 'Rock Creek Garnet'], ['gold_creek_nugget', 'Gold Creek Nugget'], ['blackfoot_gold', 'Blackfoot River Gold'], ['butte_copper', 'Butte Native Copper'], ['flint_creek_rhodonite', 'Flint Creek Rhodonite'], ['cabinet_tourmaline', 'Cabinet Mtn. Schorl'], ['montana_fluorite', 'Montana Fluorite'], ['idaho_stibnite', 'Idaho Stibnite'],
+    ['clark_fork_pyrite', 'Clark Fork Pyrite'], ['lightning_quartz', 'Lightning Creek Quartz'], ['stillwater_chromite', 'Stillwater Chromite'], ['stillwater_pge', 'Stillwater PGE'], ['flint_creek_tetrahedrite', 'Flint Creek Tetrahedrite'], ['sapphire_mtn_kyanite', 'Sapphire Mtn. Kyanite'], ['noxon_cinnabar', 'Noxon Cinnabar'], ['bitterroot_muscovite', 'Bitterroot Muscovite'], ['helena_calcite', 'Helena Calcite'], ['idaho_zircon', 'Idaho Placer Zircon']];
+  document.getElementById('spec').innerHTML = SP.map(function (s) { var u = A.url({ specId: s[0], name: s[1] }, 64); return '<div class="it">' + (u ? '<img class="im" src="' + u + '" width="64" height="64" alt="">' : '') + '<b>' + esc(s[1]) + '</b></div>'; }).join('');
+  var h = (location.hash || '').slice(1); if (h && LOC && LOC.get(h)) openLoc(h); else if (h && D.get(h)) open(h);
+})();
+</script>
+</body>
+</html>

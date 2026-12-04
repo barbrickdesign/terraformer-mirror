@@ -1,0 +1,1134 @@
+{
+"v": 1,
+"units": "mm",
+"parts": [
+{
+"name": "10Faceplate RPM",
+"folder": "austin",
+"file": "gembot-parts/austin/10Faceplate RPM.gbp",
+"kb": 8,
+"tris": 964,
+"mm": [
+66.2,
+151.2,
+2.7
+]
+},
+{
+"name": "11front side support rail",
+"folder": "austin",
+"file": "gembot-parts/austin/11front side support rail.gbp",
+"kb": 4,
+"tris": 498,
+"mm": [
+136.64,
+60.0,
+4.0
+]
+},
+{
+"name": "12Hex Nut Handle",
+"folder": "austin",
+"file": "gembot-parts/austin/12Hex Nut Handle.gbp",
+"kb": 0,
+"tris": 44,
+"mm": [
+31.03,
+35.83,
+26.0
+]
+},
+{
+"name": "13Large Zaxis Support platform",
+"folder": "austin",
+"file": "gembot-parts/austin/13Large Zaxis Support platform.gbp",
+"kb": 33,
+"tris": 3832,
+"mm": [
+136.64,
+197.8,
+4.0
+]
+},
+{
+"name": "14Magnet holder single side",
+"folder": "austin",
+"file": "gembot-parts/austin/14Magnet holder single side.gbp",
+"kb": 5,
+"tris": 540,
+"mm": [
+33.5,
+62.52,
+8.6
+]
+},
+{
+"name": "15numb plate bezel",
+"folder": "austin",
+"file": "gembot-parts/austin/15numb plate bezel.gbp",
+"kb": 4,
+"tris": 480,
+"mm": [
+100.0,
+93.0,
+2.7
+]
+},
+{
+"name": "16Protractor base",
+"folder": "austin",
+"file": "gembot-parts/austin/16Protractor base.gbp",
+"kb": 15,
+"tris": 1750,
+"mm": [
+152.74,
+71.63,
+58.97
+]
+},
+{
+"name": "17Protractor nut",
+"folder": "austin",
+"file": "gembot-parts/austin/17Protractor nut.gbp",
+"kb": 2,
+"tris": 172,
+"mm": [
+22.07,
+25.4,
+16.0
+]
+},
+{
+"name": "18Protractor pivot arm",
+"folder": "austin",
+"file": "gembot-parts/austin/18Protractor pivot arm.gbp",
+"kb": 11,
+"tris": 1280,
+"mm": [
+52.2,
+30.11,
+34.77
+]
+},
+{
+"name": "19Pump bracket",
+"folder": "austin",
+"file": "gembot-parts/austin/19Pump bracket.gbp",
+"kb": 7,
+"tris": 840,
+"mm": [
+38.82,
+92.84,
+23.0
+]
+},
+{
+"name": "1arbor thumbscrew",
+"folder": "austin",
+"file": "gembot-parts/austin/1arbor thumbscrew.gbp",
+"kb": 1,
+"tris": 116,
+"mm": [
+42.0,
+42.0,
+45.0
+]
+},
+{
+"name": "2020_Wire_Clip",
+"folder": "austin",
+"file": "gembot-parts/austin/2020_Wire_Clip.gbp",
+"kb": 2,
+"tris": 168,
+"mm": [
+20.19,
+32.25,
+4.0
+]
+},
+{
+"name": "20rear support rail",
+"folder": "austin",
+"file": "gembot-parts/austin/20rear support rail.gbp",
+"kb": 4,
+"tris": 494,
+"mm": [
+128.64,
+31.97,
+4.0
+]
+},
+{
+"name": "21Rigth side support rail",
+"folder": "austin",
+"file": "gembot-parts/austin/21Rigth side support rail.gbp",
+"kb": 9,
+"tris": 1056,
+"mm": [
+44.0,
+197.8,
+4.0
+]
+},
+{
+"name": "22Riser Block",
+"folder": "austin",
+"file": "gembot-parts/austin/22Riser Block.gbp",
+"kb": 8,
+"tris": 968,
+"mm": [
+34.0,
+30.97,
+19.52
+]
+},
+{
+"name": "23rpm sensor bracket",
+"folder": "austin",
+"file": "gembot-parts/austin/23rpm sensor bracket.gbp",
+"kb": 7,
+"tris": 768,
+"mm": [
+91.04,
+103.04,
+10.0
+]
+},
+{
+"name": "24Top extra support rail brackets left and right",
+"folder": "austin",
+"file": "gembot-parts/austin/24Top extra support rail brackets left and right.gbp",
+"kb": 11,
+"tris": 1244,
+"mm": [
+53.0,
+92.5,
+34.0
+]
+},
+{
+"name": "25Top horizontal stiffener plate",
+"folder": "austin",
+"file": "gembot-parts/austin/25Top horizontal stiffener plate.gbp",
+"kb": 16,
+"tris": 1868,
+"mm": [
+45.0,
+219.8,
+56.76
+]
+},
+{
+"name": "26Top Motor end plate",
+"folder": "austin",
+"file": "gembot-parts/austin/26Top Motor end plate.gbp",
+"kb": 6,
+"tris": 732,
+"mm": [
+52.0,
+43.46,
+8.0
+]
+},
+{
+"name": "27Top Motor Support large bracket",
+"folder": "austin",
+"file": "gembot-parts/austin/27Top Motor Support large bracket.gbp",
+"kb": 18,
+"tris": 2032,
+"mm": [
+97.74,
+91.46,
+52.0
+]
+},
+{
+"name": "28top screw risers X2",
+"folder": "austin",
+"file": "gembot-parts/austin/28top screw risers X2.gbp",
+"kb": 2,
+"tris": 212,
+"mm": [
+19.6,
+60.0,
+5.5
+]
+},
+{
+"name": "29USB Clamp",
+"folder": "austin",
+"file": "gembot-parts/austin/29USB Clamp.gbp",
+"kb": 8,
+"tris": 936,
+"mm": [
+70.0,
+70.0,
+16.84
+]
+},
+{
+"name": "2Bottom wide plate",
+"folder": "austin",
+"file": "gembot-parts/austin/2Bottom wide plate.gbp",
+"kb": 9,
+"tris": 1068,
+"mm": [
+37.5,
+216.61,
+42.0
+]
+},
+{
+"name": "30vertical rail offsets X2",
+"folder": "austin",
+"file": "gembot-parts/austin/30vertical rail offsets X2.gbp",
+"kb": 5,
+"tris": 612,
+"mm": [
+41.0,
+48.0,
+4.0
+]
+},
+{
+"name": "31StepperFlag",
+"folder": "austin",
+"file": "gembot-parts/austin/31StepperFlag.gbp",
+"kb": 10,
+"tris": 1150,
+"mm": [
+15.0,
+53.12,
+5.0
+]
+},
+{
+"name": "3brackets inverter and controller",
+"folder": "austin",
+"file": "gembot-parts/austin/3brackets inverter and controller.gbp",
+"kb": 12,
+"tris": 1416,
+"mm": [
+45.0,
+113.62,
+27.0
+]
+},
+{
+"name": "4Drip pan riser",
+"folder": "austin",
+"file": "gembot-parts/austin/4Drip pan riser.gbp",
+"kb": 2,
+"tris": 238,
+"mm": [
+46.0,
+69.76,
+17.0
+]
+},
+{
+"name": "5Drip tube clamp",
+"folder": "austin",
+"file": "gembot-parts/austin/5Drip tube clamp.gbp",
+"kb": 8,
+"tris": 912,
+"mm": [
+31.03,
+45.06,
+10.0
+]
+},
+{
+"name": "6Elevaton motor frame and back plate",
+"folder": "austin",
+"file": "gembot-parts/austin/6Elevaton motor frame and back plate.gbp",
+"kb": 24,
+"tris": 2744,
+"mm": [
+112.0,
+70.5,
+36.8
+]
+},
+{
+"name": "7Faceplate Drip",
+"folder": "austin",
+"file": "gembot-parts/austin/7Faceplate Drip.gbp",
+"kb": 6,
+"tris": 692,
+"mm": [
+66.2,
+63.2,
+2.7
+]
+},
+{
+"name": "8Faceplate LED",
+"folder": "austin",
+"file": "gembot-parts/austin/8Faceplate LED.gbp",
+"kb": 11,
+"tris": 1248,
+"mm": [
+86.74,
+134.23,
+8.5
+]
+},
+{
+"name": "9Faceplate Numpad",
+"folder": "austin",
+"file": "gembot-parts/austin/9Faceplate Numpad.gbp",
+"kb": 4,
+"tris": 480,
+"mm": [
+100.0,
+93.0,
+2.7
+]
+},
+{
+"name": "lcdBackImprovedSigned",
+"folder": "austin",
+"file": "gembot-parts/austin/lcdBackImprovedSigned.gbp",
+"kb": 187,
+"tris": 21266,
+"mm": [
+109.0,
+78.96,
+47.57
+]
+},
+{
+"name": "SD_Card_Holder",
+"folder": "austin",
+"file": "gembot-parts/austin/SD_Card_Holder.gbp",
+"kb": 94,
+"tris": 10644,
+"mm": [
+44.54,
+24.98,
+47.0
+]
+},
+{
+"name": "Transfer Block",
+"folder": "austin",
+"file": "gembot-parts/austin/Transfer Block.gbp",
+"kb": 18,
+"tris": 2090,
+"mm": [
+110.0,
+52.78,
+54.0
+]
+},
+{
+"name": "20x4 LCD Back",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/20x4 LCD Back.gbp",
+"kb": 56,
+"tris": 6376,
+"mm": [
+109.0,
+78.96,
+47.57
+]
+},
+{
+"name": "20x4_LCD_Casing_Back",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/20x4_LCD_Casing_Back.gbp",
+"kb": 144,
+"tris": 16412,
+"mm": [
+109.0,
+78.96,
+47.57
+]
+},
+{
+"name": "20x4_LCD_Casing_Front",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/20x4_LCD_Casing_Front.gbp",
+"kb": 27,
+"tris": 3092,
+"mm": [
+109.0,
+71.0,
+10.0
+]
+},
+{
+"name": "90openBeamInnerCornerCoupler",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/90openBeamInnerCornerCoupler.gbp",
+"kb": 4,
+"tris": 502,
+"mm": [
+35.0,
+35.0,
+15.0
+]
+},
+{
+"name": "adjustableLimitSwitchBracket",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/adjustableLimitSwitchBracket.gbp",
+"kb": 10,
+"tris": 1083,
+"mm": [
+39.0,
+54.84,
+4.5
+]
+},
+{
+"name": "adjustableLimitSwitchBracketV2",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/adjustableLimitSwitchBracketV2.gbp",
+"kb": 12,
+"tris": 1412,
+"mm": [
+39.0,
+47.7,
+5.5
+]
+},
+{
+"name": "l-bracketBase",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/l-bracketBase.gbp",
+"kb": 1,
+"tris": 148,
+"mm": [
+16.0,
+23.59,
+23.59
+]
+},
+{
+"name": "L-bracketCornerForOpenBeam",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/L-bracketCornerForOpenBeam.gbp",
+"kb": 11,
+"tris": 1308,
+"mm": [
+17.2,
+44.0,
+44.0
+]
+},
+{
+"name": "limit_switch_cover",
+"folder": "austin/AddedParts",
+"file": "gembot-parts/austin/AddedParts/limit_switch_cover.gbp",
+"kb": 24,
+"tris": 2716,
+"mm": [
+20.5,
+20.5,
+9.5
+]
+},
+{
+"name": "Arduino_MegaRamps",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Arduino_MegaRamps.gbp",
+"kb": 135,
+"tris": 15326,
+"mm": [
+140.6,
+80.6,
+62.8
+]
+},
+{
+"name": "Back_side",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Back_side.gbp",
+"kb": 14,
+"tris": 1584,
+"mm": [
+2.8,
+75.0,
+60.0
+]
+},
+{
+"name": "Back_side_v2",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Back_side_v2.gbp",
+"kb": 16,
+"tris": 1784,
+"mm": [
+2.8,
+75.0,
+60.0
+]
+},
+{
+"name": "Bottom_side",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Bottom_side.gbp",
+"kb": 45,
+"tris": 5128,
+"mm": [
+140.6,
+80.6,
+12.8
+]
+},
+{
+"name": "Front_side",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Front_side.gbp",
+"kb": 14,
+"tris": 1632,
+"mm": [
+2.8,
+75.0,
+60.0
+]
+},
+{
+"name": "Left_side",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Left_side.gbp",
+"kb": 20,
+"tris": 2264,
+"mm": [
+140.6,
+9.8,
+60.0
+]
+},
+{
+"name": "Right_side_reset",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Right_side_reset.gbp",
+"kb": 20,
+"tris": 2174,
+"mm": [
+140.6,
+9.8,
+60.0
+]
+},
+{
+"name": "Top_side_v2",
+"folder": "austin/AddedParts/arduinoBox",
+"file": "gembot-parts/austin/AddedParts/arduinoBox/Top_side_v2.gbp",
+"kb": 36,
+"tris": 4144,
+"mm": [
+135.0,
+75.0,
+2.8
+]
+},
+{
+"name": "2020_v_Linear_rail_150mm",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/2020_v_Linear_rail_150mm.gbp",
+"kb": 4,
+"tris": 464,
+"mm": [
+20.0,
+20.0,
+150.0
+]
+},
+{
+"name": "4way-Connector_M3",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/4way-Connector_M3.gbp",
+"kb": 15,
+"tris": 1708,
+"mm": [
+35.0,
+35.0,
+20.0
+]
+},
+{
+"name": "Linear_Rail_Shaft_Guide_10mm",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/Linear_Rail_Shaft_Guide_10mm.gbp",
+"kb": 24,
+"tris": 2702,
+"mm": [
+42.0,
+32.8,
+14.0
+]
+},
+{
+"name": "Linear_Rail_Shaft_Guide_8mm",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/Linear_Rail_Shaft_Guide_8mm.gbp",
+"kb": 23,
+"tris": 2574,
+"mm": [
+42.0,
+32.8,
+14.0
+]
+},
+{
+"name": "openbeam",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/openbeam.gbp",
+"kb": 30,
+"tris": 3408,
+"mm": [
+15.0,
+15.0,
+30.0
+]
+},
+{
+"name": "OpenbeamFootPlain",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/OpenbeamFootPlain.gbp",
+"kb": 1,
+"tris": 140,
+"mm": [
+15.0,
+15.0,
+6.0
+]
+},
+{
+"name": "Opto_clamp_pinch",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/Opto_clamp_pinch.gbp",
+"kb": 72,
+"tris": 8236,
+"mm": [
+42.0,
+37.25,
+14.0
+]
+},
+{
+"name": "T-nut_M3_2020_aluprofile",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/T-nut_M3_2020_aluprofile.gbp",
+"kb": 8,
+"tris": 856,
+"mm": [
+11.07,
+15.0,
+4.13
+]
+},
+{
+"name": "T-nut_M3_2020_aluprofile_10mm",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/T-nut_M3_2020_aluprofile_10mm.gbp",
+"kb": 8,
+"tris": 904,
+"mm": [
+11.07,
+10.0,
+4.14
+]
+},
+{
+"name": "T-nut_M3_2020_aluprofile_15mm_offset",
+"folder": "austin/AddedParts/openBeamStuff",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/T-nut_M3_2020_aluprofile_15mm_offset.gbp",
+"kb": 10,
+"tris": 1112,
+"mm": [
+11.07,
+15.0,
+4.14
+]
+},
+{
+"name": "1_x_135mm_Bed",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/1_x_135mm_Bed.gbp",
+"kb": 2,
+"tris": 262,
+"mm": [
+20.0,
+20.0,
+135.0
+]
+},
+{
+"name": "1_x_285mm_Bed",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/1_x_285mm_Bed.gbp",
+"kb": 6,
+"tris": 656,
+"mm": [
+20.0,
+42.0,
+163.0
+]
+},
+{
+"name": "1_x_350mm_Z",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/1_x_350mm_Z.gbp",
+"kb": 9,
+"tris": 1044,
+"mm": [
+65.0,
+21.0,
+137.0
+]
+},
+{
+"name": "2_x_285mm_Bed",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/2_x_285mm_Bed.gbp",
+"kb": 12,
+"tris": 1312,
+"mm": [
+42.0,
+42.0,
+163.0
+]
+},
+{
+"name": "303mm_Y",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/303mm_Y.gbp",
+"kb": 6,
+"tris": 652,
+"mm": [
+43.0,
+23.0,
+177.0
+]
+},
+{
+"name": "303mm_Y_middle",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/303mm_Y_middle.gbp",
+"kb": 3,
+"tris": 388,
+"mm": [
+20.0,
+20.0,
+137.0
+]
+},
+{
+"name": "4_x_303mm_Y",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/4_x_303mm_Y.gbp",
+"kb": 23,
+"tris": 2608,
+"mm": [
+86.0,
+45.0,
+177.0
+]
+},
+{
+"name": "4_x_340mm_X",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/4_x_340mm_X.gbp",
+"kb": 23,
+"tris": 2620,
+"mm": [
+86.0,
+42.0,
+177.0
+]
+},
+{
+"name": "4_x_350mm_Z",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/4_x_350mm_Z.gbp",
+"kb": 36,
+"tris": 4128,
+"mm": [
+65.0,
+87.0,
+137.0
+]
+},
+{
+"name": "extender_2",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/extender_2.gbp",
+"kb": 4,
+"tris": 446,
+"mm": [
+10.4,
+25.0,
+4.6
+]
+},
+{
+"name": "HyperCube_x_340mm",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/HyperCube_x_340mm.gbp",
+"kb": 6,
+"tris": 650,
+"mm": [
+42.0,
+20.0,
+177.0
+]
+},
+{
+"name": "LongRail403mm",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/LongRail403mm.gbp",
+"kb": 10,
+"tris": 1114,
+"mm": [
+42.0,
+42.0,
+120.5
+]
+},
+{
+"name": "ShortRail304mm",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/ShortRail304mm.gbp",
+"kb": 10,
+"tris": 1114,
+"mm": [
+42.0,
+42.0,
+96.7
+]
+},
+{
+"name": "t_slot_nut",
+"folder": "austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files",
+"file": "gembot-parts/austin/AddedParts/openBeamStuff/HyperCube_printable_interlocking_Frame_1961848/files/t_slot_nut.gbp",
+"kb": 3,
+"tris": 360,
+"mm": [
+11.0,
+15.0,
+5.0
+]
+},
+{
+"name": "Backet_Adapter",
+"folder": "austin/AddedParts/PossibleSolutionLimitPosition/files",
+"file": "gembot-parts/austin/AddedParts/PossibleSolutionLimitPosition/files/Backet_Adapter.gbp",
+"kb": 12,
+"tris": 1380,
+"mm": [
+39.0,
+45.0,
+10.0
+]
+},
+{
+"name": "Backet_Vertical_v2",
+"folder": "austin/AddedParts/PossibleSolutionLimitPosition/files",
+"file": "gembot-parts/austin/AddedParts/PossibleSolutionLimitPosition/files/Backet_Vertical_v2.gbp",
+"kb": 51,
+"tris": 5816,
+"mm": [
+50.0,
+128.0,
+12.0
+]
+},
+{
+"name": "Bracket_Horizontal_v2",
+"folder": "austin/AddedParts/PossibleSolutionLimitPosition/files",
+"file": "gembot-parts/austin/AddedParts/PossibleSolutionLimitPosition/files/Bracket_Horizontal_v2.gbp",
+"kb": 57,
+"tris": 6494,
+"mm": [
+60.0,
+171.79,
+42.0
+]
+},
+{
+"name": "2020_Wire_Clip",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/2020_Wire_Clip.gbp",
+"kb": 2,
+"tris": 168,
+"mm": [
+20.19,
+32.25,
+4.0
+]
+},
+{
+"name": "cord holder",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/cord holder.gbp",
+"kb": 4,
+"tris": 428,
+"mm": [
+20.0,
+41.0,
+36.5
+]
+},
+{
+"name": "HolderOneV01",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/HolderOneV01.gbp",
+"kb": 12,
+"tris": 1316,
+"mm": [
+40.0,
+64.0,
+10.0
+]
+},
+{
+"name": "lcdBackImproved",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/lcdBackImproved.gbp",
+"kb": 56,
+"tris": 6376,
+"mm": [
+109.0,
+78.96,
+47.57
+]
+},
+{
+"name": "lcdBackImprovedSigned",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/lcdBackImprovedSigned.gbp",
+"kb": 187,
+"tris": 21266,
+"mm": [
+109.0,
+78.96,
+47.57
+]
+},
+{
+"name": "switchmount",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/switchmount.gbp",
+"kb": 5,
+"tris": 618,
+"mm": [
+40.0,
+18.0,
+26.83
+]
+},
+{
+"name": "Top X axis limit bracket",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/Top X axis limit bracket.gbp",
+"kb": 4,
+"tris": 500,
+"mm": [
+18.01,
+60.01,
+20.02
+]
+},
+{
+"name": "X_Limit_Switch",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/X_Limit_Switch.gbp",
+"kb": 4,
+"tris": 404,
+"mm": [
+24.5,
+9.0,
+29.0
+]
+},
+{
+"name": "Z axis limit bracket",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/Z axis limit bracket.gbp",
+"kb": 7,
+"tris": 772,
+"mm": [
+79.6,
+62.74,
+4.0
+]
+},
+{
+"name": "Z_axis_stop_bracket",
+"folder": "austin/additionalNeededParts",
+"file": "gembot-parts/austin/additionalNeededParts/Z_axis_stop_bracket.gbp",
+"kb": 7,
+"tris": 780,
+"mm": [
+20.0,
+55.0,
+5.0
+]
+},
+{
+"name": "KeyPadBackPlate",
+"folder": "austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files",
+"file": "gembot-parts/austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files/KeyPadBackPlate.gbp",
+"kb": 2,
+"tris": 276,
+"mm": [
+36.0,
+45.0,
+3.65
+]
+},
+{
+"name": "KeypadBottom",
+"folder": "austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files",
+"file": "gembot-parts/austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files/KeypadBottom.gbp",
+"kb": 6,
+"tris": 726,
+"mm": [
+88.88,
+64.06,
+8.38
+]
+},
+{
+"name": "KeypadStand",
+"folder": "austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files",
+"file": "gembot-parts/austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files/KeypadStand.gbp",
+"kb": 4,
+"tris": 436,
+"mm": [
+77.0,
+36.0,
+10.5
+]
+},
+{
+"name": "KeypadStand_MIR",
+"folder": "austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files",
+"file": "gembot-parts/austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files/KeypadStand_MIR.gbp",
+"kb": 4,
+"tris": 436,
+"mm": [
+77.0,
+36.0,
+10.5
+]
+},
+{
+"name": "KeypadTop",
+"folder": "austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files",
+"file": "gembot-parts/austin/additionalNeededParts/3x4_and_4x4_Keypad_Controller_For_Octoprint_or_CNC_3815645/files/KeypadTop.gbp",
+"kb": 10,
+"tris": 1176,
+"mm": [
+70.0,
+77.0,
+5.0
+]
+}
+]
+}

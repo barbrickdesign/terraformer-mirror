@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>God's Eye View — TerraFormer.Online</title>
+<link rel="icon" href="./favicon.ico">
+<!-- CesiumJS (Apache-2.0) — photoreal globe engine -->
+<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Widgets/widgets.css">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Cesium.js"></script>
+<script src="./terramine-config.js"></script>
+<script src="./godseye-flora.js"></script>
+<script src="./godseye-weather.js"></script>
+<script src="./godseye-trees.js"></script>
+<script src="./godseye-world.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font:13px/1.35 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;color:#e9f3ff}
+  #gev{position:absolute;inset:0}
+  .cesium-viewer-bottom{left:auto!important;right:8px!important;bottom:56px!important}
+  .cesium-widget-credits{font-size:10px!important;opacity:.85}
+  /* ── HUD ── */
+  .hud{position:absolute;z-index:5;pointer-events:none;text-shadow:0 0 4px rgba(0,0,0,.9)}
+  .hud *{pointer-events:auto}
+  #brand{top:max(10px,env(safe-area-inset-top));left:12px;letter-spacing:2px;font-weight:800;color:#ffd86b}
+  #brand small{display:block;letter-spacing:1px;color:#9fd8ff;font-weight:600;font-size:10.5px;margin-top:2px}
+  #clock{top:max(10px,env(safe-area-inset-top));right:12px;text-align:right;color:#9fd8ff;font-size:11.5px}
+  #target{top:64px;left:12px;width:min(300px,calc(100vw - 24px));background:linear-gradient(180deg,rgba(6,12,22,.82),rgba(6,10,18,.66));border:1px solid rgba(255,216,107,.45);border-radius:10px;padding:10px 12px;backdrop-filter:blur(3px)}
+  #target h3{margin:0 0 6px;font-size:12px;letter-spacing:2px;color:#ffd86b}
+  #target .row{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed rgba(159,216,255,.12)}
+  #target .row span:first-child{color:#8fb0c8}
+  #target .row span:last-child{text-align:right;color:#f4f8ff;font-weight:700;overflow-wrap:anywhere}
+  #target .big{font:900 15px system-ui,sans-serif;color:#fff;margin-bottom:6px}
+  #target .min{position:absolute;right:8px;top:6px;background:none;border:0;color:#9fd8ff;cursor:pointer;font:700 14px monospace}
+  #target.collapsed .body{display:none}
+  #legend{top:104px;right:12px;background:rgba(6,10,18,.66);border:1px solid rgba(159,216,255,.3);border-radius:10px;padding:8px 10px;font-size:11px}
+  #legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;box-shadow:0 0 6px currentColor}
+  #bar{left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:min(760px,calc(100vw - 16px))}
+  #bar button{background:rgba(8,14,26,.82);color:#dfeaff;border:1px solid rgba(159,216,255,.35);border-radius:9px;padding:8px 11px;font:700 11.5px ui-monospace,monospace;letter-spacing:1px;cursor:pointer}
+  #bar button.on{border-color:#ffd86b;color:#ffd86b;box-shadow:0 0 10px rgba(255,216,107,.35)}
+  #bar button.gold{background:linear-gradient(180deg,#5a4310,#2d2108);border-color:#ffd86b;color:#ffe9a8}
+  #bar .sep{width:1px;background:rgba(159,216,255,.25);margin:0 2px}
+  #sun{display:flex;align-items:center;gap:6px;background:rgba(8,14,26,.82);border:1px solid rgba(159,216,255,.35);border-radius:9px;padding:4px 10px;font:700 11.5px system-ui,sans-serif;color:#ffe9a8}
+  #sun input{width:120px;accent-color:#ffd86b}
+  #wx{top:calc(max(10px,env(safe-area-inset-top)) + 36px);right:12px;max-width:min(330px,60vw);text-align:right;color:#e9f3ff;font:600 11.5px system-ui,sans-serif;background:rgba(6,10,18,.55);border:1px solid rgba(159,216,255,.25);border-radius:8px;padding:4px 8px;display:none}
+  #wx small{display:block;color:#8fb0c8;font-size:10px}
+  #status{left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);font-size:11px;color:#9fd8ff;letter-spacing:1px;text-align:center}
+  #pick{position:absolute;z-index:6;display:none;min-width:200px;max-width:260px;background:rgba(6,10,18,.92);border:1px solid rgba(159,216,255,.5);border-radius:9px;padding:8px 10px;font-size:11.5px;pointer-events:auto}
+  #pick b{color:#ffd86b}#pick a{color:#9fd8ff;cursor:pointer;text-decoration:underline}
+  #loader{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0b1a2e,#000 70%);color:#ffd86b;letter-spacing:3px;font-weight:800;transition:opacity .8s}
+  #loader small{color:#9fd8ff;letter-spacing:1px;margin-top:10px;font-weight:600}
+  #loader .ring{width:90px;height:90px;border-radius:50%;border:2px solid rgba(255,216,107,.2);border-top-color:#ffd86b;animation:spin 1s linear infinite;margin-bottom:18px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* ── Phones: stacked, non-overlapping HUD. --gev-bar-h = live height of the button bar (set by script below). ── */
+  @media (max-width:640px){
+    #legend{display:none}
+    #brand{left:10px;right:auto;max-width:calc(100vw - 150px);font-size:12px;letter-spacing:1.5px;line-height:1.2}
+    #brand small{font-size:9px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #clock{right:10px;font-size:9.5px;line-height:1.35;max-width:132px}
+    #status{left:10px;right:10px;transform:none;top:calc(max(10px,env(safe-area-inset-top)) + 34px);font-size:9.5px;letter-spacing:.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #target{top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:10px;width:min(300px,calc(100vw - 20px));font-size:11px;padding:8px 10px;max-height:calc(var(--gev-vh,1vh) * 100 - var(--gev-bar-h,120px) - 150px);overflow-y:auto}
+    #target h3{font-size:11px;margin:0 0 4px}#target .big{font-size:13.5px}
+    #target .min{top:2px;right:2px;min-width:36px;min-height:32px;font-size:16px}
+    #bar{gap:5px;width:calc(100vw - 12px)}
+    #bar button{padding:7px 7px;font-size:10px;letter-spacing:.5px}
+    #bar .sep{display:none}
+    #sun{padding:3px 8px;font-size:10.5px}#sun input{width:76px}
+    #wx{top:auto;bottom:calc(var(--gev-bar-h,120px) + max(10px,env(safe-area-inset-bottom)) + 8px);right:8px;max-width:58vw;font-size:10px;padding:3px 7px}
+    #wx small{font-size:9px}
+    .cesium-viewer-bottom{left:8px!important;right:auto!important;bottom:calc(var(--gev-bar-h,120px) + max(10px,env(safe-area-inset-bottom)) + 8px)!important;max-width:38vw}
+    .cesium-widget-credits{font-size:8.5px!important}
+    .cesium-credit-logoContainer img,.cesium-credit-logo img{height:16px!important;width:auto!important}
+  }
+  @media (max-width:640px) and (max-height:480px){   /* phone on its side: keep the 3D view visible */
+    #status{display:none}
+    #target{top:calc(max(8px,env(safe-area-inset-top)) + 34px);max-height:calc(var(--gev-vh,1vh) * 100 - var(--gev-bar-h,60px) - 60px)}
+  }
+  @media (min-width:641px) and (max-height:500px){   /* phones on their side */
+    #status{display:none}#legend{display:none}
+    #brand{font-size:12px}#brand small{font-size:9.5px}#clock{font-size:10px}
+    #target{top:calc(max(8px,env(safe-area-inset-top)) + 40px);font-size:11px;padding:7px 10px;max-height:calc(var(--gev-vh,1vh) * 100 - var(--gev-bar-h,60px) - 70px);overflow-y:auto}
+    #wx{top:calc(max(8px,env(safe-area-inset-top)) + 40px);bottom:auto;right:12px;max-width:45vw;font-size:10px}
+    #bar button{padding:6px 8px;font-size:10px}
+    .cesium-viewer-bottom{left:auto!important;right:8px!important;bottom:calc(var(--gev-bar-h,60px) + max(10px,env(safe-area-inset-bottom)) + 6px)!important}
+    .cesium-widget-credits{font-size:8.5px!important}
+  }
+</style>
+</head>
+<body>
+<div id="gev"></div>
+<div id="brand" class="hud">GOD'S EYE VIEW<small>TERRAFORMER.ONLINE · <span id="modeLbl">PLOT RECON</span></small></div>
+<div id="status" class="hud"></div>
+<div id="clock" class="hud"></div>
+<div id="wx" class="hud" title="Live weather at the plot · Open-Meteo.com"></div>
+<div id="target" class="hud"><button class="min" id="tmin" title="Hide">–</button><h3>◆ TARGET</h3><div class="body" id="tbody">Acquiring…</div></div>
+<div id="legend" class="hud">
+  <div><i style="color:#ffd86b;background:#ffd86b"></i>Target plot (energy boundary)</div>
+  <div><i style="color:#ffb340;background:#ffb340"></i>Your plots</div>
+  <div><i style="color:#4fd1ff;background:#4fd1ff"></i>Other players</div>
+  <div><i style="color:#ff5ad8;background:#ff5ad8"></i>For sale</div>
+</div>
+<div id="pick"></div>
+<div id="bar" class="hud">
+  <label id="sun" title="Time of day at the plot (real sun position)">☀ <input id="sunT" type="range" min="0" max="24" step="0.25" value="12"><span id="sunL">--:--</span></label>
+  <button id="bLive" class="on" title="Use the real sun right now">LIVE SUN</button><button id="bWorld3d" class="on" title="Trees, buildings, water and traffic">🌲 LIVING WORLD</button>
+  <span class="sep"></span>
+  <button id="bOrbit" class="on">⟳ ORBIT</button><button id="bView">⇩ TOP-DOWN</button><button id="bNbr" class="on">◫ NEIGHBOURS</button><button id="bWorld">🌍 WORLD</button>
+  <span class="sep"></span>
+  <button id="bClose">✕ CLOSE</button>
+</div>
+<div id="loader"><div class="ring"></div>ESTABLISHING UPLINK<small id="ldmsg">Loading the real Earth…</small></div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+ * 🌐 GOD'S EYE VIEW — the real Earth, photoreal, with every TerraFormer plot drawn on it.
+ * Plot mode (?plot=CFG-…): flies from orbit down to the plot, rings it with a glowing gold
+ * energy boundary, outlines every neighbouring player plot, and orbits it.
+ * World mode (?world=1): every plot on Earth as a beacon; zoom in to see the outlines.
+ * Imagery: Esri World Imagery (keyless) · Terrain: Re:Earth / Mapterhorn (CC BY 4.0, keyless).
+ * Optional: RUNTIME_CONFIG.GOOGLE_MAPS_KEY → Google Photorealistic 3D Tiles (real 3D buildings & trees).
+ * Living world (regional trees & shrubs from the satellite canopy, OSM buildings with facades, flowing water, traffic, real sun,
+ * live weather): godseye-world.js + godseye-flora.js + godseye-weather.js.
+ * ───────────────────────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var RC = window.RUNTIME_CONFIG || {};
+  var API = String(RC.GAME_API || '').replace(/\/$/, '');
+  var Q = new URLSearchParams(location.search);
+  var UID = Q.get('uid') || '';
+  // phones & tablets: lighter GPU settings (iOS WebGL is fragile with MSAA + order-independent translucency)
+  var MOBILE = /iPhone|iPad|iPod|Android|Mobile|Silk|Kindle/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
+  if (MOBILE && Q.get('force') !== '1') {   // desktop only: phones run out of memory and reload the page
+    document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 40%,#0b1a2e,#000 70%);color:#e9f3ff;font:15px/1.5 system-ui,sans-serif;text-align:center">'
+      + '<div style="max-width:360px"><div style="font-size:46px">🛰️</div><div style="color:#ffd86b;font-weight:800;letter-spacing:2px;margin:8px 0">GOD\'S EYE VIEW</div>'
+      + '<div>The photoreal 3D Earth needs more graphics power than phones and tablets have, so it is available on a computer. Open TerraFormer.Online on a PC or Mac to see your land for real.</div>'
+      + '<button id="gevBack" style="margin-top:18px;padding:11px 20px;border-radius:10px;border:1px solid #ffd86b;background:#2d2108;color:#ffe9a8;font-weight:800">← Back to the game</button></div></div>';
+    document.getElementById('gevBack').onclick = function () { try { if (window.parent && window.parent !== window) window.parent.postMessage({ gev: 1, action: 'close' }, location.origin); else location.href = './'; } catch (_) { location.href = './'; } };
+    return;
+  }
+  // report problems so they show up in Admin (Error Log + the player's insight page)
+  var _sent = {}, _nSent = 0;
+  function reportErr(msg, stack) {
+    try {
+      msg = String(msg || '').slice(0, 500); if (!msg || _sent[msg] || _nSent >= 6) return; _sent[msg] = 1; _nSent++;
+      var api = (RC.GAME_API || ((RC.SUPABASE_URL || '').replace(/\/$/, '') + '/functions/v1/game-api'));
+      if (api.indexOf('http') !== 0) return;
+      fetch(api + '/client-error', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', apikey: RC.SUPABASE_ANON_KEY || '' },
+        body: JSON.stringify({ message: '[GodsEye' + (MOBILE ? ' mobile' : '') + '] ' + msg, stack: String(stack || '').slice(0, 2000), page: '/godseye.html', build: window.CFG_BUILD || '', reporter: UID || null }) }).catch(function () {});
+    } catch (_) {}
+  }
+  window.addEventListener('error', function (e) { if (e && (e.message || e.error)) reportErr(e.message || (e.error && e.error.message), e.error && e.error.stack); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; if (r) reportErr(r.message || String(r), r.stack); });
+  var LAT_STEP = 0.00045, LNG_STEP = 0.0006;
+  var GOLD = Cesium.Color.fromCssColorString('#ffd86b'), MINE = Cesium.Color.fromCssColorString('#ffb340'),
+      OTHER = Cesium.Color.fromCssColorString('#4fd1ff'), SALE = Cesium.Color.fromCssColorString('#ff5ad8');
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  var fmt = function (n) { return Number(n || 0).toLocaleString(); };
+  function status(t) { $('status').textContent = t || ''; }
+  function ld(t) { var m = $('ldmsg'); if (m) m.textContent = t; }
+  function cellOf(id) { var m = /^CFG-(-?\d+)-(-?\d+)$/.exec(String(id || '')); if (!m) return null; var a = +m[1], b = +m[2]; return { s: a * LAT_STEP, w: b * LNG_STEP, n: (a + 1) * LAT_STEP, e: (b + 1) * LNG_STEP }; }
+  function idOf(lat, lng) { return 'CFG-' + Math.floor(lat / LAT_STEP) + '-' + Math.floor(lng / LNG_STEP); }
+  function api(path) { return fetch(API + path, { headers: RC.SUPABASE_ANON_KEY ? { apikey: RC.SUPABASE_ANON_KEY } : {} }).then(function (r) { return r.json(); }); }
+  function dms(v, pos, neg) { var a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = ((a - d) * 60 - m) * 60; return d + '°' + String(m).padStart(2, '0') + "'" + s.toFixed(1).padStart(4, '0') + '"' + (v >= 0 ? pos : neg); }
+  function post(msg) { try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ gev: true }, msg), location.origin); } catch (_) {} }
+
+  // ── target ───────────────────────────────────────────────────────────────
+  var WORLD = Q.get('world') === '1';
+  var PLOT = Q.get('plot') || '';
+  if (!cellOf(PLOT) && Q.get('lat') && Q.get('lng')) PLOT = idOf(+Q.get('lat'), +Q.get('lng'));
+  if (!cellOf(PLOT)) WORLD = true;
+  var CELL = cellOf(PLOT);
+  var CENTER = CELL ? { lat: (CELL.s + CELL.n) / 2, lng: (CELL.w + CELL.e) / 2 } : { lat: +(Q.get('lat') || 30), lng: +(Q.get('lng') || -40) };
+  $('modeLbl').textContent = WORLD ? 'WORLD OVERWATCH' : 'PLOT RECON · ' + PLOT;
+  if (WORLD) { $('bWorld').textContent = '◎ RECENTER'; ['sun', 'bLive', 'bWorld3d'].forEach(function (id) { $(id).style.display = 'none'; }); }
+
+  // ── viewer ───────────────────────────────────────────────────────────────
+  Cesium.Ion.defaultAccessToken = RC.CESIUM_ION_TOKEN || '';
+  var terrainUrl = 'https://terrain.reearth.land/cesium-mesh/ellipsoid';
+  var viewer = new Cesium.Viewer('gev', {
+    baseLayer: Cesium.ImageryLayer.fromProviderAsync(Cesium.ArcGisMapServerImageryProvider.fromUrl(
+      'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
+      { credit: 'Powered by Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community', enablePickFeatures: false })),
+    terrain: new Cesium.Terrain(Cesium.ArcGISTiledElevationTerrainProvider.fromUrl('https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer')
+      .catch(function () { return Cesium.CesiumTerrainProvider.fromUrl(terrainUrl, { requestVertexNormals: true, credit: 'Terrain: Re:Earth / Mapterhorn (CC BY 4.0)' }); })),
+    baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false,
+    animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
+    requestRenderMode: false, msaaSamples: MOBILE ? 1 : 4, orderIndependentTranslucency: !MOBILE && Q.get('nooit') !== '1',
+    showRenderLoopErrors: false,
+  });
+  var scene = viewer.scene, globe = scene.globe, camera = viewer.camera;
+  window.__gev = { viewer: viewer };   // handy for debugging from the console
+  if (MOBILE) { try { scene.postProcessStages.fxaa.enabled = true; viewer.resolutionScale = Math.min(1, 1.5 / (window.devicePixelRatio || 1)); } catch (_) {} }
+  // A render error stops Cesium's loop. Instead of a frozen view with an error box: report it, switch off the
+  // heaviest layer (the living world) and keep going; after three failures fall back to the plain globe.
+  var _rErr = 0;
+  scene.renderError.addEventListener(function (_s, err) {
+    _rErr++; reportErr('render: ' + (err && err.message || err), err && err.stack);
+    try {
+      if (world && _rErr === 1) { world.setVisible(false); $('bWorld3d').classList.remove('on'); status('SIMPLIFIED VIEW · LIVING WORLD PAUSED ON THIS DEVICE'); }
+      else if (_rErr >= 2) { scene.primitives.removeAll(); status('BASIC VIEW · 3D EXTRAS OFF ON THIS DEVICE'); }
+      if (_rErr < 4) setTimeout(function () { viewer.useDefaultRenderLoop = true; }, 400);
+    } catch (e2) { console.warn('[GEV] recover failed', e2); }
+  });
+  scene.skyAtmosphere.show = true; globe.enableLighting = false; globe.showGroundAtmosphere = true;
+  globe.depthTestAgainstTerrain = true; globe.maximumScreenSpaceError = 1.5; scene.fog.enabled = true; scene.fog.density = 0.00012;
+  scene.highDynamicRange = false; if (scene.postProcessStages.fxaa) scene.postProcessStages.fxaa.enabled = true;
+  viewer.terrain && viewer.terrain.errorEvent && viewer.terrain.errorEvent.addEventListener(function () { status('TERRAIN LINK DEGRADED · FLAT EARTH FALLBACK'); });
+
+  // Optional: Google Photorealistic 3D Tiles (needs a Maps API key with the Map Tiles API enabled)
+  var photoreal = null;
+  if (RC.GOOGLE_MAPS_KEY) {
+    try {
+      Cesium.GoogleMaps.defaultApiKey = RC.GOOGLE_MAPS_KEY;
+      Cesium.createGooglePhotorealistic3DTileset().then(function (ts) { photoreal = ts; scene.primitives.add(ts); globe.show = false; status('PHOTOREAL 3D · GOOGLE'); })
+        .catch(function (e) { console.warn('[GEV] Google 3D Tiles unavailable', e); });
+    } catch (e) { console.warn('[GEV] Google 3D Tiles unavailable', e); }
+  }
+
+  // ── animated "energy boundary" material (gold curtain with rising bands) ─
+  var energyMat = new Cesium.Material({
+    translucent: true,
+    fabric: {
+      type: 'TmEnergyWall',
+      uniforms: { color: new Cesium.Color(1.0, 0.82, 0.32, 1.0), time: 0.0 },
+      source: [
+        'czm_material czm_getMaterial(czm_materialInput mi) {',
+        '  czm_material m = czm_getDefaultMaterial(mi);',
+        '  vec2 st = mi.st;',
+        '  float h = st.t;',
+        '  float fade = pow(1.0 - h, 1.7);',
+        '  float bands = 0.5 + 0.5 * sin(h * 26.0 - time * 3.2);',
+        '  float sweep = smoothstep(0.0, 0.08, fract(h - time * 0.35)) * (1.0 - smoothstep(0.08, 0.16, fract(h - time * 0.35)));',
+        '  float shimmer = 0.75 + 0.25 * sin(st.s * 140.0 + time * 4.0);',
+        '  float base = 1.0 - smoothstep(0.0, 0.05, h);',
+        '  m.diffuse = color.rgb;',
+        '  m.emission = color.rgb * (0.9 + 0.7 * bands + 1.6 * sweep);',
+        '  m.alpha = clamp((fade * (0.28 + 0.32 * bands) + sweep * 0.55 * (1.0 - h)) * shimmer + base * 0.75, 0.0, 0.92);',
+        '  return m;',
+        '}'].join('\n'),
+    },
+  });
+  var t0 = performance.now();
+  scene.preRender.addEventListener(function () { energyMat.uniforms.time = (performance.now() - t0) / 1000; });
+
+  // ── geometry helpers ─────────────────────────────────────────────────────
+  function ring(c, pad) { pad = pad || 0; return Cesium.Cartesian3.fromDegreesArray([c.w - pad, c.s - pad, c.e + pad, c.s - pad, c.e + pad, c.n + pad, c.w - pad, c.n + pad, c.w - pad, c.s - pad]); }
+  var nbrOutline = null, nbrFill = null, nbrBeacons = null, worldPoints = null, targetParts = [];
+  var nbrById = {}, showNbr = true;
+
+  /** The target plot: glowing ground line + animated energy curtain + corner light pillars + label. */
+  function drawTarget(c, groundH) {
+    targetParts.forEach(function (p) { try { if (p.entity) viewer.entities.remove(p.entity); else scene.primitives.remove(p); } catch (_) {} }); targetParts = [];
+    var H = 42;   // curtain height (m)
+    var pos = ring(c, 0), mins = [], maxs = [];
+    for (var i = 0; i < pos.length; i++) { mins.push(groundH - 1.5); maxs.push(groundH + H); }
+    var wall = scene.primitives.add(new Cesium.Primitive({
+      geometryInstances: new Cesium.GeometryInstance({ geometry: new Cesium.WallGeometry({ positions: pos, minimumHeights: mins, maximumHeights: maxs, vertexFormat: Cesium.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat }) }),
+      appearance: new Cesium.MaterialAppearance({ material: energyMat, translucent: true, faceForward: true, closed: false, materialSupport: Cesium.MaterialAppearance.MaterialSupport.TEXTURED }),
+      asynchronous: false,
+    }));
+    targetParts.push(wall);
+    var line = viewer.entities.add({ polyline: { positions: pos, width: 9, clampToGround: true, material: new Cesium.PolylineGlowMaterialProperty({ glowPower: 0.32, taperPower: 1.0, color: GOLD }) } });
+    targetParts.push({ entity: line });
+    var fill = viewer.entities.add({ rectangle: { coordinates: Cesium.Rectangle.fromDegrees(c.w, c.s, c.e, c.n), material: GOLD.withAlpha(0.13), classificationType: Cesium.ClassificationType.BOTH } });
+    targetParts.push({ entity: fill });
+    [[c.w, c.s], [c.e, c.s], [c.e, c.n], [c.w, c.n]].forEach(function (p) {
+      var e = viewer.entities.add({ polyline: { positions: Cesium.Cartesian3.fromDegreesArrayHeights([p[0], p[1], groundH, p[0], p[1], groundH + 85]), width: 6, material: new Cesium.PolylineGlowMaterialProperty({ glowPower: 0.25, color: GOLD.withAlpha(0.9) }) } });
+      targetParts.push({ entity: e });
+    });
+    var lab = viewer.entities.add({ position: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, groundH + H + 18),
+      label: { text: '◆ ' + PLOT, font: '600 14px ui-monospace, monospace', fillColor: GOLD, outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        showBackground: true, backgroundColor: new Cesium.Color(0.02, 0.05, 0.1, 0.65), pixelOffset: new Cesium.Cartesian2(0, -6), disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 6000) } });
+    targetParts.push({ entity: lab });
+  }
+
+  /** Every other plot nearby, batched: outlines (glow per status) + faint fills, pickable. */
+  function drawNeighbours(list) {
+    [nbrOutline, nbrFill].forEach(function (p) { if (p) scene.groundPrimitives.remove(p); }); nbrOutline = nbrFill = null; nbrById = {};
+    var lines = [], fills = [];
+    list.forEach(function (r) {
+      if (r.id === PLOT && !WORLD) return;
+      nbrById[r.id] = r;
+      var col = r.f ? SALE : (UID && r.u === UID ? MINE : OTHER);
+      lines.push(new Cesium.GeometryInstance({ id: 'plot:' + r.id, geometry: new Cesium.GroundPolylineGeometry({ positions: ring(r.c, 0), width: r.u === UID ? 2.5 : 2 }),
+        attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(col.withAlpha(0.8)) } }));
+      fills.push(new Cesium.GeometryInstance({ id: 'plot:' + r.id, geometry: new Cesium.RectangleGeometry({ rectangle: Cesium.Rectangle.fromDegrees(r.c.w, r.c.s, r.c.e, r.c.n) }),
+        attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(col.withAlpha(r.u === UID ? 0.16 : 0.09)) } }));
+    });
+    if (!lines.length) return;
+    nbrOutline = scene.groundPrimitives.add(new Cesium.GroundPolylinePrimitive({ geometryInstances: lines, appearance: new Cesium.PolylineColorAppearance(), asynchronous: true }));
+    nbrFill = scene.groundPrimitives.add(new Cesium.GroundPrimitive({ geometryInstances: fills, appearance: new Cesium.PerInstanceColorAppearance({ flat: true, translucent: true }), classificationType: Cesium.ClassificationType.BOTH, asynchronous: true }));
+    nbrOutline.show = nbrFill.show = showNbr;
+  }
+
+  /** World overwatch: a beacon on every plot on Earth. */
+  function drawWorld(list) {
+    if (worldPoints) scene.primitives.remove(worldPoints);
+    worldPoints = scene.primitives.add(new Cesium.PointPrimitiveCollection());
+    list.forEach(function (r) {
+      var cy = (r.c.s + r.c.n) / 2, cx = (r.c.w + r.c.e) / 2, mine = UID && r.u === UID;
+      worldPoints.add({ id: 'plot:' + r.id, position: Cesium.Cartesian3.fromDegrees(cx, cy, 30), pixelSize: mine ? 9 : 6, color: (r.f ? SALE : mine ? MINE : GOLD).withAlpha(0.95),
+        outlineColor: Cesium.Color.BLACK.withAlpha(0.6), outlineWidth: 1, scaleByDistance: new Cesium.NearFarScalar(2e3, 1.6, 2e7, 0.8), disableDepthTestDistance: 5e6 });
+      nbrById[r.id] = r;
+    });
+  }
+
+  // ── target card ──────────────────────────────────────────────────────────
+  function row(k, v) { return '<div class="row"><span>' + esc(k) + '</span><span>' + v + '</span></div>'; }
+  function showTarget(r, groundH) {
+    var c = CELL, wM = Cesium.Cartesian3.distance(Cesium.Cartesian3.fromDegrees(c.w, CENTER.lat), Cesium.Cartesian3.fromDegrees(c.e, CENTER.lat)),
+        hM = Cesium.Cartesian3.distance(Cesium.Cartesian3.fromDegrees(CENTER.lng, c.s), Cesium.Cartesian3.fromDegrees(CENTER.lng, c.n));
+    var h = '<div class="big">' + esc(r ? (r.o || 'Unclaimed land') : 'Unclaimed land') + '</div>'
+      + row('PLOT', esc(PLOT)) + (r && r.r ? row('REGION', esc(String(r.r).replace(/_/g, ' '))) : '')
+      + row('LAT', CENTER.lat.toFixed(6) + '<br><small>' + dms(CENTER.lat, 'N', 'S') + '</small>') + row('LNG', CENTER.lng.toFixed(6) + '<br><small>' + dms(CENTER.lng, 'E', 'W') + '</small>')
+      + row('GROUND ELEV', isFinite(groundH) ? Math.round(groundH) + ' m · ' + Math.round(groundH * 3.281) + ' ft' : '—')
+      + row('FOOTPRINT', Math.round(wM) + ' × ' + Math.round(hM) + ' m · ' + (wM * hM / 4046.86).toFixed(2) + ' ac')
+      + (r ? row('TYPE', esc(r.t) + (r.river ? ' · river' : '') + (r.ocean ? ' · ocean' : '')) + row('MINERAL SCORE', r.sc + '/100') + row('TIER · BUILDINGS', 'T' + r.tier + ' · ' + r.dev)
+           + (r.v != null ? row('PLOT VALUE', fmt(r.v) + ' gold') : '') + (r.inv ? row('INVESTED', fmt(r.inv) + ' gold') : '') + (r.f ? row('STATUS', '<span style="color:#ff5ad8">FOR SALE</span>') : '') : row('STATUS', 'unclaimed — open the map to buy it'));
+    $('tbody').innerHTML = h;
+  }
+
+  // ── camera ───────────────────────────────────────────────────────────────
+  var orbit = !WORLD, heading = Cesium.Math.toRadians(35), pitch = Cesium.Math.toRadians(-32), range = 320, focus = null, topDown = false;
+  function toFocus() {
+    if (!focus) return;
+    camera.lookAt(focus, new Cesium.HeadingPitchRange(heading, topDown ? Cesium.Math.toRadians(-89.5) : pitch, topDown ? range * 1.4 : range));
+  }
+  var lastT = performance.now();
+  scene.preRender.addEventListener(function () {
+    var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+    if (orbit && focus && !flying) { heading += dt * 0.09; toFocus(); }
+    var d = new Date(); $('clock').innerHTML = d.toISOString().replace('T', ' ').slice(0, 19) + ' Z<br>ALT ' + fmt(Math.round(camera.positionCartographic.height)) + ' m · HDG ' + Math.round((Cesium.Math.toDegrees(camera.heading) + 360) % 360) + '°';
+  });
+  var flying = false;
+  function stopOrbit() { if (!orbit) return; orbit = false; $('bOrbit').classList.remove('on'); camera.lookAtTransform(Cesium.Matrix4.IDENTITY); }
+  var hnd = new Cesium.ScreenSpaceEventHandler(scene.canvas);
+  hnd.setInputAction(function () { stopOrbit(); }, Cesium.ScreenSpaceEventType.LEFT_DOWN);
+  hnd.setInputAction(function () { stopOrbit(); }, Cesium.ScreenSpaceEventType.WHEEL);
+  hnd.setInputAction(function () { stopOrbit(); }, Cesium.ScreenSpaceEventType.PINCH_START);
+
+  $('bOrbit').onclick = function () {
+    if (!focus) return;
+    orbit = !orbit; this.classList.toggle('on', orbit);
+    if (orbit) { range = Math.max(120, Math.min(4000, Cesium.Cartesian3.distance(camera.positionWC, focus))); toFocus(); } else camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  };
+  $('bView').onclick = function () { topDown = !topDown; this.classList.toggle('on', topDown); this.textContent = topDown ? '⇗ OBLIQUE' : '⇩ TOP-DOWN'; if (!orbit && focus) { orbit = true; $('bOrbit').classList.add('on'); } toFocus(); };
+  $('bNbr').onclick = function () { showNbr = !showNbr; this.classList.toggle('on', showNbr); [nbrOutline, nbrFill].forEach(function (p) { if (p) p.show = showNbr; }); };
+  $('bClose').onclick = function () { post({ action: 'close' }); if (window.parent === window) history.length > 1 ? history.back() : (location.href = './index.html'); };
+  $('tmin').onclick = function () { var t = $('target'); t.classList.toggle('collapsed'); this.textContent = t.classList.contains('collapsed') ? '+' : '–'; };
+  // phones: the HUD lays itself out around the real button-bar height and the visible screen height
+  (function fitHud() {
+    var root = document.documentElement, bar = $('bar');
+    var set = function () {
+      try {
+        var vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight) / 100;
+        root.style.setProperty('--gev-vh', vh + 'px');
+        if (bar) root.style.setProperty('--gev-bar-h', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+      } catch (_) {}
+    };
+    set();
+    if (window.ResizeObserver && bar) new ResizeObserver(set).observe(bar);
+    window.addEventListener('resize', set); window.addEventListener('orientationchange', function () { setTimeout(set, 300); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', set);
+    // small screens start with the target card folded so the 3D view isn't covered (tap + to open)
+    if ((window.innerWidth <= 640 && window.innerHeight < 900) || window.innerHeight < 500) { var t = $('target'); t.classList.add('collapsed'); $('tmin').textContent = '+'; }
+  })();
+  $('bWorld').onclick = function () {
+    if (WORLD) { camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, 1.6e7), duration: 2.2 }); return; }
+    stopOrbit(); camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, 1.2e7), duration: 3 });
+    if (!worldPoints) api('/geo/plots/all').then(function (d) { if (d && d.ok) drawWorld(d.plots); }).catch(function () {});
+  };
+
+  // ── picking: tap any plot for a quick card ───────────────────────────────
+  hnd.setInputAction(function (ev) {
+    var p = scene.pick(ev.position), card = $('pick');
+    var id = p && p.id && (typeof p.id === 'string' ? p.id : (p.id.id || ''));
+    if (!id || String(id).indexOf('plot:') !== 0) { card.style.display = 'none'; return; }
+    var r = nbrById[String(id).slice(5)]; if (!r) return;
+    card.innerHTML = '<b>' + esc(r.o || 'Player') + '</b>' + (r.f ? ' · <span style="color:#ff5ad8">for sale</span>' : '') + '<br>' + esc(r.id) + '<br>score ' + r.sc + '/100 · tier ' + r.tier + (r.v != null ? ' · ' + fmt(r.v) + ' gold' : '')
+      + '<br><a data-go="' + esc(r.id) + '">◎ Recon this plot</a> · <a data-open="' + esc(r.id) + '">Open in game</a>';
+    card.style.left = Math.min(innerWidth - 270, ev.position.x + 12) + 'px'; card.style.top = Math.min(innerHeight - 120, ev.position.y + 12) + 'px'; card.style.display = 'block';
+    card.querySelector('[data-go]').onclick = function () { location.search = '?plot=' + encodeURIComponent(r.id) + (UID ? '&uid=' + encodeURIComponent(UID) : ''); };
+    card.querySelector('[data-open]').onclick = function () { post({ action: 'open', plotId: r.id }); };
+  }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+  // ── the living world: canopy trees, buildings, flowing water, traffic, real sun ──
+  var world = null;
+  function fmtHour(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); }
+  function startWorld(gH) {
+    if (!window.GodsEyeWorld) return;
+    var mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 600;
+    world = new window.GodsEyeWorld(viewer, { center: CENTER, groundH: gH, api: api, mobile: mobile, status: function (t) { status(t ? t.toUpperCase() : ''); },
+      weather: function (wx) { var el = $('wx'); if (!wx) return; el.innerHTML = esc(wx.text) + '<small>LIVE WEATHER AT THE PLOT' + (wx.snowDepth > 0.01 ? ' · SNOW ON GROUND ' + Math.round(wx.snowDepth * 100) + ' CM' : '') + ' · OPEN-METEO</small>'; el.style.display = 'block'; } });
+    window.__gev.world = world;
+    world.build().catch(function (e) { console.warn('[GEV] living world', e); });
+  }
+  $('sunT').oninput = function () { var h = +this.value; $('sunL').textContent = fmtHour(h); $('bLive').classList.remove('on'); if (world) world.setSolarHour(h); };
+  function liveLabel() { var d = new Date(), h = (d.getUTCHours() + d.getUTCMinutes() / 60 + CENTER.lng / 15 + 24) % 24; $('sunL').textContent = fmtHour(h); $('sunT').value = h; }
+  liveLabel(); setInterval(function () { if ($('bLive').classList.contains('on')) liveLabel(); }, 30000);
+  $('bLive').onclick = function () { if (!world) return; this.classList.add('on'); world.liveSun(); var d = new Date(), h = (d.getUTCHours() + d.getUTCMinutes() / 60 + CENTER.lng / 15 + 24) % 24; $('sunL').textContent = fmtHour(h); };
+  $('bWorld3d').onclick = function () { if (!world) return; var on = !this.classList.contains('on'); this.classList.toggle('on', on); world.setVisible(on); };
+
+  // ── boot ─────────────────────────────────────────────────────────────────
+  camera.setView({ destination: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat - 8, 1.9e7) });
+  var _tilesReady = false;
+  (function () {   // keep the uplink screen up until the first imagery is in (no black globe)
+    var fin = function () { _tilesReady = true; }; var to = setTimeout(fin, 9000);
+    globe.tileLoadProgressEvent.addEventListener(function (n) { if (n === 0 && globe.tilesLoaded) { clearTimeout(to); fin(); } });
+  })();
+  function hideLoader() {
+    var go = function () { var l = $('loader'); if (l) { l.style.opacity = 0; setTimeout(function () { l.remove(); }, 900); } };
+    (function wait(n) { if (_tilesReady || n > 60) return go(); setTimeout(function () { wait(n + 1); }, 150); })(0);
+  }
+  function groundHeight() {
+    var carto = [Cesium.Cartographic.fromDegrees(CENTER.lng, CENTER.lat)];
+    return new Promise(function (res) {   // wait for the terrain provider to resolve (it loads async)
+      var tries = 0; (function tick() { var tp = scene.terrainProvider; if ((tp && !(tp instanceof Cesium.EllipsoidTerrainProvider)) || ++tries > 40) return res(tp); setTimeout(tick, 150); })();
+    }).then(function (tp) {
+      if (!tp || tp instanceof Cesium.EllipsoidTerrainProvider) return 0;
+      return Cesium.sampleTerrainMostDetailed(tp, carto).then(function (r) { return (r && r[0] && r[0].height) || 0; }).catch(function () { return 0; });
+    });
+  }
+
+  if (WORLD) {
+    ld('Plotting every claim on Earth…');
+    api('/geo/plots/all').then(function (d) {
+      hideLoader();
+      if (!d || !d.ok) { status('PLOT FEED OFFLINE'); return; }
+      drawWorld(d.plots); status(fmt(d.total) + ' PLOTS UNDER WATCH');
+      $('tbody').innerHTML = '<div class="big">World overwatch</div>' + row('CLAIMED PLOTS', fmt(d.total)) + row('PLAYERS', fmt(new Set(d.plots.map(function (p) { return p.u; })).size)) + row('FOR SALE', fmt(d.plots.filter(function (p) { return p.f; }).length)) + '<div style="margin-top:6px;color:#8fb0c8;font-size:11px">Tap a beacon, then “Recon this plot” to drop in.</div>';
+      // centre on your own claims (or where most players are)
+      var src = d.plots.filter(function (p) { return UID && p.u === UID; }); if (!src.length) src = d.plots;
+      var med = function (arr) { arr = arr.slice().sort(function (a, b) { return a - b; }); return arr.length ? arr[Math.floor(arr.length / 2)] : 0; };
+      if (src.length) { CENTER = { lat: med(src.map(function (p) { return (p.c.s + p.c.n) / 2; })), lng: med(src.map(function (p) { return (p.c.w + p.c.e) / 2; })) }; }
+      camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, 9.5e6), duration: 3 });
+    }).catch(function () { hideLoader(); status('PLOT FEED OFFLINE'); });
+    // zoomed in? show the real outlines of the plots around the centre of the view
+    var nearT = null;
+    camera.moveEnd.addEventListener(function () {
+      clearTimeout(nearT); nearT = setTimeout(function () {
+        var h = camera.positionCartographic.height; if (h > 40000) return;
+        var ray = camera.getPickRay(new Cesium.Cartesian2(innerWidth / 2, innerHeight / 2)), hit = ray && globe.pick(ray, scene); if (!hit) return;
+        var cg = Cesium.Cartographic.fromCartesian(hit), km = Math.min(25, Math.max(1, h / 1200));
+        api('/geo/plots/near?lat=' + Cesium.Math.toDegrees(cg.latitude).toFixed(5) + '&lng=' + Cesium.Math.toDegrees(cg.longitude).toFixed(5) + '&km=' + km.toFixed(1)).then(function (d) { if (d && d.ok) drawNeighbours(d.plots); });
+      }, 400);
+    });
+  } else {
+    ld('Acquiring ' + PLOT + '…');
+    Promise.all([groundHeight(), api('/geo/plots/near?lat=' + CENTER.lat.toFixed(6) + '&lng=' + CENTER.lng.toFixed(6) + '&km=3').catch(function () { return null; })]).then(function (res) {
+      var gH = res[0] || 0, d = res[1];
+      var me = d && d.ok ? d.plots.filter(function (p) { return p.id === PLOT; })[0] : null;
+      drawTarget(CELL, gH);
+      if (d && d.ok) { drawNeighbours(d.plots); status(d.plots.length + ' PLOTS WITHIN ' + d.km + ' KM'); } else status('PLOT FEED OFFLINE');
+      showTarget(me, gH);
+      focus = Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, gH + 6);
+      startWorld(gH);
+      hideLoader();
+      if (Q.get('fast') === '1') { flying = false; toFocus(); return; }   // straight to the plot (no fly-in)
+      flying = true;
+      // cinematic descent: from orbit, down through the clouds, into a slow orbit around the claim
+      camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat - 0.02, gH + 2600), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-55), roll: 0 }, duration: 4.2,
+        easingFunction: Cesium.EasingFunction.QUADRATIC_IN_OUT,
+        complete: function () {
+          camera.flyToBoundingSphere(new Cesium.BoundingSphere(focus, 40), { offset: new Cesium.HeadingPitchRange(heading, pitch, range), duration: 2.4,
+            complete: function () { flying = false; if (orbit) toFocus(); } });
+        } });
+    }).catch(function (e) { hideLoader(); status('UPLINK ERROR'); console.error(e); });
+  }
+})();
+</script>
+</body>
+</html>

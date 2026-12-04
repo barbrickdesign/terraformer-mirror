@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Game Updates — What's new in TerraFormer.Online</title>
+<meta name="description" content="Every update to TerraFormer.Online: new features, enhancements and what is now working in the game." />
+<link rel="canonical" href="https://terraformer.online/updates.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png?v=2" />
+<meta property="og:title" content="TerraFormer.Online — Game Updates" />
+<meta property="og:image" content="https://terraformer.online/images/brand/og-share.jpg?v=2" />
+<style>
+  :root{--gold:#ffd86b;--ink:#f3e6c4;--mute:#a99d84;--line:rgba(255,215,0,.18);--green:#7cff9b;--blue:#8fd3ff}
+  *{box-sizing:border-box}html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d2340 0%,#0b0a10 60%);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--gold)}.wrap{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 60px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 6px}header img{width:64px;height:64px;border-radius:14px}
+  h1{margin:0;font-size:28px;color:var(--gold)}.sub{color:var(--mute)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.filters button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px}.filters button.on{border-color:var(--gold);background:rgba(255,215,0,.14);color:var(--gold)}
+  .rel{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:22px 0}
+  .rel h2{margin:0;font-size:19px;color:var(--gold)}.rel .date{font-size:12px;color:var(--mute);margin-bottom:6px}
+  ul{margin:6px 0;padding-left:20px}li{margin:4px 0;overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+  .new{background:rgba(124,255,155,.15);color:var(--green)}.imp{background:rgba(143,211,255,.15);color:var(--blue)}.fix{background:rgba(255,160,120,.15);color:#ffb08a}.sec{background:rgba(255,215,0,.14);color:var(--gold)}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--gold);background:rgba(255,215,0,.12);color:var(--gold);text-decoration:none;font-weight:700;margin:4px 6px 4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/brand/icon-192.png?v=2" alt="" onerror="this.style.display='none'" />
+    <div><h1>Game Updates</h1><div class="sub">Everything new, improved and fixed in TerraFormer.Online — newest first.</div></div>
+  </header>
+  <a class="btn" href="./">⛏️ Back to the game</a> <a class="btn" href="./tokenomics.html">📜 Tokenomics</a> <a class="btn" href="./help.html">📖 Help &amp; FAQ</a>
+  <div class="filters" id="f">
+    <button class="on" data-k="all">All</button><button data-k="new">✨ New</button><button data-k="imp">⬆️ Improved</button><button data-k="fix">🔧 Fixed</button><button data-k="sec">🔒 Security</button>
+  </div>
+  <div class="rel" id="geo-live" style="border-left-color:#7cff9b"><h2>🌍 Live: real-world mineral data being added</h2><div class="date" id="geo-meta">Loading…</div>
+    <div id="geo-top" style="font-size:12.5px;color:#cbbd9c;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px"></div><ul id="geo-log" style="max-height:340px;overflow:auto"></ul>
+    <div class="sub" style="font-size:12px">Every 2 hours the game pulls real mineral localities from <a href="https://www.mindat.org" target="_blank" rel="noopener">Mindat.org</a>, country by country, and adds them to the map. Plots near them show those minerals in their geology panel and their 3D mine.</div></div>
+  <div id="list">
+
+  <div class="rel" style="border-left-color:#9fd3ff"><h2>📜 Quests, exact rush orders, livelier gems</h2><div class="date">October 27, 2026</div><ul>
+    <li><b>Quests</b> (Profile → 📜 Quests): townsfolk across the frontier bring their problems to your crew, curated by the system and our developers. Each quest is a quick deck of mini-games: 🗂️ sort what was asked, 🏷️ tag and 🔥 rank the work, ⚒️ forge a plan (checked as you type) and ⚖️ judge other crews' plans, plus 🎯 fact checks that measure how sharp you are. A card counts when the crew agrees. Finish every card before the deadline and everyone is paid in gold. Keep a 🔥 daily streak for bonus points, and climb from 🌱 Greenhorn to 🌟 Legend of the Frontier on the leaderboard. Quests are inspired by real-world requests: if one becomes a winning real project and the work is completed, the crew also shares an ⚡ Energy Coin reward, ranked by contribution.</li>
+    <li><b>Rush orders at the camp merchant</b> now come with an itemised quote: the normal part, each rushed unit's gold price (Market listings first, then shipped-in units at their rising price), and the ⚡ Energy shipping fee per unit. You are charged exactly the quoted amount. Every balance is checked before anything is taken, and if prices move, nothing is charged and you get a fresh quote.</li>
+    <li><b>Cut stones look like their locality.</b> La Barre fluorite cuts golden with blue-purple and water-clear growth lines along the edges. Le Beix is sky-to-deep blue, and other zoned localities keep their own colours too.</li>
+    <li><b>Brighter, sparklier gems.</b> The studio lighting is fuller and five pin-point lights throw sparkle as the stone turns. Catalogue cuts are set to each material's critical angle, so dark see-through areas only appear where a real cutter would get a <i>window</i> (a pavilion that is too shallow).</li>
+    <li><b>Real pieces you buy</b> get their 9-digit card code at the moment of sale. The seller writes it on the back of the ID card before shipping. Vendors' pieces start with the delivery PIN that is already on the tag.</li>
+    <li>Vendors can fix an order's ship-to address and tracking, or set a "shipped" order back to "to ship".</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#7cff9b"><h2>🔗 Shared bonds — in-game pieces hold a slice of the burned Energy</h2><div class="date">October 22, 2026</div><ul>
+    <li><b>Bonds are now shared</b> — when Energy is bonded to a real specimen's Specimen Card, the card keeps half. The other half is spread over every in-game piece from that specimen's deposit: specimens found there, rough, cut gems, and gems set in jewelry. Bigger and better pieces get bigger slices, because the split follows in-game value.</li>
+    <li><b>Nothing new is created</b> — the slices always add up to the Energy that was burned. As new pieces are mined the slices get thinner; as pieces are used up or leave the game, their share flows back to the rest.</li>
+    <li><b>A price floor, not a payout</b> — a slice is never paid out as Energy, because that would un-burn it. Instead a backed piece can't be sold on the market for less than its slice, so value stays inside the game.</li>
+    <li><b>See it</b> — the bond panel shows how much the card keeps and lists every piece that shares it. The inspection table and your gem list show what each piece holds.</li>
+    <li><b>📈 Valued every day</b> — bonded Energy is now priced at each day's Energy price, not just when a piece sells. Listings show what the bond is worth today, and the bond panel shows the change since yesterday and a daily chart. The value at the last sale is still recorded.</li>
+    <li><b>⚡ Most bonded</b> — a new tab in Merlin's shop ranks the pieces players have backed most, with today's value, the daily change and a 30-day trend. Under For sale you can also sort by "⚡ Most bonded first". Anyone can bond to any real piece, for any reason.</li>
+    <li><b>⛏️ Vendor pieces are deposits too</b> — once a vendor-shop piece is delivered (confirmed with its PIN) and its find location is on the map, it becomes a mineable deposit near where it was really found, just like Merlin's specimens. Pieces mined, cut and set from it share its Energy bond. Its current holder earns 5% royalties when it is mined, cut or traded, and the royalties follow the card when it is handed over.</li>
+    <li><b>Fix</b> — the "Bond Energy to this mineral?" confirmation used to open behind the shop window. It now appears on top.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#7cff9b"><h2>🤝 Hand real pieces to each other — the card code changes every time</h2><div class="date">October 22, 2026</div><ul>
+    <li><b>A secret 9-digit card code</b> — every real specimen, cut gem or piece of jewelry with a Specimen Card now has a code. You write it on the back of its ID card, and the game stores only a fingerprint of it.</li>
+    <li><b>Handing over</b> — the owner starts a hand-over in Merlin's shop → 🤝 Hand-overs by entering the card's current code. They can add the price, the buyer's name and the place. The code is never sent to the buyer: it travels on the back of the card with the piece.</li>
+    <li><b>Receiving</b> — the new owner enters the Card ID and the code from the card. The digital card, its ⚡ Energy bond, its royalties and its history move to them. A <b>new code</b> is issued at once, or they can set their own, so the old owner can never take the piece back without a new hand-over.</li>
+    <li><b>A ledger that can't be quietly rewritten</b> — every hand-over is a link in a hash chain recording who, where, when, the price and the Energy bonded at that moment. Each one also draws a trade route on the map and locks the bond's dollar value at that day's Energy price.</li>
+    <li><b>⚡ Bonding is a burn</b> — Energy bonded to a piece leaves the exchangeable supply for good. It is locked into the piece and travels with it.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#e8c8ff"><h2>💎 True rarity, real inclusions, cleaning you can finish</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>True rarity</b> — every stone now shows how rare it really is, as "1 in N" with a tier, and why. Five things go into it:
+      <ul>
+        <li>how much of the species the world produces</li>
+        <li>its origin (a Muzo emerald is far rarer than a Brazilian one of the same size and grade)</li>
+        <li>whether its mine is still producing — Kashmir was mined out in 1882–1887, Argyle closed in 2020, Tsumeb in 1996</li>
+        <li>its size, which matters far more for ruby than for quartz</li>
+        <li>its quality</li>
+      </ul>
+      Real specimens are marked one of a kind, and the report also says how many of a stone exist in the game. Newly cut stones are now worth more per carat when they are big or come from a worked-out mine (within limits).</li>
+    <li><b>Inclusions true to each species</b> — under the loupe, each gem shows its own inclusions:
+      <ul>
+        <li>emerald: three-phase inclusions and its "garden"</li>
+        <li>sapphire and ruby: rutile silk meeting at 60°, and zircon crystals with halos</li>
+        <li>tourmaline: hair-like trichites and growth tubes</li>
+        <li>peridot: "lily pads"; demantoid: "horsetails"; spinel: octahedral negative crystals</li>
+        <li>amethyst: tiger stripes</li>
+      </ul>
+      These follow the GIA micro-features charts.</li>
+    <li><b>Tourmaline fixed</b> — Cabinet Mtn. tourmaline is schorl: opaque and black. The loupe shows only its surface, and it is cut as a cabochon. The gem tourmaline from the camps is now watermelon elbaite: a pink core inside a green rind. Rough already imported from your vault was switched over.</li>
+    <li><b>Cleaning you can finish</b> — you can now turn the stone any way: drag with ✋ Turn, or use ⟲ and ⇅ Flip to reach the ends and back. Use the 🪥 brush for clay. Packed dirt in cracks needs the 🪡 pick — a wooden pick on soft stones, because steel scratches anything below about Mohs 5. Progress only counts dirt that is really on the stone, so cleaning can always be finished.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#7cff9b"><h2>💎 Real crystals, real preforms, a stone that touches the lap</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Crystals grow the way they really do</b> — the crystal now grows up out of its own host rock. Emerald sits in black mica schist, aquamarine and tourmaline in pegmatite, ruby in white marble, Yogo sapphire in dark lamprophyre, amethyst in a geode, and garnet in schist with smaller garnets around it. Each has its true habit: emerald's flat-ended hexagon, quartz's six-faced point, tourmaline's striated rounded triangle, sapphire's barrel, garnet's rhombic dodecahedron, fluorite's cube, kyanite's blade. Its colour is the same one the design picker and inspection table show.</li>
+    <li><b>Preform to the scribed line</b> — the preform is now 3D. The outline is scribed in silver on the sawn rough. Press and hold to push each face onto the coarse lap. The stone sinks as it grinds, and pressure builds the longer you hold. A brass depth gauge counts down the millimetres, so release on the line. Grind past it and the finished stone weighs less and is worth less.</li>
+    <li><b>The stone really touches the lap</b> — on the faceting machine the stone comes down onto the turning lap, sinks as the facet grinds in and lifts off so you can inspect each facet. Slurry sprays from the contact point, and a red cut line marks where the facet will meet.</li>
+    <li><b>Cutting indicator</b> — a brass dial shows the load the stone puts on the lap. It falls as the facet nears the stop and reads about 0 g when the facet is fully cut. Bring every facet in a tier to the same reading. The tier result shows how closely your facets matched (±g), and close matching adds to your score.</li>
+    <li><b>Learn every step</b> — each step opens with a short card: what a real cutter does, what you do, and what good looks like. Tap ❓ to see it again. A personal best on any step is announced.</li>
+    <li><b>⚡ Energy bonds, explained</b> — bonding now opens a confirmation that explains it is a one-way transfer into the physical specimen and its Specimen Card. It shows your balance, the bond and the USD it adds, before and after. You tick "I understand" before it goes through. Only whole, positive numbers can be entered. Each bond gets a receipt (BND-…) in your Energy history and the bond's public history, and a double tap never charges twice. The panel, your balance and the listing's "adds $" line all refresh straight away.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#ffd86b"><h2>🔎 The appraiser's bench, honest gold, bonds on every listing</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Appraise the rough</b> — after cleaning, sweep a brass 10× loupe over the stone on a white satin cushion under the lamp. Fractures, inclusions and cleavage planes only show through the glass. Look over 75% of the stone and you get a report: the <b>true grade</b> (about one stone in five is better or worse than it looks), hardness, toughness, cleavage, heat sensitivity and an estimated value.</li>
+    <li><b>Orient the cut</b> — place the finished stone inside the crystal with a brass protractor. Keep the table at least 5° away from a perfect cleavage (topaz, kyanite, fluorite, spodumene…) or the stone can split while you cut it. Move the fractures into the waste so they don't end up in the stone.</li>
+    <li><b>Heat</b> — grinding warms the stone, shown on a brass thermometer. Pause and it cools. Opal, fluorite, tanzanite, apatite and peridot crack when they run too hot. Sapphire hardly minds.</li>
+    <li><b>The finished-stone card</b> — a letter grade from S to E, with each part of the value listed: rough, craftsmanship, design, weight kept, clarity, orientation, heat control and the appraisal report (+3%).</li>
+    <li><b>Gold bars at real value</b> — metal is now worth its weight at the live spot price, on the same scale as every other item. A 1 oz bar costs its full value in gold. The reserve buys bars back at 92%, so refining never pays more than selling the raw flakes. Ring-blank fabrication and the jeweller's bench work are now paid in gold, so a piece is worth only what went into it. Bars of gold, silver and copper are worth their metal plus 10% for refining, not 2×. Panned gold is no longer counted twice (it already arrives as flakes and nuggets). Metal you already held keeps the gold value it had.</li>
+    <li><b>⚡ Energy bonds on listings</b> — every mineral for sale now shows how much Energy is bonded to it and how many dollars that adds today.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#7cff9b"><h2>📸 List specimens fast, ray-traced inspection, truer crystals</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Listing a flat of specimens is quick now</b> (Merlin's shop and vendor shops): pick the <b>type</b> at the top (on-matrix cluster, single point, cluster of points, twin, phantom, gem rough, cut gem…) and <b>clone</b> one of your recent listings of that type in a tap. <b>💾 Save &amp; next</b> keeps the details and clears only weight, size and photos; <b>⚡ Batch</b> creates a row per specimen in one go.</li>
+    <li><b>Weight in grams or carats, size in mm or inches</b> — converted as you type, and every listing shows both.</li>
+    <li><b>📸 Photo station:</b> a full-screen camera that walks front → back → scale → UV → extras with one tap per shot, remembering your zoom and light; or drop many photos at once and they fill the slots in order. Photos can be taken before the first save.</li>
+    <li><b>🔎 Inspection table:</b> cut stones are now ray-traced like the design picker — real refraction, sparkle and colour; drag to rock the stone. The 🔍 loupe still shows the meet points.</li>
+    <li><b>⛏️ Extracting rough:</b> emeralds (and other beryls) come out as flat-ended hexagonal prisms, tourmaline as rounded triangular prisms; about half the host rock to chip away, and the crust to scrub covers about half the crystal.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#e8c66a"><h2>⚙️ Real-world values, supply &amp; demand, a harder faceting bench, live updates</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>💰 Every mined item is now worth what it really is.</b> Each unit is a defined amount (a 0.5 g vial of gold flakes, a 2 g nugget, a 50 kg sack of 2% copper ore, 1 ct of rough sapphire…) priced from real metal and gem prices. Gold now beats silver, silver beats copper, and a gold bar costs more than a silver bar. Average Energy earned per dig is the same as before. Common ores pay less, rare finds much more (a diamond ~1,100, a gold nugget ~200).</li>
+    <li><b>📈 Merchant prices follow supply &amp; demand.</b> Every unit anyone buys raises that item's price; it eases back as demand fades (half-life one day). Past 25 a day, each extra unit costs more than the one before.</li>
+    <li><b>🤖 Gem Bot:</b> an in-game Gem Bot now costs <b>$5 worth of ARAYA Energy</b> at the live Energy price (or the same value in gold). Gem Bot stones are valued by the exact pattern cut, not just its family.</li>
+    <li><b>⚙️ Hand-cutting is a real craft now.</b> Each facet is cut in three passes (coarse, fine, meet) on a brass depth gauge: tap when the sweeping needle is in the green. Too shallow wastes a pass; amber on the deep side grinds away weight; red gouges the facet, shrinks the stone and the tier must be re-cut. The needle sweeps faster and the green narrows as your lapidary level rises; small facets are quicker than the mains.</li>
+    <li><b>🔎 Inspection table:</b> cut stones show their real design (the same facet table as their picture) and their true colour (body colour deepened as light passes through the stone). Gem Bot stones are graded at machine precision.</li>
+    <li><b>⚡ Live updates:</b> chat, direct messages, notifications and auction bids now arrive the moment they happen (private, server-only channels), with the old checking kept as a slow backup.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#ff5f5f"><h2>🛸 Saucer aliens, live tent auctions, Energy bonds and the lighting studio</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>🛸 Everyone rides a hover-saucer at the festival.</b> The aliens have been rebuilt: big sculpted heads (cranium, temples, deep eye sockets, brow, cheekbones, small chin), skin with pores and wrinkles, glossy almond eyes, and jointed arms with three long fingers. Saucers glow, blink and bank as they fly.</li>
+    <li><b>Saucer upgrades (gold):</b> 🚀 engine (fly up to 90% faster), 🔫 laser cannons (your saucer fires at the piece you bid on), 🎨 hull paint. Upgrades change speed and looks only — bidding works the same for everyone.</li>
+    <li><b>🔨 Live tent auctions:</b> ⚡ quick 60-second auctions for live sales, 📺 whole-show auctions that end when your stream ends, or any custom length, with an optional secret reserve. Every auction shows a countdown in seconds and a one-tap <b>Bid</b> button (shop cards, listings, the live-stream panel and the 3D tent). A late bid adds 10 s (quick) or 1 min. While an auction runs, the vendor flies onto a carved <b>auction block</b> and works the gavel.</li>
+    <li><b>⚡ Energy bonds:</b> give ARAYA Energy to any displayed mineral. It stays bonded to that piece forever, follows its Specimen Card to every owner, and adds to its value. Each time the piece sells, the Energy's dollar value is locked at that day's Energy price.</li>
+    <li><b>💡 Specimen lighting studio:</b> see a specimen in 3D relief under daylight, LED, halogen, incandescent or candlelight, or longwave, midwave and shortwave UV. It uses the seller's real UV photo when there is one; otherwise the glow is simulated from mineral data and labelled as simulated.</li>
+    <li>Festival signs and labels now fit their text: long names wrap or shrink instead of being cut off.</li>
+    <li><b>Fixes:</b> vendors' arms no longer swing through their bodies; the ⚡ Import tab no longer stays stuck on “Reading the page…”; Specimen Cards delivered from vendor shops now appear in 🗂️ All cards.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#ffd86b"><h2>🏛️ The Grand Mineral Exchange: trusted vendors, PIN-secured card transfers, live auctions</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Merlin's own specimens</b> now appear in the vendor shops, in Merlin's Workshop and on its festival tables. They open in Merlin's shop for checkout.</li>
+    <li><b>New vendor dashboard</b> (🧑‍💼 My vendor shop), visible only to approved vendors, with these tabs: Orders, New listing, Import, Listings, Tent layout, Live, Shop &amp; slot, and Trust.</li>
+    <li><b>Real-specimen listings use the same details as Merlin's shop:</b> species, variety, locality, region, country, coordinates, weight, size and provenance. They also take front, back, scale, UV and extra photos.</li>
+    <li><b>✨ Special attributes</b> (UV-fluorescent, type locality, ex-collection, untreated, twinned, gem grade and more). Each costs a one-off fee and raises the piece's rarity and value.</li>
+    <li><b>⚡ Quick import:</b> paste a link to your website, Etsy or Shopify listing or shop. We read the product titles, prices, descriptions and photos, and you choose what to bring in.</li>
+    <li><b>Moderation and trust:</b> new vendors' listings are reviewed before they go live. Trust grows with sales, PIN-confirmed deliveries, reviews and community verifications. Trusted vendors can list without waiting, and the directory sorts by trust.</li>
+    <li><b>🔐 9-digit PIN on the specimen tag:</b> when the buyer enters it on arrival, the Specimen Card moves to them. The transfer is time-stamped and recorded with a unique code, and the trade route logs how long delivery took.</li>
+    <li><b>⭐ Reviews</b> both ways after delivery, with a gold reward for each review. <b>✅ Verify</b> any listing that looks accurate.</li>
+    <li><b>📺 Live streams</b> in vendor shops: YouTube, Twitch, Kick and Facebook play in the shop, and Instagram opens as a link. A password is optional, and you can bid on <b>🔨 live auctions</b> right next to the stream.</li>
+    <li><b>⛺ Tent layout:</b> choose what sits in each spot on your festival tables, including linked items from other vendors (🔗).</li>
+    <li><b>📅 Vendor slots are paid by the day.</b> Higher player levels get up to 50% off, and busier lots cost a little more.</li>
+    <li><b>📫 Post-office plots:</b> ship from a plot you own instead of showing your home address. It glows gold on everyone's map with a 📫 that opens your shop.</li>
+    <li><b>👽 Festival aliens</b> are now classic grey ETs in Men-in-Black suits, ties and shades.</li>
+    <li><b>💵 Collection value</b> shows your total in USD (real Specimen Cards plus in-game pieces), with a chart over time.</li>
+    <li><b>⚡ Faster server.</b> Requests that don't need every plot no longer load them, and unchanged plots aren't re-sent to your device. Many screens now respond about twice as fast on a fresh connection.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#5fd8e8"><h2>✨ More realistic graphics at the festival</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Detailed surfaces:</b> grass, soil, gravel, wood grain, woven canvas, bark and leaves are now drawn in fine detail by your device, pixel by pixel, so they stay sharp up close instead of turning blurry. Light falls across the small bumps the way it does on real surfaces.</li>
+    <li><b>Real grass:</b> tens of thousands of individual grass blades sway in the wind around you, and stay off the paths and out of the tents.</li>
+    <li><b>Camera-like finish</b> on ✨ High: bright lights glow softly, colour is graded like film, the screen edges are slightly darker, and a fine grain removes colour banding.</li>
+    <li>Trees have fuller, rounder canopies. Tap ✨ to switch between High, Medium and Low quality for your device.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#7cff9b"><h2>👽 Festival lots, walk-in tents, trade routes and fair market value</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>Permanent festival lots</b> (A-01, A-02 …) along aisles, with new lots added as the festival grows. Each lot keeps its <b>lifetime sales</b> (USD, ARAYA Energy and gold) and a record of <b>every vendor who has sold there</b>, even after they move on. Tap a lot's sign to see its history.</li>
+    <li><b>Walk-in tents:</b> step in from the aisle and browse tables on your left and right. Vendors can extend their tent by 6 items per extension (up to 54) for $3 a month each, paid in Energy or gold.</li>
+    <li><b>Canvas moves in the wind:</b> tent walls, roofs, signs and flags billow, and the trees sway.</li>
+    <li><b>👽 Everyone is an alien:</b> vendors stand in their tents, and visitors walk around live. Tap 👽 to design your own (skin, eyes, head, antennae, outfit and pattern).</li>
+    <li><b>🧭 Trade</b> tab in Merlin's shop:
+      <ul>
+        <li>Every mineral sale is logged, with where it came from and the city it shipped to.</li>
+        <li>Each mineral gets a price history and a <b>fair market value</b>: median, range and trend.</li>
+        <li>Resold pieces keep their full <b>provenance</b> chain.</li>
+        <li>All shipments can be drawn as routes on the world map.</li>
+      </ul></li>
+    <li>Vendor listings now have a mineral/species, where the piece is from, and an option to link a piece you bought here when you resell it. Shipping asks for the carrier.</li>
+    <li><b>Fix:</b> your profile's "All mines combined" now counts every camp you have saved from any device. Before, it only counted camps on the current device, so it often showed 1, or even 0. It also lists each camp separately.</li>
+    <li>The Train Conductor now explains clearly that the crew has no cap below 40. Each new worker just costs more than the last, and it shows what the rest of the crew will cost.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#ff9f43"><h2>🎪 The Vendor Festival, PayPal checkout to vendors, and player collections</h2><div class="date">October 21, 2026</div><ul>
+    <li><b>🎪 Vendor Festival:</b> walk a 3D evening fair where every vendor shop is a tent, with its own colours, style, sign and logo. Tables show the shop's items (photos on easels, glowing stones for in-game items). Tap a tent or an item to see it and buy it. You'll also see other visitors walking around live. Open it from 🏪 Vendor shops.</li>
+    <li><b>Front-row tents</b> by the festival entrance can be rented by the day for Energy. All of it goes to the 🔒 lock-up stability reserve.</li>
+    <li><b>✨ More realistic 3D lighting</b> at the festival: soft sun shadows, filmic colour, sky reflections on metal and gems, and woven cloth. Tap ✨ to switch between High, Medium and Low quality for your device.</li>
+    <li><b>💳 PayPal checkout straight to the vendor:</b> buyers pay inside the site, the money goes to the vendor's PayPal, and the sale confirms automatically. No more "I've paid" step.</li>
+    <li><b>PayPal confirmations are more reliable.</b> PayPal's notifications are now checked and logged. If you approve a payment and then close the page, it still completes. Refunds and reversals are flagged for the vendor and the team.</li>
+    <li><b>Shop profiles:</b> vendors can add a logo, a banner, their location, shipping and return policies, social links, and their festival tent's look and front table.</li>
+    <li><b>🗂️ Player collections:</b> open anyone's profile and tap <i>Browse collection</i> to see their Specimen Cards, display cabinet, specimens, cut gems, rough and jewelry.</li>
+    <li><b>🗂️ All cards</b> in Merlin's shop lists every Specimen Card that has an owner, with links to each holder's profile and collection.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#ffd86b"><h2>🏪 Vendor shops: trusted sellers join the market</h2><div class="date">October 20, 2026</div><ul>
+    <li><b>🏪 Vendor shops</b> in Market → 🏛️ Real Specimens: browse every vetted vendor's shop and all their items without signing in. You need an account to buy.</li>
+    <li>Vendors sell <b>real items they ship themselves</b> (priced in USD, paid with ARAYA Energy at the live price or with the vendor's PayPal) and <b>in-game items</b> from their Market Vault (Energy or gold, delivered to your vault instantly).</li>
+    <li><b>Open your own shop:</b> apply in 🧑‍💼 My vendor shop. The team reviews every application. Approved shops cost $25 a month in Energy.</li>
+    <li><b>5% of every vendor sale</b> (and of subscriptions and premium spots) goes to the 🔒 lock-up stability reserve, which pays lock-up interest first.</li>
+    <li><b>🤝 Partners:</b> friends who are both vendors can show each other's <i>shareable</i> items in their shops. Items can also be <i>exclusive</i> to one shop.</li>
+    <li><b>⭐ Premium spots:</b> vendors can offer featured spots at the top of their shop for other vendors to rent by the day, for gold or Energy.</li>
+    <li>🛍️ <b>My vendor purchases</b> shows what you've bought, its status and tracking.</li>
+  </ul></div>
+  <div class="rel" style="border-left-color:#c9a2ff"><h2>💎 The lapidary workshop in 3D: chisel, scrub, cut, polish, inspect — and enchanted jewelry</h2><div class="date">October 20, 2026</div><ul>
+    <li><b>Extract in 3D:</b> the crystal sits buried in real rock chunks. Press &amp; hold a piece to charge the chisel and release in the green — clean strikes pop the chunk off, too hard next to the crystal and it chips (the grade drops).</li>
+    <li><b>Clean in 3D:</b> scrub the clay and iron crust off the freed crystal with the brush, turning it to reach the back.</li>
+    <li><b>Cut, polish and table in 3D:</b> facets are ground to their meets on the 3D bench, then each frosted facet is polished — satin, then mirror-bright. Keep going into the red and the edges round off. The table is cut and polished the same way.</li>
+    <li><b>🔎 Inspection table:</b> all your rough, specimens and cut gems on a carousel. Pick one to bring it into the light on a turntable; tap 🔍 Loupe for 10×: every meet point marked (sharp / slightly off / gap), polish, inclusions and an overall fineness grade.</li>
+    <li><b>🗄️ Display cabinet</b> on the lapidary bench: put your best pieces behind the glass (they stay yours). Appeal from the pieces gives up to +25% lapidary XP and a wider sweet spot on the bench. Add shelves for gold.</li>
+    <li><b>✨ Enchanted worker jewelry:</b> jewelry given to a camp worker may wake up enchanted (rarer pieces more often). Magic likes to balance out — every blessing comes with a matching curse: faster feet but restless, a stronger back but greedy, lucky but fragile, tireless but heavy-footed, a Midas touch that hexes the rest of the crew.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#c9a2ff"><h2>💎 New: cut facets on a real 3D faceting bench</h2><div class="date">October 20, 2026</div><ul>
+    <li>Pavilion and crown facets are now cut in 3D: the stone sits on its dop over a turning copper lap, and you watch every facet grow — frosted from the 600-grit lap — until its edges meet the neighbours.</li>
+    <li><b>Press on the lap and swipe ↔</b> to grind. The depth meter has a narrow <b style="color:#7cff9b">green sweet spot</b> where the facet meets its neighbours — lift in the green and the index clicks round to the next facet. The lap keeps turning a moment after you lift, so lift a touch early.</li>
+    <li>Push into the <b style="color:#ff7070">red</b> and the facet is over-cut: the whole stone gets smaller and the other facets of that tier have to be re-cut until they meet again. Over-cuts cost weight — and weight is value.</li>
+    <li>Soft stones cut fast and are easy to over-cut; hard stones cut slowly. More facets (higher-level designs) and better meets = more valuable gems. Higher lapidary skill widens the green.</li>
+    <li>Prefer the old bench? There's a button to switch back to the 2D bench for any stage.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🐞 Bug-report fixes: investments, drones, trading, rankings and the camp</h2><div class="date">October 20, 2026</div><ul>
+    <li>Camp bank: <b>📥 Import from your Market Vault</b> works (with an "Import everything" button) — bring materials you bought on the market back into any camp.</li>
+    <li>Investments: a sold investment can never be paid out twice, and buying a plot you'd invested in pays your shares out automatically. Every plot with investors shows a small gold dot on the map (bigger = more invested).</li>
+    <li>Scout drones: live battery, progress, distance and area while flying; when the timer ends you collect the report (no more dead Recall); recalling early brings back a report of what was scanned and refunds the unused flight Energy; drones recharge between flights.</li>
+    <li>Trading: picked items list with − / amount / + and ✕ on each side.</li>
+    <li>Rankings: plots, Energy and all-time earnings for every player.</li>
+    <li>Camp: furnaces use clay from your backpack and bank too; Hire worker is greyed out when you can't afford it; the rope shortcut to the campfire costs ⚡5; up to 24 trees per plot, one sapling every 10 minutes; log benches round the campfire.</li>
+    <li>Merlin's Shop: the specimen owner's royalty can be set from 0% to 100%.</li>
+    <li>Fixed "storage full" errors that could stop signing in on a browser that had stored a lot of camp data.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚡ Smoother game: less lag in the mines and on the server</h2><div class="date">October 20, 2026</div><ul>
+    <li>Crystal mine: just 3 crystal clusters in the middle and a few round the edges and tunnel mouths, and far fewer lights on phones — much smoother.</li>
+    <li>Rock mine and crystal mine on phones: lower-cost graphics (no shadows or extra lights per vein), so they stay smooth.</li>
+    <li>3D camp: on phones the shadows update a few times a second instead of every frame, and if a device is still struggling the graphics step down a notch on their own.</li>
+    <li>Your General Store upgrades now go everywhere with you: 🥾 boots make you walk faster in the rock mine, the crystal mine and the Gem Bot Factory (same speed as in camp), and a better ⛏️ shovel gives more finds per dig underground too.</li>
+    <li>Direct messages open with the last 24 hours — tap “Load earlier messages” for older ones. Open conversations only fetch new messages.</li>
+    <li>New on the sign-in page: 🏛️ Merlin's Gem &amp; Mineral Shop — browse the real specimens without an account; sign in to bid or buy.</li>
+    <li>The live ticker and the feed only show the big moments now (plots changing hands, real specimens, top-grade gems and jewelry, big investments). Chat, notifications and the ticker check in less often and pause while the app is in the background.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:#ffd86b"><h2>🏛️ New: Merlin's Mineral &amp; Gem Shop — own a real specimen</h2><div class="date">October 20, 2026</div><ul>
+    <li>Real mineral specimens and gemstones from the TerraFormer collection are now for sale in <b>Market → 🏛️ Real Specimens</b> — buy it now or bid in an auction. The real stone is <b>shipped to your delivery address</b> with a printed ID tag.</li>
+    <li>Pay with <b>PayPal</b> or with <b>⚡ ARAYA Energy</b> from your game balance — always the same dollar price, worked out at the Energy price at the moment you pay.</li>
+    <li>You get a permanent one-of-one <b>Specimen Card</b> (Mineral ID like TFM-LSA-MN-000127 and an NFT card id) in your collection: Profile → 🪪 Specimen cards.</li>
+    <li>Your specimen becomes a <b>new high-value resource in the game</b>: it shows on the map as a small photo rectangle at its real locality, and players mining, panning or prospecting within ~25 km can find it.</li>
+    <li>You earn a royalty (5%) <b>every time it's mined, sold between players or cut into a gem</b> — just like the drone royalties. Your collection shows the proceeds for each specimen and the total.</li>
+    <li>Every specimen has a public certificate page in the <a href="specimen.html">TerraFormer Geological Registry</a> — photos, locality, provenance, owner and royalties earned. New titles: Prospector, Regional Discoverer, Mineral Baron, Mine Founder, Geological Benefactor.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🔧 Big fix batch: faster server, gold history, Gem Bots, merchant, phones</h2><div class="date">October 20, 2026</div><ul>
+    <li>The server is much lighter: the full game sync is built from a ready snapshot, so loading and saving are faster for everyone.</li>
+    <li>Gold daily in / out was showing 0 because gold changes weren't being written to the history. Fixed — your gold history fills again.</li>
+    <li>Fewer "session expired" logouts: if the sign-in service is busy, the game retries instead of logging you out.</li>
+    <li>Gem workshop: every Gem Bot you own cuts at the same time (20 bots = 20 stones at once), each with its own progress bar and time left. A Gem Bot costs $21 (half Energy, half gold at today's prices). One manual faceting machine per player. Skill unlock buttons stay greyed out until you meet the requirements.</li>
+    <li>Cut gems now have a grade (AAA–C) and size (S–XL) in the market, and workshop cuts are worth more than camp cuts.</li>
+    <li>Merchant: the 25-a-day limit is per plot. Past it you can place a rush order (market listings first, otherwise shipped in at 2× gold plus a small Energy fee).</li>
+    <li>Import from the Market Vault into any camp's bank (small Energy shipping fee), with quantity boxes when shipping either way.</li>
+    <li>"Pay what's owed" on plot supplies works again. Tool repair now shows every tool you carry, each with its own condition bar and Repair button.</li>
+    <li>The lock-up form sits right under the community chart in the wallet, and the pool always loads (with a Retry button).</li>
+    <li>Camp: workers no longer get stuck on the train tracks, the cutter walks to his stool before cutting, and repairing the oil rig or sluice updates straight away. Name signs are centred.</li>
+    <li>Phones: in landscape, menus slide in from the right instead of covering the screen; the joystick no longer steers backwards after rotating; map pin pop-ups stay centred on screen.</li>
+    <li>Extra input hardening on every request the server receives.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💠 Jewelers at work: a real faceting machine, stool and bench</h2><div class="date">October 16, 2026</div><ul>
+    <li>The camp's faceting machine is now a proper manual faceting machine: a flat copper lap spinning in a splash pan, a mast at the back with a carriage that slides up and down, the quill reaching over the lap with the dop and stone, an index gear, a drip tank and a stool.</li>
+    <li>The cutter sits on the stool, sweeping the stone left and right across the lap, and every so often lifts the mast to check the facet. The machine moves with him.</li>
+    <li>With Merlin's GEM BOT unlocked, the real Gem Bot Mini model (the same one as in the factory) works on a bench beside the machine.</li>
+    <li>At the jewelry table, setters hammer the gold or silver bar on a small anvil block, then lean in to fit the stone. They used to just stand there.</li>
+    <li>A jeweler with nothing to cut or set goes and mines like a miner, and works a drill once the mines are worked out. He comes back to the wheel or bench as soon as there's work.</li>
+  </ul></div>
+  <div class="rel"><h2>🏦 Tidy bank line · no more workers stuck behind the bank</h2><div class="date">October 16, 2026</div><ul>
+    <li>Workers banking ore now form one neat line out of the bank's front door (8 to a line, then a second line beside it). The first in line hands in his finds, then the line moves up.</li>
+    <li>Fixed workers getting stuck walking back and forth behind the bank. The camp thought the drill yard was on the far side of the train tracks and kept sending drill crews to a "crossing" behind the bank. Workers now follow the real rail line, walk round the end of the rails, and go round the bank's corners instead of through its walls.</li>
+    <li>Workers going down the crystal cavern now say "Heading into the crystal mine" over their heads (it used to say rock mine), and "Waiting in line at the bank" while they queue.</li>
+  </ul></div>
+  <div class="rel"><h2>🛠️ Crews build their own drills · shovels on the shoulder</h2><div class="date">October 16, 2026</div><ul>
+    <li>Workers mining the crystal cavern now walk into the crystal cavern entrance (they were walking into the worked-out rock mine), and nobody heads into a mined-out rock mine any more.</li>
+    <li>Once every mine is worked out, your miners crew the drills, and the crew builds as many drills as they need (2 workers per drill, up to 20). For the bars they use:
+      <ul><li>bars in camp, in the bank vault, or cooling on the furnace table</li>
+      <li>bars from your Market Vault (copper and iron first; gold and silver are saved for jewelry)</li>
+      <li>copper or iron ore smelted at the furnace, from the bank vault first, then the Market Vault (1 wood per bar)</li>
+      <li>if there's nothing to smelt, they buy the parts with ARAYA Energy at 2× the price of the bars</li></ul></li>
+    <li>Workers walking with a shovel now carry it propped on the shoulder with a proper spade-sized blade, instead of holding it out in front like a spear.</li>
+  </ul></div>
+  <div class="rel"><h2>📦 Every camp item can reach the market</h2><div class="date">October 16, 2026</div><ul>
+    <li>Market → Sell now has <b>🏕️ Import from your 3D camps</b>. It lists everything in each camp's bank vault and backpack, and you can import one, all of an item, or everything from a camp into your Market Vault without opening the camp. The items leave on the camp's train the next time you open it.</li>
+    <li>Inside a camp, the Bank has <b>📦 Ship</b> on every vault item plus <b>Ship the whole vault</b>, so stored clay, ore, bars, gems and jewelry can go straight to the market.</li>
+    <li>Gems → My Camps &amp; Vault has a <b>📦 Ship all to Market Vault</b> button for each camp.</li>
+    <li>The Gem Bot Factory takes rough stones from your Gems first, then the Market Vault, and when both are empty it sends for rough from your camps' bank vaults (up to 10 stones every 5 minutes).</li>
+  </ul></div>
+  <div class="rel"><h2>👷 Your whole crew in camp · furnaces work side by side</h2><div class="date">October 16, 2026</div><ul>
+    <li>Every worker now shows up in camp (it used to draw only the first 4). They come out of their bunkhouses one by one and walk to their jobs: miners, drill crews, jewelers and bunkhouse builders. New hires step off the train. Phones show up to 24.</li>
+    <li>Jewelers: 3 max. One cuts at the wheel and two set jewelry at the table. Whoever finishes cutting carries the gem to the table to set it, and the next free jeweler takes the wheel, so they rotate as each piece moves along.</li>
+    <li>Each furnace runs its own batch of up to 25 bars. With 3 furnaces you can smelt 75 at once, and only the furnaces that are actually smelting close their doors and glow.</li>
+    <li>Finished bars stack on the table beside the furnace again, including bars that finished while you were away. Tap the stack to collect.</li>
+    <li>Coming back up from the rock mine or crystal cavern now drops you straight back into your camp, instead of the 2D map for about 30 seconds first.</li>
+  </ul></div>
+  <div class="rel"><h2>🔙 Rankings & Back buttons fixed</h2><div class="date">October 16, 2026</div><ul>
+    <li>3D mines load again (a typo in the new bunkhouse-builder code stopped the camp from starting).</li>
+    <li>Rankings, player profiles and My Plots no longer flicker. Screens now only redraw right after your own tap, once, and keep your scroll position.</li>
+    <li>Quick invest keeps you on the player's profile, so you can invest in their other plots one after another.</li>
+    <li>Plot Info now has a ⬅ Back arrow at the top whenever you opened it from a list (My Plots, Investments, a player's profile and more). The ✕ takes you back there too, at the same spot in the list. Tapping a plot card in My Plots counts as well.</li>
+  </ul></div>
+  <div class="rel"><h2>🧭 Travel you can see · buttons update instantly</h2><div class="date">October 16, 2026</div><ul>
+    <li>While you travel, a trip bar on the map shows where you're going, how long is left and how far along you are. A moving pin shows you on the route.</li>
+    <li>When you get there, a "You have arrived!" popup appears and your pin and buy radius move to the new spot on the map (the map stays put while you're in a 3D mine). The Travel tab no longer says "En Route" after you've arrived.</li>
+    <li>"Stop here" now stops you where you are on the route instead of sending you back to the start.</li>
+    <li>Every button now updates the screen straight away: tool repairs, investments, upgrades, purchases, sales and more no longer need a page refresh or re-opening the tab.</li>
+  </ul></div>
+  <div class="rel"><h2>🚂 Camp fixes: train, builders, Conductor numbers, jewelers, phones</h2><div class="date">October 16, 2026</div><ul>
+    <li>The train keeps the same speed no matter how many workers you have; it just waits longer out of view.</li>
+    <li>Bunkhouse builders walk around the train, swing a hammer, show a timber frame going up and a "🔨 Building %" label.</li>
+    <li>Train Conductor: camp net no longer shows 0. Worn machines slow only the sluice and oil rig, not your miners. It now shows what you actually banked in the last few minutes, the away rate, and each boost (crew training, jewelry).</li>
+    <li>Jewelers show "Cutting 42% · 3 min left" and say why they're waiting. A cut takes about as long as on a Gem Bot (7.6 min) or by hand (10 min, faster with skill).</li>
+    <li>Phones: the plot search box stays above the keyboard and keeps focus while you type. The 3D mine uses less graphics memory, runs at 30 fps, frees memory when you leave and recovers instead of reloading the page.</li>
+  </ul></div>
+  <div class="rel"><h2>🔧 Fixes: selling to the merchant, Back buttons, simpler crew controls</h2><div class="date">October 16, 2026</div><ul>
+    <li>Fixed: selling ore to the merchant (and other Energy payouts) could fail with "UPDATE requires a WHERE clause". Sales and payouts work again.</li>
+    <li>Plot <b>📋 Details</b> from the Mine tab now has a <b>⬅️ Back to My Plots</b> button that returns you to the same place in your list. The Fuel and Plot supplies screens have a Back button too.</li>
+    <li>Train Conductor and drill crews use one simple control for each job: a red <b>−</b>, the number, and a green <b>+</b>, all in one box, so you can see the count change as you tap. The panel also stays where you were instead of jumping back to the top.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎟️ Golden Ticket & community milestones</h2><div class="date">October 16, 2026</div><ul>
+    <li><b>Community milestones</b>: when TerraFormer passes 100, 250, 500 and 1,000 members, every active member gets a bonus: 10,000 / 25,000 / 50,000 / 100,000 gold, and a Founder Crate at 500 and 1,000. The 🎟️ chip in the top bar shows how close we are.</li>
+    <li><b>Monthly Golden Ticket draw</b>: 5% of each month's membership revenue goes into a prize pool, paid in ARAYA Energy. One grand prize winner gets half, and four more winners get 12.5% each. The pool grows live with every new membership.</li>
+    <li><b>Everyone can enter, same odds</b>: members are entered automatically, and anyone else can enter free once a month (no purchase necessary). One ticket per player. See the <a href="./giveaway-rules.html">official rules</a>.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚖️ A fair economy for every player</h2><div class="date">October 15, 2026</div><ul>
+    <li><b>One daily Energy budget for everything</b>: 3D camps, ore & gem sales, digging, panning and auto-mining are all paid from the same budget. It's sized to last, at about 1% of the treasury a day plus half of the day's real revenue, and valued at the $100k market-cap goal. Big players can't draw from a second pot any more.</li>
+    <li><b>Daily pay for everyone who plays</b>: checking in pays 300 Energy (about 3 cents at the $100k goal), so new players earn from day one.</li>
+    <li><b>The rest follows your production, fairly</b>: it's shared by what your mines produce, square-root scaled, so twice the mines earns about 1.4× more. Nobody is paid more than their mines make, and no player can take more than 35% of the day's budget. Members and players who come back often get a little more.</li>
+    <li><b>Lock-up Pool works like a savings account</b>: 1% a year (weekly), 2% (monthly), 4% (yearly), paid as interest when the pool matures. It's paid from the treasury, never from the daily budget.</li>
+    <li>Energy Wallet → 🧮 How today's payout works shows your daily pay, your production share and every number behind them.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚖️ Daily shares now follow what your mines produce · Lock-up Pool pays a fair yearly rate</h2><div class="date">October 15, 2026</div><ul>
+    <li>Your share of the daily Energy budget is now <b>half equal, half based on what your mines produce</b> compared with the average player. Production counts from ×0.5 up to ×3, so bigger operations earn more and nobody can take over. Members (×1.10) and players who come back often (up to ×1.10) still get a little extra.</li>
+    <li>The Lock-up Pool now pays a fair rate on what you put in: Energy locked earns <b>5% a year (weekly pool), 12% (monthly) or 30% (yearly)</b>, added to your daily share every day it's locked (amount × rate ÷ 365). Lock-up bonuses come out of the same budget and never use more than 20% of it.</li>
+    <li>Energy Wallet → 🧮 How today's payout works shows every number: your production, the average player's, your weight, your lock-up bonus and your share. Withdrawals, once they open, are shared the same way.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🧮 Earnings that match your real stats</h2><div class="date">October 15, 2026</div><ul>
+    <li>Your Profile earnings now show two numbers: what your mines <b>produce</b> each day (different for every player, based on your plots, camps and auto-mining) and what you're <b>paid</b>, which is your share of the daily budget. Anything above your share goes to your bank.</li>
+    <li>Fixed: each 3D camp's forecast assumed that camp alone could be paid a full daily allowance, so players with many camps saw forecasts far too high. You get one daily share for all your camps together. Each camp's card and plot panel now shows the part of that share it actually earns, and the 12-month dollar value uses that.</li>
+    <li>Camp jewelers now take as long as you would: about 7½ minutes to cut a stone on the Gem Bot (about 10 by hand), and 5 minutes to set it. Jeweler skill speeds them up. The jewelry breakdown shows these times.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💍 Full jewelry breakdown</h2><div class="date">October 15, 2026</div><ul>
+    <li>Every piece of camp jewelry now shows what went into it and what it's worth: the rough stone, the value added by cutting it, the gold or silver bar used for the setting (by metal), the jeweler's time and wage, and the total cost.</li>
+    <li>It also shows the piece's value, what the Bank pays for it after the assay fee, level and market, your profit, and the rarity tier and crew boost it gives if you put it on a worker.</li>
+    <li>You'll see it in the 🏦 Bank (backpack and vault), your 🎒 backpack, the 💍 Jewelry table and the 🚂 Train Conductor's worker-jewelry list. Pieces from the Market Vault, Gem Workshop and showroom show their gold value, tier and boost there too.</li>
+  </ul></div>
+
+  <div class="rel"><h2>📈 Quick invest from a player's profile</h2><div class="date">October 15, 2026</div><ul>
+    <li>In a player's profile (from Rankings, the Social Hub or chat), every plot now has <b>📈 Quick invest</b>. The plot's shares open right under it, so you can invest in several of their plots without leaving the profile. The same works in the investing search list.</li>
+    <li>If you open a plot with <b>📍 View</b>, the plot panel now has a <b>⬅️ Back to [player]'s plots</b> button, so you don't have to find their profile again.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚙️ Run your mines from one place</h2><div class="date">October 15, 2026</div><ul>
+    <li>The top of the ⛏️ Mine tab now has <b>Run your mines</b>: one-tap buttons for everything your plots need. That's fuel & upkeep (with how long your tank lasts), auto-mining, plot supplies, costs by plot, global upgrades, gold storage, field tools and your Energy wallet.</li>
+    <li>Each button opens the right place directly, so there's no more Mine → Profile → searching. The fuel button turns red when your tank is low or auto-mining is paused.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚖️ Equal daily shares for everyone</h2><div class="date">October 15, 2026</div><ul>
+    <li>The daily Energy payout budget is now split equally between every player who has played in the last few days. Members get a small extra (×1.10), and so do players who come back often (up to ×1.10 for playing every day of the week).</li>
+    <li>Withdrawals, once they open at a $100k market cap, use the same equal split of the daily withdrawal budget.</li>
+    <li>Your share, your bonuses and the math are in Energy Wallet → Energy Ledger → 🧮 How today's payout works, and on your Profile earnings card.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚖️ Fair daily payouts, explained · cave backpack & choose what to sell</h2><div class="date">October 15, 2026</div><ul>
+    <li>Fixed: the game's shared daily Energy budget was first come, first served, so one player could use all of it early in the day and everyone else was paid 0 (everything banked). Now everyone gets a fair share of the budget, and no one can take more than half.</li>
+    <li>Fixed: the payout limit on screen showed the base number, not your real limit. It now shows exactly what can be paid to you today.</li>
+    <li>New in Energy Wallet → Energy Ledger: <b>🧮 How today's payout works</b>. It shows your own numbers step by step: your limit, your fair share, what's been paid, what's left, and why anything is going to your bank. It also explains in plain words why there's a daily limit.</li>
+    <li>Rock & crystal mines: tap the 🎒 backpack to see everything you're carrying, including ore you took out of the camp bank. At the 💰 Ore Buyer you can sell one, sell all of a kind, or tick exactly what to sell. The rest stays in your backpack, so there's no trip back to camp.</li>
+    <li>Selling now only removes what the buyer actually took; anything it can't buy stays in your backpack and you're told why.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🧭 Clearer plot info · trees in sensible spots · drones fly out of sight</h2><div class="date">October 15, 2026</div><ul>
+    <li>The 3D camp card on each plot now reads in plain words: what it's earning now, workers, buildings, machine condition (with a repair reminder), ore left in each mine, and what the camp is worth in dollars and gold. It shows the same rate the server actually pays.</li>
+    <li>Plot Value rows have simpler names (the land itself, map buildings, 3D camp buildings, ore still in the ground…). "What this plot earns you per day" now splits map auto-mining from the 3D camp, and is limited to your daily payout allowance.</li>
+    <li>New trees are only planted on clear ground: never through a building, bunkhouse, drill, furnace, well, oil rig or mine entrance, not in the sand pit or campfire, and not on top of anyone. A tree that ends up inside something you build later is replanted somewhere clear. If there's no room left, you aren't charged.</li>
+    <li>Drones and the rover no longer hover in the distance. When they go to mine beyond the claim, they fly over the mountain behind a mine entrance, drop out of sight, and fly back over the ridge with their ore. The drone badge shows how many are mining beyond the hills.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🛠️ Crews for every drill · ore left in each mine · clearer sale messages</h2><div class="date">October 15, 2026</div><ul>
+    <li>Every drill in your 3D camp now has its own crew of up to 2. Before, only the first drill was ever worked. You can add or remove a hand on any drill, either at the drill or in the Train Conductor's new <b>Drill crews</b> list, which shows each drill's crew and what it's doing.</li>
+    <li>Each drill runs on its own: its own lever, cycle and ore pile, so more crewed drills really means more ore.</li>
+    <li>The Train Conductor, the mine entrances and your inventory now show how much ore is left in each of the camp's three mines: the <b>sand pit</b>, the <b>rock mine</b> and the <b>crystal mine</b>. Non-members can see what's in the crystal mine, marked as mineable by members only.</li>
+    <li>Fixed: selling ore could wrongly set your sand pit or rock mine to 0 while your crew still had ground to dig, and sales could stop with "plot reserve exhausted" long before the camp was mined out. A claim's sellable ore now matches all three of its mines, and nothing already sold is given back.</li>
+    <li>The plot panel now separates the <b>surface pit</b> (used by 2D auto-mining) from the <b>3D camp mines</b>, so a worked-out surface pit no longer looks like the camp has run dry.</li>
+    <li>Sales after your daily payout allowance is used up no longer say you earned ⚡0. They now tell you exactly how much was added to your banked Energy (merchant, bank, cave buyer and Merlin's showroom), which pays out first when the allowance resets at 00:00 UTC.</li>
+  </ul></div>
+
+                      <div class="rel"><h2>💲 Energy shown in dollars · no limit on banked Energy</h2><div class="date">October 14, 2026</div><ul>
+    <li>Your ARAYA Energy balances now show a dollar value next to them (header, Energy Wallet, 3D camp and mines, Lock-up Pool). It's what the Energy is worth when withdrawals open at a $100k market cap ($0.0001 per Energy), or today's price if that's higher.</li>
+    <li>No more limit on banked Energy: everything you mine above your daily payout allowance is kept and paid out over the following days.</li>
+  </ul></div>
+<div class="rel"><h2>🛡️ Fair-play safeguards</h2><div class="date">October 14, 2026</div><ul>
+    <li>Plot shares now “season” in over about a day: new capital starts counting toward a plot's boost and dividends gradually, so parking money for a few minutes to grab a payout or rent out a boost earns next to nothing. Long-term investors aren't affected.</li>
+    <li>The contract crew on an idle plot is sized by how much capital the plot has, and the investors' daily share is a flat 2% of capital at most, so splitting tiny stakes across many plots no longer pays out of proportion.</li>
+    <li>Energy you invest always comes back as at most the same amount of Energy.</li>
+    <li>You can't invest in, or earn referral rewards from, an account that signs in on the same device as you.</li>
+  </ul></div>
+<div class="rel"><h2>📈 Plot shares: dividend timer · fairer early exit</h2><div class="date">October 14, 2026</div><ul>
+    <li>Your plot shares now show a live countdown to the next dividend payout (every 30 minutes while the plots are mining) and about how much gold it will be.</li>
+    <li>Selling shares during the 7-day lock no longer takes 10% of everything: the early-exit fee is now 10% of your <b>profit</b> only. What you put in always comes back in full, and if there's no profit there's no fee.</li>
+  </ul></div>
+<div class="rel"><h2>⏱️ Clearer Energy balance + payout timer</h2><div class="date">October 14, 2026</div><ul>
+    <li>The Energy Wallet ledger now shows exactly what you own: <b>Available to spend</b>, <b>Banked</b> (mining earnings above your daily payout allowance, waiting to pay out), <b>Locked</b> in the pool, and the <b>Total</b>.</li>
+    <li>A live countdown shows when your next mining payout allowance opens, how much of today's is left, and about how many days your bank needs to pay out completely.</li>
+    <li>New button: move banked Energy into your balance right away, up to what's left of today's allowance.</li>
+  </ul></div>
+<div class="rel"><h2>🚀 Update alerts · fairer mining costs</h2><div class="date">October 14, 2026</div><ul>
+    <li>When a new version of the game goes live, you'll see a banner with a <b>Refresh now</b> button that loads the latest version. No more playing on an old copy.</li>
+    <li>Mining never costs more than it brings in: drill crew wages, drone fuel and Gem Bot worker wages now come out of what they produce (at most a quarter of it), so your Energy earnings in the 3D mines never go negative. A low Energy balance no longer stops the drill.</li>
+  </ul></div>
+<div class="rel"><h2>🔒 Community Lock-up Pool chart</h2><div class="date">October 14, 2026</div><ul>
+    <li>The Energy Wallet now shows the whole Lock-up Pool as a ring chart: one colored slice per lock, sized by its share of all locked Energy, with the player's name, amount, share and time left.</li>
+    <li>Each slice fills outward like a progress bar as its unlock clock runs (the clock starts once Energy reaches a $100k market cap).</li>
+    <li>A public log lists every lock, top-up, renewal and release.</li>
+  </ul></div>
+<div class="rel"><h2>🚫 One account per person</h2><div class="date">October 14, 2026</div><ul>
+    <li>TerraFormer.Online allows one account per person. Playing the same account on your phone and computer is fine.</li>
+    <li>Making extra accounts gets all of them banned, and new accounts can no longer be created from those devices and that network. New players confirm this when they sign up.</li>
+    <li>🪪 Before any withdrawal, your email and ID will be verified to make sure every player is one unique person.</li>
+  </ul></div>
+<div class="rel"><h2>💬 Global chat is for talking again</h2><div class="date">October 14, 2026</div><ul>
+    <li>Plot claims, listings, sales and other game events now go to the <b>📣 Activity</b> tab instead of filling Global Chat.</li>
+    <li>Global Chat only gets a game message for a truly notable claim (a world-famous mineral locality or one of the richest scores on the map), at most one every 20 minutes, with the real reason it stands out.</li>
+    <li>Fewer automatic messages overall, so conversations don't scroll away.</li>
+  </ul></div>
+<div class="rel"><h2>🔎 Easier to find on Google</h2><div class="date">October 14, 2026</div><ul>
+    <li>New <a href="./about.html">About</a> page and a <a href="./games-like-atlas-earth.html">comparison with Atlas Earth &amp; TerraMine</a>: real maps, real mineral data, a full 3D mining game, and no ads, ever.</li>
+  </ul></div>
+<div class="rel"><h2>🚂 Faster workers</h2><div class="date">October 14, 2026</div><ul>
+    <li>New workers arrive much sooner: worker #N takes N minutes on the train (worker #5 = 5 min, #20 = 20 min) and never more than 40 minutes. A train already on its way under the old times is shortened to match.</li>
+  </ul></div>
+<div class="rel"><h2>🐞 Report bugs, earn gold</h2><div class="date">October 14, 2026</div><ul>
+    <li>📋 My reports: tap any report to follow its progress (received → being fixed → fixed & paid), read messages from the team, see exactly what was fixed in the game, and when your gold reward was paid.</li>
+    <li>On phones the bug form opens instantly: take a screenshot with your phone's buttons and add it from your photos (or capture the 3D view with one tap). On computers a “Capturing screenshot…” notice shows while the picture is taken.</li>
+    <li>Please only attach screenshots of the game. Uploading anything else or misusing bug reports may result in a ban or termination of your account.</li>
+    <li>The 🐞 button is now also in the 3D camp, the rock and crystal mines and the Gem Bot Factory — right next to the ✕, which is now always pinned to the top-right corner on phones.</li>
+    <li>New 🐞 button next to the 🔔 bell (also in the menu): describe what went wrong and send a screenshot of the screen you're on — even inside the 3D camp.</li>
+    <li>If the team confirms and fixes your bug, you get a <b>gold reward</b> and a notification. Check “My reports” to see the status of each report and any reply from the team.</li>
+    <li>If what you reported is actually how the game works, you'll see the explanation right away.</li>
+  </ul></div>
+  <div class="rel"><h2>📱 iPhone controls & camp fixes</h2><div class="date">October 14, 2026</div><ul>
+    <li>Cleaner camp header on phones: two tidy rows — ⚙️ 🛒, mine level and depth on top (clear of the ✕), and one swipeable row for earnings, gold, Energy, bars and Fleet.</li>
+    <li><span class="tag fix">FIX</span>iPhone: no more "Select / Copy" bubble when you hold or swipe in the 3D camp, and the joystick no longer gets stuck running in one direction.</li>
+    <li><span class="tag fix">FIX</span>The ✕ exit button always stays in the top-right corner, even in portrait with a drone fleet — the top bar wraps to a second row instead of pushing it off screen.</li>
+    <li><span class="tag fix">FIX</span>Smelted bars (iron, copper, gold, silver) stack on the table beside the furnace again — tap them to collect.</li>
+    <li><span class="tag fix">FIX</span>Jewelers keep cutting your rough stones at the faceting machine (they used to stop while waiting for gold or silver bars), and set jewelry whenever a bar is ready.</li>
+  </ul></div>
+  <div class="rel"><h2>🏅 Special badges</h2><div class="date">October 14, 2026</div><ul>
+    <li>One-of-a-kind honours that show next to your name in chat and on your profile. Tap one to see what it means.</li>
+    <li><b>👑 OG · First Paying Member</b> goes to the very first player to become a paying member (there will only ever be one). <b>💎 Early Supporter</b> goes to the first 10 paying members. <b>🏆 Referral Champion</b> goes to monthly referral contest winners, and the team can also award <b>🦸 Community Hero</b> and <b>🧪 Beta Tester</b>.</li>
+    <li>Pick which one to show in Profile → Account.</li>
+  </ul></div>
+  <div class="rel"><h2>🏆 Monthly referral contest · membership, your way</h2><div class="date">October 14, 2026</div><ul>
+    <li><b>Referral contest:</b> every friend you invite who reaches level 5 this month is worth 1 point, and every friend who becomes a member is worth 3. At the end of each month, 1st place wins 2 months of membership and 2nd and 3rd win 1 month each (minimum 2 points). See the live standings under Profile → Invite &amp; earn.</li>
+    <li><b>Membership, from your own numbers:</b> at the right moments (when you hit the daily Energy limit, or on a 7-day check-in streak) the game shows exactly what membership would change for your camp: plots not auto-mining, today's gold with the +50% boost, banked Energy, and more. At most once a week, and if you tap "Not now" twice we won't show it again for a month.</li>
+  </ul></div>
+  <div class="rel"><h2>📊 Self-tuning economy</h2><div class="date">October 14, 2026</div><ul>
+    <li>The game now studies how players actually play every day and fine-tunes itself: worker prices drift gently (at most 5% a day) toward what keeps the most players progressing, rewards rise automatically when activity dips, and welcome-back chests greet returning miners.</li>
+  </ul></div>
+  <div class="rel"><h2>🎁 Welcome-back chests · rewards that respond to the community</h2><div class="date">October 14, 2026</div><ul>
+    <li><b>Welcome back:</b> come back after 2+ days away and get a gold chest that grows with how long you were gone. A long break now costs at most 15 loyalty days.</li>
+    <li><b>Engagement boost:</b> when fewer players than usual are active, mining rewards automatically rise (up to +30%) until activity recovers.</li>
+    <li><b>Workers retuned</b> (based on simulations): #1 200 ⚡, #5 1,500 ⚡, #10 3,600 ⚡, #20 8,500 ⚡, #40 20,000 ⚡. A big crew is still a months-long goal, but your next hire is always within reach.</li>
+  </ul></div>
+  <div class="rel"><h2>⛏️ Workers and machines are long-term investments</h2><div class="date">October 14, 2026</div><ul>
+    <li>Every idle earner is now priced to pay itself back over a few months of mining, so growing a camp is a real achievement.</li>
+    <li><b>Workers:</b> #1 costs 250 ⚡ and #2 660 ⚡, so a new camp gets going fast. After that it's about 2,400 ⚡ for #5, 6,300 ⚡ for #10, 16,600 ⚡ for #20 and 44,000 ⚡ for #40. Workers you already have stay yours.</li>
+    <li><b>Training:</b> miner, jeweler and crew-tier training cost more at each level, priced to match the boost they give the whole crew.</li>
+    <li><b>Gem Warehouse</b> (the top-tier idle earner): 2.5M ⚡ for the warehouse, 1.2M ⚡ per Gem Bot. Each bot cuts about 24 gems a day and pays itself back in about 3 months.</li>
+    <li>Prices follow the economy price index and show their dollar value at today's price.</li>
+  </ul></div>
+  <div class="rel"><h2>💲 Prices move with the ARAYA Energy market</h2><div class="date">October 14, 2026</div><ul>
+    <li>Energy prices now follow the same valuation as Energy rewards, so what you invest keeps paying back in about the same number of days of play. Until the coin passes a $100k market cap, Energy prices and earnings both stay put in Energy (their dollar value rises and falls together with the coin). Past that, earnings and prices both shift.</li>
+    <li>Changes are gradual: the game uses the coin's 24-hour median price and moves prices at most 2% every 30 minutes, so a one-day pump or dump barely changes anything. A lasting move carries through over 1–3 days.</li>
+    <li>Big items show their value in dollars at today's price.</li>
+  </ul></div>
+  <div class="rel"><h2>⚖️ Fairer crew growth</h2><div class="date">October 14, 2026</div><ul>
+    <li><b>Bunkhouses</b> always cost the same (10 🪵 + 2 🧱 + 💰1,000 + ⚡20 wages). Only the build time grows, from 15 minutes up to 5 hours.</li>
+    <li><b>Hiring:</b> worker #n costs n×120 ⚡. Past 10 workers it ramps gently (about 1,500 ⚡ for #11 and 6,000 ⚡ for #20) and never goes above 10,000 ⚡. The train takes 1 hour longer per worker past 10, never more than a day.</li>
+  </ul></div>
+  <div class="rel"><h2>⛏️ Deeper mines · read receipts on messages</h2><div class="date">October 14, 2026</div><ul>
+    <li><b>Deeper mines:</b> the sand pit holds 15× more ore, the rock mine 20× more and the Crystal Cavern 10× more. Big crews used to empty a whole camp in about an hour; now it takes many sessions. Camps with ore left get the same boost on what's left.</li>
+    <li><b>Direct messages</b> button under Global Chat, with an unread count. Your messages show ✓ Delivered / ✓✓ Read.</li>
+  </ul></div>
+  <div class="rel"><h2>✉️ Direct messages · worker jobs stick · smarter chat helpers</h2><div class="date">October 13, 2026</div><ul>
+    <li><b>Worker jobs are yours:</b> once you set jobs (Train Conductor or tap a worker → Assign job), the camp never moves them again. Miners on worked-out ground lend a hand at the drills by themselves but keep their job, and they go back to digging as soon as new ground opens. A boarded-up rock mine no longer counts as "dug out": with 10 wood the crew pries it open and goes in.</li>
+    <li><b>Direct messages:</b> tap a player's chat message → ✉️ Message, or open More → Messages. The TerraFormer team can reach anyone who needs help.</li>
+    <li><b>Smarter chat helpers:</b> they read your follow-up questions in context, give step-by-step fixes for common problems (worker jobs, the daily Energy allowance, sign-in, auto-mining), and stop chatting over you to flag the team when something's wrong.</li>
+    <li>Fewer false "session expired" pop-ups; actions that couldn't sync while you were signed out are kept and go through after you sign in.</li>
+  </ul></div>
+  <div class="rel"><h2>🏠 Crews grow slower · bunkhouses are real work</h2><div class="date">October 13, 2026</div><ul>
+    <li>Your first 2 workers camp by the fire; every 2 more need a bunkhouse.</li>
+    <li>Hiring gets harder as the crew grows: worker #n costs n× the base price, and past 10 workers each hire costs 45% more again and the train takes hours to days to bring them.</li>
+    <li>Bunkhouses cost wood and bars plus gold and Energy wages, and get pricier each time. Two of your miners or jewelers stop mining to build it.</li>
+  </ul></div>
+  <div class="rel"><h2>🌲 Crews chop their own wood · plots never stop paying</h2><div class="date">October 13, 2026</div><ul>
+    <li>When there's no wood for refining fuel, a drill hand chops the nearest grown tree. If every tree is a stump, he waits for one to regrow, so plant 🌱 saplings to keep your crews running.</li>
+    <li><b>Idle earnings curve:</b> output peaks while the ground is full and tapers as it's mined out, then settles on a floor set by the plot's land value. With fully maxed field tools, a worked-out plot earns its land value back in about 90 days, so high-value plots stay worth buying.</li>
+    <li>Fuel now follows the work: each tool burns fuel only on the ground it boosts, and a tapering plot burns proportionally less, so mined-out plots stay profitable.</li>
+  </ul></div>
+  <div class="rel"><h2>🛠️ Drill line & self-fuelling drill crews</h2><div class="date">October 13, 2026</div><ul>
+    <li>New drills are exact copies of your first drill and line up to its left (seen from the bank), one after another.</li>
+    <li>Drill crews keep themselves fuelled: when fuel runs low, one drill hand pumps oil at the Oil Rig and refines it at the furnace, so the drills keep auto-mining.</li>
+  </ul></div>
+  <div class="rel"><h2>🧰 All field tools equipped at once · 3 furnaces · jewelers at the bench</h2><div class="date">October 13, 2026</div><ul>
+    <li><b>Field tools stack:</b> every tool you own works at the same time, and each boosts gold on its own kind of ground. Gold Pan +0.5× river · Pickaxe +0.75× land · Sluice +1.5× land & river · Detector +2.25× land & river · Mini Dredge +4.75× river · Excavator +4.5× land · Ocean Dredge +5× ocean. Max ×10 per plot.</li>
+    <li><b>Unlocking tools:</b> use the previous tool for 3 days and reach its level (Pickaxe 3, Sluice 5, Detector 8, Ocean Dredge 10, Mini Dredge 12, Excavator 16).</li>
+    <li><b>Auto-mining panel:</b> today's gold and Energy now sit on separate lines, plus quick buttons for Add fuel, Upgrade gold storage and Fuel & running costs.</li>
+    <li><b>Furnaces:</b> up to 3 (unlocking at levels 1, 5 and 10), 25 bars per furnace per batch. The bar collection table now sits to the left of the first furnace.</li>
+    <li><b>Jewelers work in plain sight</b> (up to 3): they fetch gold and silver ore from the bank, wash it at the sluice, smelt it into gold/silver bars (copper and iron stay for building), cut a stone at the faceting machine, set it at the jewelry bench and deposit the finished piece in the bank vault.</li>
+  </ul></div>
+  <div class="rel"><h2>📈 New plot price ladder · see why every plot earns (or not) · swipeable mobile header</h2><div class="date">October 13, 2026</div><ul>
+    <li><b>Portfolio premium:</b> ×1 more for every 100 plots you've minted (×10 at 1,000, ×20 at 2,000 … capped at ×100 at 10,000). Premium plots hold the matching extra ore; non-members get half the ore boost.</li>
+    <li><b>Idle earnings breakdown</b> in Profile and the Plots tab: how many plots are earning, and why the rest aren't (switched off, worked out, ocean without a dredge, fuel costs more than they earn, not switched on, gold storage full).</li>
+    <li><b>Coin flow</b> now trickles from your earning plots on screen; its toggle moved to More → Map views.</li>
+    <li><b>Mobile header</b> scrolls left and right so every chip is reachable on small phones.</li>
+    <li><b>3D camp:</b> drones dig inside the sand pit, then head for the hills when it's mined out. Idle miners move on to the rock mine (the crew pries off the planks), then the crystal mine (members), and otherwise switch to running a drill.</li>
+  </ul></div>
+  <div class="rel"><h2>🪙 Coin flow on the map · fairer plot prices · stacking tools · crews & 20 drills · Gem Bot fixes</h2><div class="date">October 13, 2026</div><ul>
+    <li><b>Coin flow:</b> coins fly from your plots to your 💰 gold and ⚡ Energy balances as they earn (toggle with the 🪙 button on the map).</li>
+    <li><b>Plot prices:</b> the price rise for owning many plots is capped (lower for members), and the premium you pay stays in the plot's value and bonus ore.</li>
+    <li><b>Field tools stack:</b> buy them in order; each lower tool you own adds 25% to auto-mining.</li>
+    <li><b>Referrals:</b> +1,000 gold and +200 Energy more for each additional qualified invite; a member referral pays 10,000 gold + 1,000 Energy over 3 tiers. Tap your earnings to see who earned what.</li>
+    <li><b>Wallets:</b> Phantom and Solflare only, with install and buy help when no wallet is found. Membership renewal reminders.</li>
+    <li><b>3D camp crews:</b> idle workers take jobs automatically, 3 jewelers max, 2 hands per drill, up to 20 drills built from bars. Tap any worker to assign their job. Drones now land on the bank roof to deposit.</li>
+    <li><b>Gem Bot:</b> switch-test switches light up instead of moving; the stone lifts up and away before every angle change; material is ground off gradually; easier hands-on stone setting; copper polishing lap with oil.</li>
+    <li><b>Gem Bot Factory:</b> gold and Energy balances in the hall, timers above every printer, and a checklist with progress over the next empty Gem Bot bench. The factory is now members-only.</li>
+  </ul></div>
+  <div class="rel"><h2>🏗️ Fair development ladder · invite links that just work · God's Eye on phones</h2><div class="date">October 11, 2026</div><ul>
+    <li><span class="tag fix">FIX</span><b>Develop this plot is strictly one step at a time.</b> Every requirement on the checklist has to be met before a step can be built, and the next building stays locked until the current one is finished. The same rules apply to every account, team accounts included.</li>
+    <li><span class="tag imp">IMPROVED</span>The level requirement is the <b>plot owner's level</b>, shown as “Owner level 13 or higher — you're level 20”. When every requirement is met but you are short of gold or Energy, the panel tells you exactly how much more you need.</li>
+    <li><span class="tag fix">FIX</span><b>Invite links attach automatically.</b> Sign up from a friend's link and you're linked to them, even if you confirm your email on another phone or computer. No code to type.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Secret sites stay secret.</b> The live feed never shows the plot number or region of land bought inside a secret site, and discoveries are announced hours later without a name or a hint of where.</li>
+    <li><span class="tag imp">CHANGE</span><b>God's Eye View is now a computer-only feature.</b> The photoreal 3D Earth (terrain, 3D buildings, thousands of trees, live weather) needs more graphics memory than phones and tablets have, and could reload the game. On phones and tablets the button is hidden; open TerraFormer.Online on a PC or Mac to use it.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎬 Video Tutorials: official guides & videos from players</h2><div class="date">October 11, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Video Tutorials</b> in ☰ More: official guides for getting started, the money-making strategies with the real math, Energy &amp; cash-outs, and the advanced game. Videos play right inside the game.</li>
+    <li><span class="tag new">NEW</span><b>Share your own videos.</b> Made a TerraFormer video on YouTube? Submit the link in Video Tutorials → Submit yours. The team reviews it, and you get a 🔔 notification when it goes live for every player.</li>
+    <li><span class="tag imp">IMPROVED</span><b>The 🔔 bell is now in the Profile and Social Hub tabs too</b>, with your unread count, so your notifications are always one tap away.</li>
+    <li><span class="tag fix">FIX</span>On phones, the notifications list and pop-ups always fit inside the screen (also when you've zoomed in), and long titles wrap instead of running off the side.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🌙 God's Eye View at night: moonlight, headlights & street lights</h2><div class="date">October 11, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Moonlight.</b> The real moon, at its real phase and height, now lights the land, roofs and trees at night. A full moon high in the sky gives a silvery, readable scene; on a new moon only faint sky glow is left.</li>
+    <li><span class="tag new">NEW</span><b>Cars have headlights</b> that light the road ahead, plus red tail lights.</li>
+    <li><span class="tag new">NEW</span><b>Street lamps</b> line the real roads and bridges and switch on after dusk, each with a pool of light: warm sodium on most streets, cool white on some main roads.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💬 Chat replies, @mentions & the 🔔 notification bell · God's Eye fixes</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Reply to any chat message.</b> Tap a message → Reply. Your answer quotes theirs, they're notified, and tapping the quote jumps to the original.</li>
+    <li><span class="tag new">NEW</span><b>@mentions:</b> type <b>@</b> in the chat box to pick a player from the list. They get a notification.</li>
+    <li><span class="tag new">NEW</span><b>🔔 Notifications</b> in the header: replies, mentions, trade offers, plot and market sales, friends, investments and more. New ones pop up with an <b>Open</b> link that takes you right there.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Questions in chat get answered.</b> Ask anything in the Global Chat and you'll be notified when someone replies. Questions nobody can answer get passed to the TerraFormer team.</li>
+    <li><span class="tag fix">FIXED</span>God's Eye: each tree now stands on a real tree crown found in the satellite photo, sized to match it. No trees in rivers, on buildings, courts, sports fields, roads or rail. Bridges have real decks and piers, and cars drive over them, not through the water. At night the land goes dark along with the buildings, and the view opens at the plot's real time of day.</li>
+    <li><span class="tag fix">FIXED</span>A crash in God's Eye on some phones. Pop-ups and panel titles with their ✕ now stay on screen on every phone size, even when the browser's toolbars show or hide.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🌳 God's Eye View: real species trees, building facades and live weather</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag fix">FIXED</span><b>Every tree is now a real species model.</b> The simple low-poly trees are gone. Trees further out use a lighter version of the same real tree.</li>
+    <li><span class="tag fix">FIXED</span>No more trees standing in rivers and lakes. Trunks stay a few metres back from the water's edge, and dark river water is no longer mistaken for tree canopy. The white streaks on rivers are gone too.</li>
+    <li><span class="tag fix">FIXED</span>Buildings on sloping ground no longer look half-buried. They now sit on the highest ground under their footprint.</li>
+    <li><span class="tag new">NEW</span><b>Real trees.</b> The trees nearest your plot are now real 3D species models grown by <a href="https://github.com/SkyeShark/SeedThree" target="_blank" rel="noopener">SeedThree</a> (MIT): real branching, real bark and real leaves. Douglas-fir, ponderosa pine, quaking aspen, paper birch, maples, oaks, cottonwood-type poplars, sycamores, fruit trees, Joshua trees, saguaros, creosote and sagebrush. Trees further out stay lighter.</li>
+    <li><span class="tag new">NEW</span><b>What grows there, grows there.</b> Species come from the plot's region and elevation (Rockies, Pacific Northwest, deserts, the East, the South, boreal, Europe, tropics…) and the setting: cottonwood and willow along rivers, planted trees in town, conifers on dark forested slopes, spruce and fir up high, no trees above the treeline. Each species gets its real height range.</li>
+    <li><span class="tag new">NEW</span><b>Grass, shrubs and trees are told apart</b> in the satellite photo. Smooth, even green is left as lawn or meadow. Small dark spots on open ground become shrubs (sagebrush, willow clumps, bushes). Rough canopy becomes trees.</li>
+    <li><span class="tag new">NEW</span><b>Seasons follow the real calendar</b> for the plot's hemisphere and latitude. Leaves flush light green in spring, fruit trees blossom, each species turns its own autumn colour at its own pace, leaves drop, and branches stand bare in winter. Snow settles on branches when it's on the ground.</li>
+    <li><span class="tag new">NEW</span><b>Building facades:</b> lap-siding houses with trimmed windows and gabled shingle roofs, brick main streets with storefronts, glass towers with mullions and sky reflections, red barns with white X-brace doors, and metal warehouses with roll-up doors. Windows light up at night.</li>
+    <li><span class="tag new">NEW</span><b>Live weather at the plot</b> (<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>), shown top right. Cloud cover sets how many clouds there are and how grey the light is. You'll see rain, snowfall, lightning in thunderstorms, fog and haze from the real visibility, wet ground in rain, and white ground and roofs under snow. Trees sway with the real wind speed and direction.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🌲 God's Eye View comes alive: real trees, buildings, flowing rivers and traffic</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Trees grow where the satellite photo shows trees.</b> The imagery around each plot is read pixel by pixel to find real tree canopy, then filled with 3D conifers and broadleaf trees, coloured for the season (autumn gold along the rivers right now). They sway in the wind.</li>
+    <li><span class="tag new">NEW</span><b>Real buildings</b> from OpenStreetMap at their real heights, casting soft shadows. <b>Rivers and lakes flow</b> with animated water and foam drifting downstream. <b>Cars and trucks drive</b> the real road network, on the right-hand side and over the real hills.</li>
+    <li><span class="tag new">NEW</span>Real sun position for the plot with a <b>time-of-day slider</b> (or LIVE SUN), drifting clouds, haze and sharper terrain. Turn the extras off with 🌲 LIVING WORLD on slower devices.</li>
+    <li><span class="tag imp">CHANGED</span>The FLIR, night-vision and CRT filters are gone, and the view is cleaner. Enter Mine has been removed from God's Eye View.</li>
+    <li><span class="tag fix">FIXED</span><b>Security:</b> the 3D camp can only be entered on plots you own, and camps on someone else's plot can't earn anything.</li>
+    <li><span class="tag fix">FIXED</span>Terrain no longer stalls with "429" errors: it now comes from a more reliable source. One browser warning ("unload is not allowed") is gone too.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🛰️ God's Eye View: see the real land you own</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>God's Eye View</b> on every plot (top of the plot panel): a photoreal 3D Earth with real satellite imagery and real terrain. It flies you down from orbit to your exact plot, rings it with a glowing <b>gold energy boundary</b> and orbits it. Every neighbouring plot is outlined: gold for yours, blue for other players', pink for sale. Tap any plot for its owner and value, then recon it or open it in the game.</li>
+    <li><span class="tag new">NEW</span>Sensor looks: <b>FLIR thermal, night vision and CRT</b>. The panel shows real ground elevation, coordinates, the plot's footprint in metres and acres, and its value.</li>
+    <li><span class="tag new">NEW</span><b>World overwatch</b> (map bar → 🛰️ God's Eye, or the More menu): every claimed plot on Earth as a beacon. Zoom in anywhere to see the real plot boundaries.</li>
+    <li><span class="tag new">NEW</span>The 2D map switches by itself to <b>🛰️ Real Earth</b> (satellite + labels) when you zoom in to plot level, and back to Topo when you zoom out. Pick a base map yourself and it stays. Your plots now glow gold on the map.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🕵️ Classified: secret sites are hidden around the world</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Thirty secret sites</b> are hidden somewhere on Earth, places wrapped in legend. Nothing on the map gives them away. <b>Own a plot inside one</b> and its file is declassified: a cache of rare artifacts and exotic gems goes into your vault, and every plot you keep there can turn up more.</li>
+    <li><span class="tag new">NEW</span>Some secrets unlock things that shouldn't exist. Rumour has it there's a black triangle in a Nevada hangar waiting for whoever owns the right patch of desert.</li>
+    <li><span class="tag new">NEW</span><b>🕵️ Secret Journal</b> (Profile → Secret sites): a riddle for every file still classified, your declassified sites and recent finds. Artifacts are real vault items: sell them or trade them on the market. New badges: Truth Seeker, Conspiracy Theorist, Keeper of Secrets.</li>
+  </ul></div>
+
+  <div class="rel"><h2>📈 Your earnings, always in view · 🤝 holder bonus</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Earnings in the header:</b> your estimated monthly earnings and your all-time earnings are always on screen, centred in the header on wide screens and in a slim bar under the header icons on phones and tablets (above the live feed). Tap it for the full breakdown on your Profile.</li>
+    <li><span class="tag new">NEW</span><b>🤝 Holder bonus:</b> keep ARAYA Energy in your linked wallet to raise your daily cash-out limit further: 🤝 Holder ($10, ×1.25) · 💠 Diamond Hands ($100, ×1.5) · 🐳 Energy Whale ($1,000, ×2). It multiplies your investor tier (up to ×8 in total) and comes with its own badges.</li>
+    <li><span class="tag new">NEW</span>Linked wallets are checked about every 6 hours. Your <b>lowest</b> balance over the last 7 days is what counts, and only after 7 days of holding, so buying and selling straight away doesn't qualify.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🚀 Investor badges: back the game with ARAYA Energy</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Buy ARAYA Energy and deposit it in the in-game wallet to earn an <b>investor badge</b> and a <b>bigger daily cash-out limit</b> once cash-outs open at the $100k market cap: 🌱 Supporter ($5, ×1.5) · 💎 Backer ($25, ×2) · 🚀 Investor ($100, ×3) · 🐋 Founding Investor ($500, ×5).</li>
+    <li><span class="tag new">NEW</span>Each deposit is valued in dollars when it arrives. Deposits made <b>before</b> the $100k goal count double, because the early backers are the ones lifting the market cap. Cash-outs count against your support. Badges are yours to keep and show on your public profile; each one also adds a small idle or digging perk.</li>
+    <li><span class="tag new">NEW</span>Your tier, progress to the next one and the cash-out multiplier show on the Profile balance card and in the wallet.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚡ Much bigger daily Energy rewards on the road to $100k</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Your Energy balance</b> now sits at the top of the Profile, above the earnings estimate: what you have to spend in the game, what you can withdraw today (or how close the market cap is to opening cash-outs), anything banked for tomorrow or in the Lock-up Pool, and what it's worth today and at the $100k goal.</li>
+    <li><span class="tag new">NEW</span><b>🏆 Lifetime earnings:</b> everything you've earned from playing, which never goes down even after you spend or cash out, alongside what you've spent, converted, deposited and withdrawn.</li>
+    <li><span class="tag imp">CHANGED</span><b>Growth rewards:</b> your daily Energy allowance is now sized so a player on a 30-day streak can earn about <b>$10 a day of Energy, valued at the $100k market-cap goal</b> (≈ $300 a month), more with levels, lock-ups and prestige. That's up to ~100,000 Energy a day at full weight, many times the old allowance. What you actually earn still comes from your camps, mining, factory and sales.</li>
+    <li><span class="tag new">NEW</span>The Profile's monthly estimate shows what your Energy will be worth <b>at the $100k goal</b>, and what it's worth at today's price. Cash-outs open at a $100k market cap with a daily limit that rises with later goals. Until then your Energy builds up to spend in the game or cash out later, so every player gains when the coin grows.</li>
+    <li><span class="tag new">NEW</span><b>Revenue-backed rewards pool:</b> half of the game's real income (memberships, gold packs, deposits) goes into the daily rewards. Rewards also stay inside a ceiling of the treasury per day and scale back if player balances outgrow the treasury, so the system stays solvent.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🛒 Profiles show what's for sale · investor crews count as mining</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>For sale in the market</b> on every player profile: their live auctions (current bid, time left), plots, market items and specimens / rough / cut gems, with Buy and Bid buttons that open the right market tab.</li>
+    <li><span class="tag fix">FIXED</span>Profiles said "0 of 8 plots auto-mining" for plots that investors fund. Those plots <b>are</b> mined: whenever the owner isn't auto-mining a plot that has investor capital, a contract crew works it at 75% and pays from the capital. The profile now counts them ("8 of 8 plots mining · 8 by investor crews") and each plot in the list says who works it.</li>
+    <li><span class="tag imp">CHANGED</span><b>Developing a plot now takes about a week, not months.</b> The ladder needs at most <b>10 camp workers</b> (was 24), <b>camp level 12</b> (was 20) and player level 15 (was 26), and the "work on this plot" target for the last grade is about 25,000 gold of mining (was up to 180,000): roughly day 1 Assay Shack, days 2–3 Bunkhouse, days 3–4 Stamp Mill, day 5 Headframe, days 6–7 Processing Plant. Then move on to your next plot and grow your idle income.</li>
+    <li><span class="tag imp">CHANGED</span>Fewer pop-ups: <b>Daily Energy limit reached</b> now shows once per session. After that, Energy you earn floats up as a small green <b style="color:#3c9">+⚡</b> off your balance, and anything over the limit is banked quietly and paid first when tomorrow's allowance opens.</li>
+    <li><span class="tag imp">CHANGED</span><b>Enter Mine (3D)</b> is now at the top of the plot info panel as well as the bottom, and every plot card in the Mine tab has an ⛏️ Enter 3D button next to Details and Map.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🏗️ Develop this plot: a real ladder, in order</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag imp">CHANGED</span><b>15 steps, strictly in order:</b> Assay Shack I → II → III, then Miners' Bunkhouse I → III, Stamp Mill I → III, Headframe & Hoist I → III, Processing Plant I → III. A building can't start until the one before it is at grade III.</li>
+    <li><span class="tag new">NEW</span>Each step also needs the plot's <b>3D camp level</b> (1 → 12) and <b>workers hired in that camp</b> (0 → 10), plus your player level (1 → 15) and work done on the plot. The Develop panel shows a checklist for the next step with what you have and what's still needed. Buildings you already own stay.</li>
+    <li><span class="tag new">NEW</span>The <b>Miners' Bunkhouse</b> upgrades the bunkhouses in your 3D camp. Build them first by talking to the 🚂 <b>Train Conductor</b>: 1 bunkhouse for grade I, 2 for grade II, 3 for grade III.</li>
+    <li><span class="tag new">NEW</span><b>🧭 Plot progress tracker.</b> Develop this plot opens with a 15-segment progress bar and the <b>next unlock</b>, with a checklist: each requirement (player level, camp level, workers, bunkhouses, work on the plot, gold and Energy for the build) has its own bar showing what you have and what's needed, plus a 🎯 <b>focus next</b> tip on what's furthest behind and what the step brings (idle %, plot value). Every plot card in the Mine tab shows its progress bar and focus too.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚡ The game's coin is now ARAYA Energy</h2><div class="date">October 10, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>⚡ Energy</b> is the game's coin again: <b>ARAYA Energy</b> (ENERGY, mint <code>FwHB1xfXJWRz4ogkEdrt3LX7j9tQYkVwmN8Wi7eupump</code>), the established coin that graduated from pump.fun to PumpSwap. Everywhere the game said TM it now says Energy, with the ⚡ ARAYA Energy coin art.</li>
+    <li><span class="tag imp">CHANGED</span><b>Your balance carried over 1:1</b>: every TM you had in the game (including locked, banked and allowance amounts) is now the same number of Energy.</li>
+    <li><span class="tag imp">CHANGED</span><b>Deposits and cash-outs use ARAYA Energy</b> from now on. TerraMine (TM) coins sent to the game wallet are no longer credited. Prices, the market cap, the daily reward budget and the $100k milestone all follow ARAYA Energy's live market.</li>
+    <li><span class="tag imp">FIXED</span><b>Claim Crawler drones.</b> Buying, upgrading, deploying and recalling Mk I / Mk II at the camp helipad now works (the requests weren't reaching the server). Each model is capped at 3, and the helipad shows how many you own. Drones bought on the map now show up at the camp helipad, and the other way round.</li>
+    <li><span class="tag imp">CHANGED</span><b>Drones aren't workers any more.</b> Claim Crawlers haul the drill's ore into the bank vault and, once the sand pit is worked out, fly into the hills and bring back <b>rock ore</b> you can sell, smelt or ship. They burn a little Energy as fuel per trip and no longer earn Energy themselves; workers do that.</li>
+  </ul></div>
+
+  <div class="rel"><h2>👑 The Gem Bot Factory becomes the game's top tier: showroom, museum & prestige</h2><div class="date">October 9, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Jewelry rarity tiers.</b> Every piece (market jewelry, Gem Workshop pieces, Merlin's pieces) is Common, Uncommon, Rare, Epic or Legendary by its value: the stone, its carats, quality, the cut and the metal. On a camp worker it boosts the crew from +5% (common) to +60% (legendary) and lasts 14 to 60 days by tier. Gem Workshop and showroom pieces can now be given to workers too.</li>
+    <li><span class="tag new">NEW</span><b>Merlin's bench takes time</b>: 30 min for a common charm up to 8 h for a legendary tiara. Finished pieces float and turn on <b>lit pedestals around the factory walls</b>, and green <b>+TM</b> numbers rise as they earn. Click any piece to inspect it: tier, stone, carats, cut, facets, setting, worth, TM a day and its <b>special abilities</b>. Pedestals can be bought (up to 72), and spare pieces wait in factory storage.</li>
+    <li><span class="tag new">NEW</span><b>Special abilities.</b> Every displayed piece lends the factory a power, stronger by tier and by how intricate the cut was: ⚡ less electricity, ⏩ faster cutting, 💎 more valuable stones, ✨ all displays earn more, 🧙 Merlin works faster for less. Legendary pieces have two. Displays earn 3% (common) to 9% (legendary) of their value a day in TM.</li>
+    <li><span class="tag new">NEW</span><b>The museum.</b> Put the rare specimens you've found in glass cases by the entrance: trophies that earn TM by their rarity. 6 cases + 1 per 3D printer (30 max).</li>
+    <li><span class="tag new">NEW</span><b>👑 Prestige & the Hall of Prestige.</b> The factory, every Gem Bot and printer, every piece and specimen on display and every trophy add prestige. It raises your share of the daily TM rewards from everything you do, up to ×1.6. Trophies hang on the factory wall.</li>
+    <li><span class="tag imp">CHANGED</span><b>Top tier, top cost:</b> the factory now opens at level 25 for 4,000,000 gold + 40,000 TM (factories already open are unaffected). Electricity is 400 gold an hour per cutting Gem Bot. Technicians are paid 1,500 gold a day each, and unpaid technicians stop work.</li>
+    <li><span class="tag new">NEW</span><b>Harder cuts, finer stones.</b> Higher-level designs with more facets take longer and make more valuable, more "magical" stones (a stronger ability once set). Rarer gem materials are worth more, so it pays to put your best pieces on display.</li>
+    <li><span class="tag new">NEW</span>Every working Gem Bot shows a <b>timer screen</b>. Click one to see the stone, design, facets, step and time left.</li>
+    <li><span class="tag imp">IMPROVED</span>🧙 Merlin now <b>walks the hall</b>, zapping working Gem Bots with his staff and charging the pieces on display. He stops to chat when you're near.</li>
+    <li><span class="tag imp">IMPROVED</span>🔒 <b>Lock-up Pool: Weekly, Monthly and Yearly pools</b> (7 / 30 / 365 active days, up to ×1.25 / ×1.5 / ×3). The boost starts the day you lock, grows with how much is in each pool, and the pools add up (×3 at most). <b>Adding to a pool</b> pushes its clock back by the share you add: the days left become the amount-weighted average of what's left and a fresh term. The lock panel previews it before you confirm. Only the <i>unlock</i> clock waits for TM's $100k market cap. Existing locks were merged into the matching pools without losing any days.</li>
+    <li><span class="tag new">NEW</span><b>Player showcase.</b> Tap any player's profile to see their prestige, trophies and badges, their Gem Bot Factory (Gem Bots, printers, stones cut, jewels made, what their displays earn), their finest jewelry on display (tap a piece for its stone, cut, setting, magic and abilities), their museum, and <b>how they earn</b>: their reward share broken into loyalty × level × lock-up × prestige, plus their auto-mining, developed plots and worker jewelry.</li>
+    <li><span class="tag imp">FIXED</span>👻 Ghosts keep coming all night. Merlin only zaps the ones that wander close to him, and every ghost that's poofed floats back down from the mountains into camp.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🧱 Resources now flow back into your plots — and Merlin's factory pays idle TM</h2><div class="date">October 9, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Build with a materials kit.</b> Every building grade has a kit (bars, coal, quartz, clay, pyrite…). Bring the kit from your Market Vault and it replaces about a third of the TM/gold price, and you need only <b>half the work</b> on the plot. It's a quicker, cheaper way to develop.</li>
+    <li><span class="tag new">NEW</span><b>Buildings use materials.</b> While a plot is auto-mined, its buildings burn coal for boilers and stoves, iron stamp shoes, steel cable and reagents from your Market Vault (two thirds of their upkeep; the other third is still fuel). A building more than a day behind runs at <b>half its boost</b> until restocked. At most 3 days can pile up. <b>Grace period:</b> nothing runs short before October 16, so stock up first.</li>
+    <li><span class="tag new">NEW</span><b>🛒 Auto-supply</b> (Profile → Plot supplies): when your vault runs short, it buys the missing materials from other players' listings at up to 1.25× fair value, in gold only or gold + TM. Real trades: sellers get paid.</li>
+    <li><span class="tag new">NEW</span><b>💍 Jewelry for your workers.</b> At the Train Conductor, give a piece of jewelry to one of your 3D camp workers: the crew's TM output rises by +12% (quartz) up to +45% (alexandrite/diamond), shared across the crew, for 30 days. Then it's worn out. One piece per worker, and the server's idle camp pay includes the boost.</li>
+    <li><span class="tag new">NEW</span><b>Market demand.</b> Market → Prices now shows how many units of each material the players' plots use per day.</li>
+    <li><span class="tag new">NEW</span><b>Gem Bot Factory production.</b> Gem Bots now run on electricity paid in gold (about 120 gold an hour each while cutting, auto-power optional) and take rough from your Gems inventory or gem rough in your Market Vault. Finished stones go to your Gems, or to <b>Merlin</b>: for 15% of the stone's value he sets it in gold as a pendant (1.6× the stone's value) and puts it in the <b>showroom</b>. Each displayed piece earns <b>2.5% of its value a day in TM</b> through your daily TM allowance. 4 cases + 2 per Gem Bot. A piece can also go to your Market Vault to sell or to give to a worker.</li>
+    <li><span class="tag imp">IMPROVED</span>🧙 <b>Merlin is happier and more magical:</b> a big smile, bright eyes, a sparkling robe, a glowing staff with energy rising from the crystal, and a cheerful bounce and wave. Inside the factory there's now just one Merlin, and he casts spells on the running machines. In your camp at night he zaps ghosts with his staff — poof!</li>
+  </ul></div>
+
+  <div class="rel"><h2>🚂 Train Conductor explained, factory moved & balances that match everywhere</h2><div class="date">October 9, 2026</div><ul>
+    <li><span class="tag imp">IMPROVED</span><b>Train Conductor rebuilt with real numbers.</b> It shows what each miner and jeweler earns per minute, wages, and your camp's net per minute, hour and day. Every training button shows the before → after.</li>
+    <li><span class="tag imp">FIXED</span><b>What crew training really does:</b> each training adds +25% of a miner's base rate (added, not compounded): tier 2 ×1.25, tier 3 ×1.5, tier 4 ×1.75, tier 5 ×2.0. Four trainings double miner output, and that's the max. It applies to miners only. Miner skill adds +15% per level (max level 10, ×2.35) and multiplies with crew training. Jeweler skill adds +20% per level (max ×2.8) to their TM rate and crafting speed. The game now stops at these limits, the same ones the server pays idle income by. Up to 40 workers per camp.</li>
+    <li><span class="tag imp">FIXED</span>The profile's camp earnings estimate now uses the same formula as the server (oil rig rate, ground left, limits).</li>
+    <li><span class="tag imp">IMPROVED</span>The <b>Gem Bot Factory</b> tunnel now stands in the open ground behind the campfire, facing the camp, instead of inside the mountain.</li>
+    <li><span class="tag imp">FIXED</span><b>TM & gold match everywhere.</b> The rock mine and Crystal Cavern now show your real TM and gold, the same as your profile and the map. Ore sold underground is paid by the server on the spot. Resting, lanterns and the rescue lift are charged to your real balance (they used to be free). Coming back up no longer adds the cave's sales a second time. If the ore buyer can't reach the server, your ore stays in your backpack instead of paying out TM that didn't exist.</li>
+    <li><span class="tag imp">IMPROVED</span>The map and profile TM include camp earnings that are still settling (every ~20 s), so they match the camp's number.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🔒 TM pegged to the real coin, Lock-up Pool & members mine every plot</h2><div class="date">October 9, 2026</div><ul>
+    <li><span class="tag imp">IMPROVED</span><b>In-game TM is pegged 1:1 to the real coin.</b> Deposits, cash-outs and rewards are all 1 TM = 1 TM at the market price. In the game, 1 TM is still worth at least 10 gold. Gold pack sizes and prices now adjust with TM's market value, so TM always stays worth more than gold and buying packs to cash out TM never pays.</li>
+    <li><span class="tag new">NEW</span><b>🔒 TM Lock-up Pool</b> (Profile → Loyalty). Lock TM for 30, 90 or 365 active days to boost your share of the daily TM rewards ×1.5, ×2 or ×3. The clock starts once TM reaches a $100k market cap, and each day counts only when you check in. The full boost needs about a month of top earnings locked; smaller locks get a proportional boost.</li>
+    <li><span class="tag new">NEW</span><b>Members auto-mine every plot they own</b> (Level 3+), automatically, including plots you buy later. Switch a plot off in the Mine tab and it stays off. Plots that would burn more fuel than they mine are skipped.</li>
+    <li><span class="tag imp">FIXED</span><b>"Earns idle 0" on developed plots.</b> Owners now see what <i>their</i> setup makes on each plot: their tool, membership, upgrades, fuel and 3D camp workers. If a plot isn't earning, it says why (switched off, out of fuel, gold storage full, worked out…). The plot's value still uses the starter-tool figure a buyer could count on.</li>
+    <li><span class="tag new">NEW</span><b>No limit on investing in a plot.</b> Capital up to the plot's value doubles its output (×2). Past that you can still invest, but extra capital spreads the same dividends over more shares.</li>
+    <li><span class="tag imp">IMPROVED</span>Mine tab: tap a plot's header or <b>📋 Details</b> to open the same plot panel as the map.</li>
+    <li><span class="tag imp">IMPROVED</span>🧙 Merlin has a real flowing beard and stands turned toward the Gem Bot Factory tunnel. The factory has moved to the left of the Crystal Cavern.</li>
+    <li><span class="tag imp">IMPROVED</span>The loyalty card describes how loyalty works without a dollar target. The plot-shares note no longer says "×1.00" when a plot has no investors yet.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🔥 Earn more the more you play: loyalty & grind rewards</h2><div class="date">October 9, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Rewards on a curve:</b> your share of the daily TM rewards grows every day you come back. It's 15% on day 1 and 100% after 30 days; a missed day costs 3 days rather than resetting. Your level multiplies it: ×2 at level 25 and ×3 at level 50. The daily rewards rise as TM's market cap grows and are shared among everyone playing.</li>
+    <li><span class="tag new">NEW</span><b>🚁 Drone income</b> for the player who helped design the drones: a share of every drone sale in the game, shown in their profile and ledgers.</li>
+    <li><span class="tag imp">IMPROVED</span>The earnings card no longer runs off the screen on phones.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🛡️ TM is always worth more than gold, with no cheap shortcuts</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag imp">IMPROVED</span>In the game, <b>1 TM is always worth at least 10 gold</b>.</li>
+    <li><span class="tag imp">SAFE</span>Buying TM with gold is never priced below TM's last-24-hour high, and it pauses during sharp pumps. Buying gold to cash out TM can't make money.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⛏️ Deeper mines, graded buildings & prices that balance themselves</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Real deposits:</b> every plot now has its own deposit size, from a <i>pocket</i> (0.3×) to a <i>bonanza</i> (up to 4×), on top of its mineral score, type and water. Ground reserves run about <b>6× deeper</b>, and idle output per cycle is lower. A typical mine now lasts about <b>8 months</b> (4 months to 1½ years) and pays out more over its life. Existing plots keep the same share of reserve left. Manual digging and panning are unchanged.</li>
+    <li><span class="tag new">NEW</span><b>Develop this plot</b> is now a chain: Assay Shack → Miners' Bunkhouse → Stamp Mill → Headframe & Hoist → Processing Plant, each with <b>grades I, II and III</b>.
+      <ul>
+        <li>Each grade needs the building before it at the same grade, your level, and <b>real work on the plot</b>: gold mined there plus 3D ore. Investor crews count too.</li>
+        <li>Prices are set from what plots across the game actually earn, so an average plot pays back in about <b>90 days</b>. Rich ground pays back faster.</li>
+        <li>Most of the cost is TM at the 7-day rate, and that TM goes back to the reward treasury.</li>
+        <li>Buildings add upkeep while the plot is auto-mined, so build where the ground is deep.</li>
+      </ul></li>
+    <li><span class="tag new">NEW</span><b>Fuel & running costs</b> for every plot: each one's fuel, building upkeep, earnings, net per day, share of your tank and reserve left. Open it from the plot panel or your profile.
+      <ul>
+        <li>Fuel now scales with your tool: 1 gold/hour for a pan, up to 8 for an excavator. Poor ground isn't worth an expensive rig.</li>
+        <li>Plots with investors keep running on their company's capital if your tank runs dry.</li>
+      </ul></li>
+    <li><span class="tag imp">IMPROVED</span><b>Account upgrades rebalanced</b> to +250% in total (they used to stack to +1,255% and inflate gold without limit). Claim tiers are now +20/+50/+100%. Both are priced live from the game's earnings and TM's average price, so they stay balanced as the game grows.</li>
+    <li><span class="tag imp">IMPROVED</span><b>TM is protected:</b> see the update below.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🏢 Plot investing rebuilt: buy shares in a plot</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag imp">FIXED</span>Investments used to earn only when the owner happened to mine by hand, and the small payouts rounded down to 0. Panning and NPC plots paid nothing, “Est. daily” was a guess, the yield boost maxed out after 2,000 gold, and selling a plot could wipe investors out. All of that is replaced.</li>
+    <li><span class="tag new">NEW</span><b>Every plot that takes investment is a small company.</b> The owner's stake is the plot itself. Investors buy <b>shares</b> with <b>gold or TM</b>, starting at 1 gold a share. Share price = the company's capital ÷ shares, so you always pay, and get back, exactly what a share is worth.</li>
+    <li><span class="tag new">NEW</span><b>Capital boost:</b> capital equal to the plot's value doubles everything mined there (digging, panning and auto-mining). More investment means a plot that really produces more.</li>
+    <li><span class="tag new">NEW</span><b>Fair split of every gold mined:</b> investors get capital ÷ (capital + plot value) of the output, less a 15% operator fee for the owner, up to 45%. Of that, 75% is paid as <b>dividends</b> right away and 25% stays in as capital. Because the boost grows the output by more than investors take, <b>the owner ends up ahead</b>.</li>
+    <li><span class="tag new">NEW</span><b>Investor crew:</b> if the owner isn't auto-mining (an NPC, or a player who's away), your capital hires a crew that works the plot around the clock, so money in an idle plot still earns.</li>
+    <li><span class="tag new">NEW</span><b>Prices move daily:</b> up with retained earnings, down with 0.25%/day equipment upkeep, which also takes gold out of the game. Sell any amount at any time. Shares bought with TM pay back in TM, and there is a 10% fee inside the 7-day lock.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Shares carry over</b> when a plot is sold to a player or the System Reserve. If a plot is cashed in or abandoned, its capital is paid back to investors.</li>
+    <li><span class="tag imp">IMPROVED</span><b>The real numbers, everywhere:</b> each plot's company card shows its output per day, who works it, where each gold goes, dividends, yield and price history, plus a live quote before you buy. The Investments panel shows value, dividends earned and total return. “How plot investing works” explains it all with a worked example.</li>
+    <li><span class="tag imp">SAFE</span>Hard limits per plot and per player, so no one can farm gold. Every gold paid out comes from real mining on that plot, and existing investments were converted 1 gold = 1 share.</li>
+  </ul></div>
+
+  <div class="rel"><h2>👥 Social Hub: tap any number to see who's behind it</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Playing right now</b>, <b>Active today</b> and <b>Players</b> each open a searchable player list. Tap a player to see their profile, the same one the leaderboard shows, and the back button returns you to the list.</li>
+    <li><span class="tag new">NEW</span><b>Plots for sale</b> opens the Marketplace on the Plots tab, so you see exactly which plots are listed.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🪚 The lapidary bench, done the way a real cutter does it</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Extract from the matrix:</b> chip away the real host rock around your specimen — outer chunks first, then the inner ring — until the bare crystal is free.</li>
+    <li><span class="tag new">NEW</span><b>Diamond saw, seen from above:</b> line the crystal up against the blade, then feed it slowly; push too fast and the score drops. Long crystals like quartz, tourmaline, beryl and topaz can be cut into <b>three stones</b>: the two terminated ends and a centre bar. The pieces you don't cut now go back in your rough list.</li>
+    <li><span class="tag new">NEW</span><b>Emerald step cut</b> (level 2, ×1.25 value): an elongated rectangle with clipped corners, the best design for a sawn centre bar.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Preform:</b> grind the outline toward your design, turning the stone to keep it even, then grind a flat table on the lap.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Real dopping:</b> mark the centre of the table, pick wax or glue, put a drop on the dop, seat the stone dead centre and level, let it set on the peg board, then build a second collar around the joint and let it cure.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🧭 Plan and pay for trips straight from the 3D globe</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span>On the World Mineral Globe, <b>＋ Trip</b> now works out the distance from where you are to the spot you picked, shows the time and cost to walk, drive or fly, and lets you pay and set off right there — an arc on the globe shows your route. Arrive, then buy plots inside your orange circle.</li>
+    <li><span class="tag new">NEW</span>Members can buy plots anywhere without travelling: the trip card offers “⛏️ Buy plots there now” (travel stays optional, 25% cheaper for members).</li>
+    <li><span class="tag imp">IMPROVED</span>The globe opens inside the game, so trips use your account; “Claim map” and “← Map” return to the game map at that spot.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🌍 The 3D globe shows every mineral locality</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span>The World Mineral Globe now carries all ~500 mineral &amp; gem localities from the Gem &amp; Mineral Atlas (gold diamonds = famous localities). Tap one to see every mineral found there with its picture, trade premium and atlas page, then plan a trip or open the claim map. Tapping a mine or any point lists the atlas minerals within 60 km.</li>
+    <li><span class="tag imp">IMPROVED</span>The sign-in screen's atlas link is now a slim banner under “New here?”, just below the Now Launching bar — the TerraFormer.Online logo stays as it was.</li>
+    <li><span class="tag fix">FIX</span>Opening a chest or geode on a phone: the window scrolls and the ✨ Collect button stays on screen instead of being pushed below it.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🧭 Plan your trip by mineral — and the Atlas is open to everyone</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Explore the Gem &amp; Mineral Atlas</b> straight from the sign-in screen — no account needed.</li>
+    <li><span class="tag new">NEW</span><b>Travel to a mineral:</b> the Travel tab lists every real locality of any mineral or gem, nearest first, with 🧭 Trip and 📍 Map buttons. In the Atlas every locality now has 📍 map and 🧭 travel.</li>
+    <li><span class="tag new">NEW</span>The map shows <b>every mineral locality</b> (about 500 places): each marker carries a picture of what is found there and a count; tap it for the full list, the atlas page of each mineral, “Travel here” and “See plots”.</li>
+    <li><span class="tag new">NEW</span><b>33 more famous localities:</b> French fluorite (La Barre's blue-core / purple / golden zones, Valzergues, Le Beix, Marsanges, Le Burc), Spanish, Swiss, German, Weardale (Diana Maria, Boltsburn), US (Denton, Sweet Home, Bingham Blues, Rock Candy), Chinese, Russian, Peruvian, Moroccan and Mexican fluorite; and tourmaline from Pala (Stewart Lithia, Tourmaline Queen blue-caps), Maine (Dunton watermelon), Brazil (Jonas, Cruzeiro, Pederneira), Namibia, Nigeria, Afghanistan, Pakistan (Stak Nala) and Tanzanian chrome tourmaline. Multi-zoned crystals now show their nested growth zones.</li>
+    <li><span class="tag imp">IMPROVED</span>The Atlas opens inside the game; “📍 plots here / mine here” closes it and flies the map there (no more Profile panel left open behind it).</li>
+    <li><span class="tag fix">FIX</span>Plots show their real region everywhere — tapping open land no longer says “Clark Fork River”, and central Queensland is Australia again (it was falling into “New Guinea &amp; Pacific”). Existing plots are corrected automatically.</li>
+    <li><span class="tag fix">FIX</span>Atlas on phones: mineral cards fit the screen, with a close bar that stays visible below the browser's address bar; the phone's back gesture closes a card.</li>
+  </ul></div>
+
+  <div class="rel"><h2>📍 Famous localities: where a stone comes from changes how it looks — and what it's worth</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>106 world-famous localities</b> you can mine at their real coordinates, each with its own look and trade premium: Muzo, Chivor and trapiche emeralds; Mogok “pigeon's blood”, Montepuez and Siam rubies; Kashmir, Ceylon, Burmese, Australian <b>parti</b> (blue–green–yellow) and inky New England sapphires; Rogerley daylight-fluorescent, Illinois, Elmwood, Chamonix pink and Blue John fluorite; Paraíba, Himalaya Mine and blue-cap tourmaline; Santa Maria aquamarine; Argyle pink, Cullinan blue and Golconda diamonds; Sleeping Beauty, Persian, Kingman and Bisbee turquoise; Sweet Home rhodochrosite, Red Cloud wulfenite, Ichinokawa stibnite and many more.</li>
+    <li><span class="tag new">NEW</span>Each locality is drawn its own way and turns in 360°: colour bands in parti sapphire, amethyst/citrine sectors in ametrine, the six dark spokes of trapiche emerald, concentric zones in a liddicoatite slice, pink tips on Maine tourmaline, phantoms in Illinois fluorite, banded Blue John and Inca Rose, the host rock of each deposit — and cut stones in the locality's colour.</li>
+    <li><span class="tag new">NEW</span>Locality specimens are rare finds on plots near the real deposit, worth the premium that origin fetches; most can be cut in the lapidary (turquoise, jade, lapis and agate as cabochons).</li>
+    <li><span class="tag new">NEW</span>Atlas: a “Famous localities” section and a list on every mineral, with Mindat's own notes on each locality and the varieties Mindat recognises (live from Mindat.org). The plot panel shows any famous locality nearby.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🪨 Minerals grow in their real habit, on their real host rock</h2><div class="date">October 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Every mineral specimen is now drawn in its real <b>crystal habit</b> — prismatic groups (quartz, tourmaline, beryl), radiating sprays (stibnite, erythrite), intergrown cubes and octahedra (galena, fluorite, pyrite), plates standing on edge (wulfenite, barite), embedded porphyroblasts (garnet in schist, ruby in marble, diamond in kimberlite, Yogo sapphire in its dike rock), mica books, reticulated lattices (cerussite, rutile), staurolite cross twins and massive veined chunks (turquoise, jade, lapis).</li>
+    <li><span class="tag new">NEW</span>Crystals grow out of their real <b>host rock (matrix)</b>: granite pegmatite, quartz veins, mica schist, marble, skarn, basalt, rhyolite, kimberlite, serpentinite, limestone, shale, gossan, evaporite clay, banded iron formation and more — each coloured grain by grain like the real rock, and all of it turns in the 360° view. Botryoidal crusts, sheaves and needle balls sit on their own host rock too.</li>
+    <li><span class="tag new">NEW</span>Gem &amp; Mineral Atlas: new <b>Crystal habits</b> (what each habit term means, why habit varies with structure, temperature, pressure, growth space, chemistry and time), <b>Host rocks</b> (what each rock is and the soil it weathers into), <b>Where minerals form</b>, <b>Cleavage &amp; fracture</b> and <b>Types of ore</b> (ferrous, non-ferrous, precious, non-metallic, energy, and how ore deposits form). Filter the atlas by habit or host rock.</li>
+    <li><span class="tag new">NEW</span>Each mineral now lists its habit, cleavage/fracture, host rock, how it formed and its ore type. Added graphite, pentlandite, bauxite and limestone.</li>
+    <li><span class="tag imp">IMPROVED</span>The plot panel shows the host rocks behind the minerals documented there, how they formed and what soil they weather into.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎁 Geodes &amp; treasure chests, reworked</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag fix">FIX</span>360° view: crystal sprays (stilbite, thomsonite, scolecite, wavellite, cavansite, millerite…) are real 3D needles again instead of flat painted pebbles; stilbite now grows as bow-tie sheaves and thomsonite, wavellite and cavansite as radiating balls. Obsidian is a glassy conchoidal lump again (no stray painted arcs), fire opal shows as a glowing orange stone in its rhyolite host and as a fire-opal cabochon, and metallic minerals (pyrite, galena, stibnite, sperrylite) are bright again.</li>
+    <li><span class="tag new">NEW</span><b>Minerals are linked to the real world — and to your plots.</b> Every one of the 316 atlas entries now lists its classic localities with coordinates (📍 flies the game map there so you can claim and mine plots on the real deposit), its rarity, its industrial uses (and whether it is on the U.S. critical-minerals list), a reference market value and a real-world value index. Sort or filter the atlas by continent or country, rarity, value, critical minerals, or nearest to you. Gold, silver, copper, rare earths and diamond show 2025 world mine production by country (USGS Mineral Commodity Summaries 2026).</li>
+    <li><span class="tag new">NEW</span><b>Live Mindat.org data.</b> A plot's geology panel now lists every mineral Mindat records at localities within 20 km (with pictures for those in the atlas) and links to "minerals of this area" in the atlas; each atlas entry shows its live Mindat record.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Real geology decides what you pan:</b> minerals documented within ~5 km of a plot (USGS deposit records and famous districts) are added to what panning and prospectors find there. <b>Values follow the real world:</b> alexandrite, ruby, emerald, diamond and sapphire are worth more and amethyst and the rare-earth ore less, reflecting market prices, rarity and industrial importance.</li>
+    <li><span class="tag imp">IMPROVED</span>More lifelike stones: each mineral now shows its own lustre (adamantine fire, vitreous, resinous, pearly shimmer, silky, waxy, dull) and bright faces no longer wash out to white. In the 360° view, painted detail such as boulder opal's colour veins, nugget pits and gold in quartz now turns with the stone.</li>
+    <li><span class="tag new">NEW</span><b>360° view of every stone.</b> Tap any gem or mineral picture in the game — market listings, your inventory and Market Vault, trades, rough and cut gem lists, specimens, jewellery, geodes and treasure chests, the 3D mine, the Gem Bot rough picker — to turn it all the way round (drag to rotate, pinch or scroll to zoom). Crystals turn as real solids that flash as faces pass the light, faceted stones are ray-traced live through their Gem Bot design, and cabochons, opal nobbies, agate slices, geodes, botryoidal and druzy crusts, native copper and silver are full 3D models. Each view shows the key facts and links to its Atlas entry. (Inside buttons, long-press the picture.)</li>
+    <li><span class="tag imp">IMPROVED</span>The last emoji stand-ins are gone: market price tables and auctions, the Market Vault, live mineral prices, jewellery (shows the actual set stone), specimen catalogue, the Gem Bot rough picker and the 3D mine's notes now show the real mineral, and the stones you win now rise out of the geode or chest as the real minerals.</li>
+    <li><span class="tag new">NEW</span><b>The full Gem &amp; Mineral Atlas — 313 minerals, gems and precious stones.</b> Organised by chemical composition group (native elements, sulfides, oxides, hydroxides, halides, carbonates, sulfates, phosphates, arsenates, borates, silicates by structure, rocks, organics and mineraloids) and as a Gemstone A–Z covering every gem on the GemSelect gemstone list. Tap any stone for its formula, crystal system, Mohs hardness, refractive index, specific gravity, dispersion, lustre, colours, phenomena (cat's eye, stars, colour change, play-of-color, adularescence…), treatments/assemblies and a Mindat link. Search by name, formula, colour, phenomenon or locality.</li>
+    <li><span class="tag imp">IMPROVED</span>Every one of those stones now has its own picture in the game: rough crystals drawn from the mineral's real crystal system and habit, faceted stones ray-traced with that gem's own refractive index, dispersion and colour, and cabochons showing their real phenomenon (cat's eye, 4- and 6-ray stars, moonstone sheen, labradorite flash, aventurine glitter, malachite bands, turquoise matrix, tiger's eye…).</li>
+    <li><span class="tag new">NEW</span><b>Real gemstone and crystal pictures everywhere</b> — the coloured-circle icons are gone. Every rough crystal is now drawn from its mineral's real crystal system and faces (quartz prisms with rhombohedral points, garnet dodecahedra, flat Yogo sapphire tablets, water-worn Rock Creek sapphires and garnets, striated pyrite cubes, black schorl, zircon bipyramids, stibnite blades, kyanite, cinnabar on quartz…). Cut stones are ray-traced through real Gem Bot designs with each gem's refractive index, fire and colour. Opals show real play-of-color by type (black, white, crystal, boulder, matrix, fire, Welo…), agates show their bands (Montana moss, Dryhead, blue lace, Botswana, Laguna…), and geodes, nuggets, native copper and silver, ores and bars all look like the real thing — in finds, inventory, rough &amp; cut gem lists, specimens, the market, trades and the 3D mine.</li>
+    <li><span class="tag new">NEW</span><b>Profile → 💎 Gem &amp; mineral atlas</b>: the seven crystal systems with every mineral in the game, the Montana &amp; Idaho specimens, cut gems by Gem Bot design, opal types, agate types, geodes and metals.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Realistic 3D geodes and treasure chests.</b> The geode is now a real-looking 3D rock: your hammer swings down, dust and rock chips fly, a crack runs round it with each hit, and it splits into two halves showing the agate bands and a cavity lined with crystals that catch the light. The treasure chest is a 3D planked chest with metal bands and rivets: the key flies into the lock and turns, the lid swings open on its hinge onto a heap of gold coins and gems, and coins spill out and bounce on the floor.</li>
+    <li><span class="tag new">NEW</span><b>Crack geodes with a rock hammer</b> — three good hits and it splits open to show the crystals inside, then your rough stones come out. <b>Treasure chests open with a key</b>: put it in the lock, turn it, and the lid swings open in a burst of light, coins and sparkles. If you found geodes or chests today, you'll get a popup when you sign in.</li>
+    <li><span class="tag new">NEW</span><b>Profile → 🎁 Geodes &amp; chests.</b> Crack your geodes and open your treasure chests in one place, with a reveal of what's inside.</li>
+    <li><span class="tag new">NEW</span><b>A free geode every day</b> — members get better ones — and <b>a rare treasure chest turns up on a random day each month</b> when you take your daily geode.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Real loot.</b> Geodes now hold real rough stones (quartz and fluorite up to sapphire and black opal) that you can cut on the lapidary bench or a Gem Bot. Chests hold finished cut gemstones and gold.</li>
+    <li><span class="tag imp">IMPROVED</span>Mining finds are much rarer: at most 3 geodes a day and 1 chest a month from mining (auto-mining included). Up to 25 geodes and 5 chests can be opened a day; members can open twice as many.</li>
+  </ul></div>
+  <div class="rel"><h2>🌈 Opal, travel anywhere, and the real Gem Bot screen</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Australian opal.</b> Lightning Ridge black opal, Queensland boulder opal and Coober Pedy white opal can be found by mining near those fields. Opal is cut the way lapidaries really do it — as a <b>cabochon</b>.</li>
+    <li><span class="tag new">NEW</span><b>Cabbing on the faceting machine.</b> Choose a round or oval cabochon on the lapidary bench: grind the base flat, cut the outline at 90°, grind the dome in rings from 75° to 15°, smooth it on 1200 and 3000, then polish. On opal, the play-of-colour comes alive as it polishes.</li>
+    <li><span class="tag new">NEW</span><b>Travel anywhere.</b> Pick a place on the map or the 3D globe, or choose a direction and a distance. The trip is worked out for you — distance, time and cost to walk, drive or fly — and you can buy land in your orange circle when you arrive.</li>
+    <li><span class="tag new">NEW</span><b>Members can buy land anywhere in the world</b> and travel for 25% less.</li>
+    <li><span class="tag new">NEW</span><b>Try the Gem Bot without signing in.</b> The Gem Bot Mini button on the sign-in page opens the full machine simulation with the guided tutorial — it doesn't change any game data.</li>
+    <li><span class="tag imp">IMPROVED</span><b>The Gem Bot touch screen now matches the real one exactly.</b> It uses the real screen's frame and the exact button positions and messages from the Gem Bot's own touch-screen program. That includes the two-step Preform screens (stone width circles, then 1.HOME → 5.SET STONE → Start), the CUT page's Stone Set / Next Facet / Stone Reset buttons, CLOSE TO 0 from home (X 1000 / Y 1000), and the number pad.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Guided practice is now a full hands-on tutorial.</b> It covers dopping, measuring, mounting the dop, laps (and why 600 grit comes first), the switch test in order (angle → Y → X, each one glowing on the machine), homing, preforming, cutting, the transfer, crown and table. It shows exactly which button to press and why, and how long a real stone takes.</li>
+    <li><span class="tag fix">FIX</span>A player record that had grown very large slowed the whole game down; finds are now stored compactly, with nothing lost. You also can no longer buy land across the world without travelling first.</li>
+    <li><span class="tag fix">FIX</span>Country names in the live mineral data above no longer wrap awkwardly.</li>
+  </ul></div>
+  <div class="rel"><h2>🧙 Merlin, a walkable Gem Bot Factory, and truer gem renders</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Walk through your Gem Bot Factory</b> like the 3D mine. Use WASD or the arrow keys (Shift to run), or the joystick on phones, and drag to look around. Tap machines, the command desk or the entrance. 🛰️ Overview switches back to the bird's-eye view.</li>
+    <li><span class="tag new">NEW</span><b>Merlin the wizard</b> greets you at the factory tunnel in your camp, at the factory entrance, and beside the central supercomputer. Talk to him about how the factory works, how a stone is cut, and the real Gem Bot Mini.</li>
+    <li><span class="tag new">NEW</span><b>The transfer jig, animated.</b> When the pavilion is done, the dop and stone go to the transfer jig and the stone is re-dopped end-for-end. It comes back with the crown side facing out, ready to cut the crown.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Gem renders now match their facet diagrams far better.</b> The renderer reads each design's index gear (96, 64, 80…) and keeps the girdle outline (square, triangle, pentagon…). Facets are cut until they meet the girdle, stars meet the table, and step cuts are staggered.</li>
+    <li><span class="tag imp">IMPROVED</span>Every Gem Bot is calibrated by a technician before it ships, so calibration now shows as complete on the touch screen. The Switch Test checks the X, Y and angle limit switches (the index switch was from older firmware).</li>
+    <li><span class="tag imp">IMPROVED</span><b>The Gem Bot touch screen now has the real screen's shape on every device.</b> It is laid out at the real 7-inch screen's size and scaled to fit, so text no longer runs off the edge on phones. It also has the real Angle Control slider and the 96-tooth index wheel. Tap ⛶ to open it full screen; on a phone held upright it turns sideways.</li>
+    <li><span class="tag fix">FIX</span>The Gem Bot look arranged in the admin editor now shows in the game. The editor also lets you group parts so they move as one, and gives parts clear names.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💎 Raytraced gems, your own Gem Bot, and the real touch screen</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Raytraced gemstones.</b> Every design in the Gem Bot library now has a live 3D render. It is built from the design's real facet angles and indexes, and from the gem's real optics: refractive index, dispersion and body color. Light refracts in, bounces inside the stone (total internal reflection) and splits into colors as it leaves. Pick the gem and drag to rock the stone. Your cut gems are shown the same way.</li>
+    <li><span class="tag new">NEW</span><b>Simulation or production.</b> The Gem Bot's Machine tab is free to use in simulation and changes nothing in your game. Switch to <b>💎 Production</b> to put a real rough stone from your inventory on a Gem Bot you own. You run it from the touch screen (preform, then pavilion cut and polish, the transfer, then crown cut and polish), and the finished gem goes to your cut gems. Each run costs gold for the automated cut functions.</li>
+    <li><span class="tag new">NEW</span><b>Own an in-game Gem Bot</b> for 4,200 gold. You can buy one from the Gems / specimens menu, the 3D mine's Gem Warehouse and factory tunnel, or the factory's command desk. Bots you build in your factory count too.</li>
+    <li><span class="tag new">NEW</span><b>Use the touch screen while you watch the machine.</b> On PC it sits beside the 3D Gem Bot; on phones the 3D view stays pinned above it. Tap the machine's own screen in 3D and the camera pulls back to show the whole upper of the machine, with the touch screen opening over the machine's screen. Tapping a Gem Bot in your factory warehouse opens this same view, with that machine's live status on top.</li>
+    <li><span class="tag new">NEW</span><b>Watch the stone being cut up close.</b> Tap the lap (the wheel) and the camera closes in on the spot where the stone meets the wheel. When the machine homes, it pulls back out so you can watch the axes travel, then returns to the close-up when the lap starts again.</li>
+    <li><span class="tag imp">IMPROVED</span>The frame corners now use the real black 5-hole corner plates with silver button-head screws.</li>
+    <li><span class="tag new">NEW</span><b>A truer Gem Bot, arranged by its builder.</b> The 3D Gem Bot can now be rearranged by hand to match the real machine, using its actual 3D-printed parts. Every player's Gem Bot uses the saved look.</li>
+    <li><span class="tag new">NEW</span><b>The stone is really carved.</b> It starts as a rough chunk and the spinning lap grinds away whatever it reaches. You watch it become a round preform at 90°, then a cone at 45°, then each facet appears as it is cut. At the transfer it turns end-for-end and the crown and table are cut the same way. The stone can no longer dip into the wheel, and the head lifts clear before every angle change.</li>
+    <li><span class="tag new">NEW</span><b>Switch Test, like the real machine:</b> SETTINGS → Switch Test makes the X, Y, angle and index limit switches glow on the 3D machine. Click each one to prove it works and the test completes on the touch screen.</li>
+    <li><span class="tag imp">IMPROVED</span>The lap close-up sits a little further left and remembers how you last framed it.</li>
+    <li><span class="tag new">NEW</span><b>The touch screen is a replica of the real Nextion screen.</b> The ◀ ▶ arrows cycle through SETTINGS, DESIGN, PREFORM, CUT and POLISH. SETTINGS has the Switch Test, homing, manual controls and calibration. The <a href="./gembot-manual.html">Gem Bot User Manual</a> is now on the site.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Real mineral photos.</b> Every specimen and rough gem now shows a real photograph from Wikimedia Commons. The broken image links are fixed, and credits are listed in Help.</li>
+    <li><span class="tag imp">IMPROVED</span>The Gem Bot's mid platform now matches the real machine. It is a flat printed plate with flanged bearings on the two rods and the ball nut at the back-right. The angle stepper hangs underneath pointing forward, and the purple Y-endstop flag sits on the right.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🏭 The factory tunnel, real Gem Bot orders & a truer machine</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>The Gem Bot Factory tunnel</b> in your 3D camp, beside the rock mine and the Crystal Cavern. Walk in to teleport to your warehouse (it's sealed by a force field until you unlock the factory).</li>
+    <li><span class="tag new">NEW</span><b>Work the warehouse yourself:</b> tap an empty bay to build a printer, tap a printer to start a print or collect the finished part, tap a Gem Bot to mount a stone, do its hands-on step or open that machine's own live view, and use the central command desk to hire technicians, buy filament and watch everything in production.</li>
+    <li><span class="tag new">NEW</span><b>Order a real Gem Bot Mini right here</b> — $4,200 with PayPal or with TM from your linked wallet. Your order is saved on your profile (Profile → 🤖 Gem Bot orders) and joins the build queue once paid. Lead time is 3 months plus 1 month for each machine already in the queue. Shipping is quoted when your machine is built and paid before it ships.</li>
+    <li><span class="tag imp">IMPROVED</span>The 3D Gem Bot Mini's mechanics now match the real build: an upright black index box with the index stepper inside, a mid platform carrying the angle stepper's planetary gearbox, an aluminum spine between the upper and lower guide platforms, profile guide rails (two on top, two on the deck and two up the spine), and ball screws with brass couplers on X and Y.</li>
+    <li><span class="tag imp">IMPROVED</span>The Gem Bot column now matches the printed parts: "the upper" bar riding the two top rails with the Y motor mount in the middle, two 8 mm vertical rods with the ball screw down the center, the J-shaped mid platform reaching out to the angle gearbox, and the wide bottom plate on two widely spaced deck rails with the BK12 at the foot of the screw. The X axis is centered in the frame, and the black index box is turned the right way with the planetary gearbox off its side.</li>
+    <li><span class="tag imp">IMPROVED</span>The touch-screen menu works like the real one: ◀ ▶ arrows cycle through the menu items, tap the item to select it.</li>
+    <li><span class="tag imp">IMPROVED</span>The machine runs at <b>real speed</b> by default (1×); faster speeds are still there for watching a whole stone.</li>
+    <li><span class="tag fix">FIX</span>Opening your factory now takes you straight into the 3D warehouse.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚙️ The Gem Bot now moves exactly like the real machine</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag imp">IMPROVED</span>The 3D Gem Bot Mini runs the <b>real firmware and touch-screen sequence</b>: one axis at a time in straight moves. Home = Y up to its switch → X right to its switch → angle to 90°. Each facet = index, lower to the wheel, ≈8 swipes left and right stepping down once between swipes, lift. Angle changes happen off the wheel, to the right.</li>
+    <li><span class="tag new">NEW</span><b>You do the hands-on steps</b>, like on the real machine: mount the dop, <b>set the stone to the wheel</b> with the jog buttons at the start of every tier, swap the 600 → 1200 → polishing copper laps, and transfer the stone to the crown side. Or tick 🤖 to let a technician do them. Watch at 1×, 5×, 20× or 60×.</li>
+    <li><span class="tag new">NEW</span>Every stone starts with the real preform: round at 90°, then the pavilion cone to a center point, before faceting begins. After each pass the machine homes and sets the index back to 96.</li>
+    <li><span class="tag imp">IMPROVED</span><b>Factory technicians do real work.</b> Gem Bots wait for a person to set the stone for each tier, change laps, transfer stones and re-glue a stone that came off its dop. Printers wait for someone to start prints, take parts off the plate and clear failed prints or clogged nozzles. One technician minds up to 10 machines; machines waiting for a person blink amber in the 3D factory and the technicians walk to them.</li>
+    <li><span class="tag new">NEW</span>A clear note on how the real Gem Bot differs: it currently cuts designs with a <b>1:1 length-to-width ratio</b> (marked ✅ in the design library), and setting the stone to the wheel is done by hand.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🤖 Gem Bot Mini & the Gem Bot Factory</h2><div class="date">October 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Merlin's Gem Bot Mini</b> in the game — the real automated faceting machine, modelled in 3D and driven like the real one: home the X/Y/P axes, calibrate the chuck, dop and rough stone, then Preform → Cut → Polish with the touch-screen menu and LCD read-outs from the firmware.</li>
+    <li><span class="tag new">NEW</span>The full Gem Bot design library: 41 shapes from the real design menu, from Round and Antique Cushion to Star and Freeform.</li>
+    <li><span class="tag new">NEW</span><b>The Gem Bot Factory</b> (level 15): a 3D print farm prints Gem Bot parts on real timers, technicians assemble the machines (6 h) and a hall of up to 100 Gem Bots cuts your rough stones around the clock. Printers are built from copper and aluminum bars. Enter it from your camp's Gem Warehouse or the More menu.</li>
+    <li><span class="tag new">NEW</span><b>Buy a real Gem Bot Mini</b> from inside the game — or link the licence key of the one you own for owner perks, and mirror your real machine live over USB.</li>
+    <li><span class="tag imp">IMPROVED</span><b>A photo-accurate Gem Bot Mini.</b> The 3D machine is now rebuilt from photos of the real one: the longer, rectangular Gem Bot upper (black extrusion frame with printed gussets) built around its VEVOR faceting-machine base — brushed stainless box with the inverter speed control and red switch, splash pan and 8" lap, blue Loc-Line drip, gooseneck lamp — plus the black weatherproof electronics box beside it (Arduino, drivers, pump power), and the X gantry and Y column, the head with its 96-step index dial, blue coupler, ER collet and dop, the 7" touch screen with the real TO-DO checklist, the blue 20×4 LCD and the blue under-glow. The dop now really touches the lap at the right angle for each stage. Try the 🌙 Night lights and 🔍 Head close-up buttons.</li>
+    <li><span class="tag new">NEW</span><b>The full Gem Bot design library</b> in the game — laid out by Shapes → Designs: 41 shapes and 1,549 designs, each with its facet diagram and the exact pavilion and crown angles and index stops. Designs loaded on the real machine's SD card are marked 💾.</li>
+    <li><span class="tag new">NEW</span><b>Practice any design</b> on the 3D Gem Bot Mini: the LCD shows each real tier, index stop and angle as it cuts, and the head tilts and indexes to match. Pick a design for your Factory and its Gem Bots cut that exact facet count.</li>
+    <li><span class="tag imp">IMPROVED</span>Finer machine details: T-slot extrusions, the 96-tooth index gear and pointer, the P motor's planetary gearbox, limit switches, stepper plugs, the transfer jig, the drip valve and a cable loom. The stone now starts as rough, gets preformed, shows frosted facets while cutting and turns glassy once polished — in the outline of the design's shape.</li>
+    <li><span class="tag imp">IMPROVED</span>Gem Bot Mini price is now $4,200 USD; shipping &amp; handling are charged separately when your machine is finished.</li>
+    <li><span class="tag sec">SECURITY</span>TM deposits are credited only when made with the TM Wallet's <b>Deposit</b> button — pasted transaction signatures are no longer accepted.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🌊 Ocean plots, seafloor stations & real geology worldwide</h2><div class="date">October 6, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Ocean plots can be owned and mined with the new <b>🚢 Ocean Dredge</b> (Market → Tools).</li>
+    <li><span class="tag new">NEW</span>Ocean plots get an underwater <b>seafloor mining station</b>: a glass dome on the sea bed with kelp, coral, fish and bubbles outside, a <b>submarine</b> in place of the train, and <b>pirate</b> skeleton crews.</li>
+    <li><span class="tag new">NEW</span>Real-world geology on every plot: documented deposits from the USGS Mineral Resources Data System (304,000 sites), <b>Mindat.org</b> localities from 100+ countries (growing every day), and famous gem and gold districts. Each plot shows a <b>Real geology</b> section, and those minerals appear in its 3D mine.</li>
+    <li><span class="tag new">NEW</span>Tourmaline is now a mineable gem.</li>
+    <li><span class="tag new">NEW</span>Ocean plots can run a <b>⚡ shore power cable</b> instead of a water line — priced by distance offshore (+25% idle, faster dredging).</li>
+    <li><span class="tag imp">IMPROVED</span>My Plots filter is now <b>Water / Land</b> — river and ocean plots together.</li>
+    <li><span class="tag new">NEW</span><b>Game Updates</b> page (this one) in the More tab and Profile, plus a Tutorial &amp; help button in Profile.</li>
+    <li><span class="tag imp">IMPROVED</span>Mineral scores now reflect documented deposits nearby.</li>
+    <li><span class="tag new">NEW</span>“🟢 Playing right now” — see who is online live from the Social Hub.</li>
+    <li><span class="tag fix">FIX</span>Active-player counts now update live.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🗺️ Buy radius, Home Base & drones</h2><div class="date">October 6, 2026</div><ul>
+    <li><span class="tag imp">IMPROVED</span>New land can only be bought inside your <b>orange buy radius</b> — around where you are and around your Home Base. It grows as you level up (members reach 50% further). Travel to buy elsewhere.</li>
+    <li><span class="tag new">NEW</span><b>Home Base</b> is set from your device's real location and moves only after 7 days somewhere else.</li>
+    <li><span class="tag new">NEW</span>Drone scouting reports point you toward the best ground (direction and distance) and include a soil analysis of the top plots tested.</li>
+    <li><span class="tag fix">FIX</span>RC boat drones can only launch on water.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎓 Tutorials & launch</h2><div class="date">October 4–5, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Interactive first-time tour that highlights the real buttons: gold vs TM, your TM Wallet, buying your first plot, idle mining and every way to earn.</li>
+    <li><span class="tag new">NEW</span>3D camp tour: walking, digging, selling at the Merchant, the Conductor's idle miners, the Rock Mine and the members-only Crystal Cavern.</li>
+    <li><span class="tag new">NEW</span>Launch rewards: <b>10,000 free gold</b>, the <b>🤠 Founder badge</b> for the first 30 days, and <b>2,000 gold each</b> when a friend you invite reaches Level 5.</li>
+    <li><span class="tag new">NEW</span>Live activity ticker under the header and in the Social Hub: plot sales, trades, crafts, finds, investments, level-ups and achievements.</li>
+    <li><span class="tag new">NEW</span>Public game stats (players, plots owned out of every land plot on Earth) and an open-books development cost page.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💎 Hands-on gem cutting & jewelry</h2><div class="date">October 3–5, 2026</div><ul>
+    <li><span class="tag new">NEW</span>A real lapidary bench: chisel the crystal from the rock (or pick it from river gravel), clean it, trim it on the diamond saw, grind the table, dop it, set up the faceting machine and cut every facet through the grits to polish.</li>
+    <li><span class="tag new">NEW</span>Two designs: the Triangle step cut (starter) and the Standard round brilliant (lapidary level 3). Hand-cut stones are worth 2–2.5× a bot cut.</li>
+    <li><span class="tag new">NEW</span>Realistic machine: brass dop sticks, index gear, swinging quill, pressure gauge, water drip, frosted facets that sparkle once polished.</li>
+    <li><span class="tag new">NEW</span>Metals: smelt ore, pour 1 oz gold or silver bars, cut ring blanks, and craft jewelry worth stone + metal + bench work — based on real-world yields.</li>
+    <li><span class="tag new">NEW</span>List rough and cut gems on the market.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🔒 Security & fair play</h2><div class="date">October 4, 2026</div><ul>
+    <li><span class="tag sec">SECURITY</span>Full security review: admin access, deposits, cash-outs and every earning path hardened. Deposits are verified on the blockchain; cash-outs need a 7-day-old account, a confirmed email and a signature-linked wallet.</li>
+    <li><span class="tag sec">SECURITY</span>Earnings are rate-limited and checked by the server; price limits stop currency being funnelled between accounts.</li>
+    <li><span class="tag imp">IMPROVED</span>Wallet-only sign-ups retired; email sign-ups are checked for real, permanent addresses.</li>
+    <li><span class="tag fix">FIX</span>Signing out after 20 minutes idle now returns you straight to the sign-in screen; expired sessions show a clear “sign in again” button.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⚖️ Economy & 3D mines</h2><div class="date">October 1–4, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Economy regulator tied to TM's market cap, treasury and liquidity; daily TM allowance with anything over it <b>banked</b> (and a pop-up when it happens).</li>
+    <li><span class="tag new">NEW</span>TM and gold ledgers with every coin in and out; daily check-in report; Idle Autopilot; idle income for every plot.</li>
+    <li><span class="tag new">NEW</span>Trading system with fair-value checks, counter-offers and a public ledger.</li>
+    <li><span class="tag imp">IMPROVED</span>3D mines run smoother on phones (lighter rendering, far objects hidden underground), labels fit on small screens, colored metal bars, clearer Merchant.</li>
+    <li><span class="tag fix">FIX</span>TM balance now matches across the mine, your camp and the map; cloud saves protect your mines from cleared browser data.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🚀 TerraMine Online — the relaunch</h2><div class="date">September 29–30, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>TerraMine Coin (TM)</b> becomes the game's real token, with its own wallet, deposits and withdrawals.</li>
+    <li><span class="tag new">NEW</span>Cash-outs that open once TM's market cap passes its milestone, with an error log so nothing goes missing.</li>
+    <li><span class="tag imp">IMPROVED</span>The whole game moves onto one fast backend; the old server is retired, so no more cold starts or lost saves on redeploys.</li>
+    <li><span class="tag imp">IMPROVED</span>One single gold ledger — every coin of gold now has exactly one source of truth.</li>
+    <li><span class="tag sec">SECURITY</span>Launch security hardening across sign-in, the wallet and every money route.</li>
+  </ul></div>
+
+  <div class="rel" style="border-left-color:rgba(255,215,0,.45)"><h2>📜 The road here — from Clark Fork Gold to TerraFormer.Online</h2><div class="date">The full build history, April 1 – August 2026</div>
+    <div class="sub" style="font-size:13px">TerraFormer.Online started on April 1, 2026 as <b>Clark Fork Gold</b> — a prospecting map of Montana's Clark Fork River. Here's every step of how it became the game you're playing.</div></div>
+
+  <div class="rel"><h2>🧪 Full game audit</h2><div class="date">August 7–16, 2026</div><ul>
+    <li><span class="tag fix">FIX</span>Comprehensive audit of sign-in, the cave mines and the field hub, with fixes throughout.</li>
+    <li><span class="tag sec">SECURITY</span>Stronger password handling and smarter server health checks.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🚁 Helipad, drone fleet & global upgrades</h2><div class="date">July 9, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Buy and upgrade your camp's <b>helipad</b>; extra drones scavenge remote plots for you.</li>
+    <li><span class="tag new">NEW</span>Up to 4 furnaces and 10 drills per camp, plus <b>Global Mine Upgrades</b> in the Tool Shop that boost idle income on every plot you own.</li>
+    <li><span class="tag imp">IMPROVED</span>Drones rebuilt with H-frames, bigger tank treads, drive gears and animated props; drill miners face their work and dig progressively deeper.</li>
+    <li><span class="tag imp">IMPROVED</span>Touch-to-look in the cave mines on phones; higher daily conversion cap for members.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🛸 Hybrid drones & plot history</h2><div class="date">July 8, 2026</div><ul>
+    <li><span class="tag new">NEW</span>The <b>all-terrain drone</b>: flies, drives on tracks, dives underwater and takes soil cores for lab analysis. Scouted plots are remembered, and your 3D mine gets a drone fleet.</li>
+    <li><span class="tag new">NEW</span><b>Ownership History</b> on every plot — each claim, sale and relist with who, when and the price, plus a running gold tally.</li>
+    <li><span class="tag new">NEW</span>Chip your way through the rock-mine maze; drill workers run a full dig-and-bank cycle.</li>
+    <li><span class="tag fix">FIX</span>Plot panel, wallet deposits and mobile wallet connect; buying relisted plots.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🕳️ The 3D cave mines</h2><div class="date">July 7, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Full 3D cave overhaul: rock mines with domed caverns, the crystal cavern, walk-through mine portals and water features.</li>
+    <li><span class="tag new">NEW</span>Every plot gets its own <b>unique seeded tunnel maze</b>.</li>
+    <li><span class="tag fix">FIX</span>One ledger per value (gold and plots always agree), fair conversion ratio with fee and cap, and the plot buy-back exploit closed.</li>
+    <li><span class="tag fix">FIX</span>Sign-in retries while the server wakes up; no more login loops on reload.</li>
+  </ul></div>
+
+  <div class="rel"><h2>💎 Gem mines, Gem Bots & ARAYA Energy</h2><div class="date">July 5–6, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Gem mine membership</b>: the crystal cavern, a gem warehouse, Gem Bots, workers and automatic gem cutting.</li>
+    <li><span class="tag new">NEW</span>A crystal mine entrance beside the rock mine, glowing with crystals.</li>
+    <li><span class="tag new">NEW</span>Sell a plot back to the system; energy deposits from your wallet.</li>
+    <li><span class="tag imp">IMPROVED</span>The in-game energy coin is renamed <b>ARAYA Energy</b> everywhere.</li>
+    <li><span class="tag fix">FIX</span>Energy no longer double-counts when you re-enter a 3D mine.</li>
+  </ul></div>
+
+  <div class="rel"><h2>📈 Plot investing</h2><div class="date">July 4, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Invest in other players' plots with gold or energy, with a lock period and a <b>My Investments</b> panel.</li>
+    <li><span class="tag new">NEW</span>Depth gauge in the mine HUD and a bank panel.</li>
+    <li><span class="tag imp">IMPROVED</span>Simpler map colors (yours, others', open), and listed plots shown in purple.</li>
+    <li><span class="tag fix">FIX</span>Gold balance, owned plots and mine earnings now load and sync reliably.</li>
+    <li><span class="tag sec">SECURITY</span>Every investment, drone and wallet route hardened against tampering.</li>
+  </ul></div>
+
+  <div class="rel"><h2>⛏️ The 3D mine is born</h2><div class="date">July 1–3, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Enter your plot in <b>3D</b>: a surface camp with a mine entrance, ore carts, a sluice with jars and a train.</li>
+    <li><span class="tag new">NEW</span>Ore washing, worker jobs (miners, drillers, a jeweler) and a jewelry crafting table.</li>
+    <li><span class="tag new">NEW</span>The rock mine: a tunnel maze with support beams, lamp oil, a headlamp beam and idle drills.</li>
+    <li><span class="tag new">NEW</span>A redesigned sell screen with resource categories; a new profile, market and globe.</li>
+    <li><span class="tag imp">IMPROVED</span>NPC workers with proper rigs and task animations; My Plots as clean cards; better phone layouts.</li>
+    <li><span class="tag fix">FIX</span>Dozens of 3D mine fixes: black screens, sell spam, train timer, inventory counters and more.</li>
+  </ul></div>
+
+  <div class="rel"><h2>👛 Wallet sign-in</h2><div class="date">May 15 – June 4, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Sign in with a Phantom wallet, including a two-step deep link and a launcher for phones.</li>
+    <li><span class="tag sec">SECURITY</span>Signed wallet proofs and secured coin endpoints.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🔑 Easier sign-in</h2><div class="date">April 15–30, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Email one-time-code sign-in and "remember this device".</li>
+    <li><span class="tag fix">FIX</span>Password-reset emails, sign-in timeouts and session restore.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎁 World events, mining claims & loot</h2><div class="date">April 11–12, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>GameLord</b>: an autonomous game master running world events and watching the economy.</li>
+    <li><span class="tag new">NEW</span>Real BLM mining-claims layer and a gold heat map, refreshed monthly.</li>
+    <li><span class="tag new">NEW</span>Rare <b>geodes and treasure chests</b> with tiered loot, redeemable at the Gem Mineral Vault.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🏦 Accounts, real gold & the Goldbacks shop</h2><div class="date">April 8–10, 2026</div><ul>
+    <li><span class="tag new">NEW</span>Proper player accounts and a real database, with player photo uploads.</li>
+    <li><span class="tag new">NEW</span>The <b>BuilderBacks</b> physical-gold shop priced from the live gold spot price, plus the full Goldbacks catalog.</li>
+    <li><span class="tag new">NEW</span>In-game gold linked to physical gold notes, with live conversion rates.</li>
+    <li><span class="tag new">NEW</span>Lightning Creek added to the main map; dev time tracked on every update.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🏁 Clark Fork Gold gets its own home</h2><div class="date">April 6, 2026</div><ul>
+    <li><span class="tag new">NEW</span>The game moves into its own project.</li>
+    <li><span class="tag new">NEW</span><b>49er Scout Drones</b>: RC boats and aerial drones for river prospecting.</li>
+    <li><span class="tag new">NEW</span>Plot cash-in, market value and investor payouts when a plot sells.</li>
+    <li><span class="tag imp">IMPROVED</span>Land, river and building zones drawn clearly, with a map legend.</li>
+    <li><span class="tag fix">FIX</span>Plots lost after returning to the browser, wrong "Buy with Gold" prices, and data loss on server redeploys.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🎮 It becomes a game</h2><div class="date">April 4–5, 2026</div><ul>
+    <li><span class="tag new">NEW</span><b>Claim plots anywhere on Earth</b> — XP, levels, a leaderboard, mining, tools and a marketplace.</li>
+    <li><span class="tag new">NEW</span>A coin economy with real mineral prices, auto-mining fuel and investor shares; crypto wallet connect.</li>
+    <li><span class="tag new">NEW</span>NPC prospectors with rarity and traits, idle mining, tool wear, upgrades and random events.</li>
+    <li><span class="tag new">NEW</span>River bonuses, gold panning and river travel; walking/driving travel with real trail overlays.</li>
+    <li><span class="tag new">NEW</span>Memberships, level-gated travel, rare Mindat mineral specimens, and the first new-player tutorial.</li>
+    <li><span class="tag sec">SECURITY</span>Sign-in required to play, password recovery by email, and anti-fraud checks (multiple accounts, GPS spoofing, bots).</li>
+    <li><span class="tag imp">IMPROVED</span>Much faster loading, with progress bars on every action.</li>
+  </ul></div>
+
+  <div class="rel"><h2>🗺️ Day one: the Clark Fork Gold map</h2><div class="date">April 1–3, 2026</div><ul>
+    <li><span class="tag new">NEW</span>April 1 — <b>Clark Fork Gold</b> launches as an interactive prospecting map of Montana's Clark Fork River.</li>
+    <li><span class="tag new">NEW</span>The whole Clark Fork system with confirmed gold sites and high-probability zones; silver, garnet, sapphire and copper layers; rivers across the US and the world.</li>
+    <li><span class="tag new">NEW</span>Drop pins, take notes, and save or load your field notes.</li>
+    <li><span class="tag new">NEW</span>Real mineral localities from Mindat.org.</li>
+  </ul></div>
+
+  </div>
+  <p class="sub" style="margin-top:30px">© TerraFormer.Online · <a href="./">Back to the game</a></p>
+</div>
+<script>
+  document.getElementById('f').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var k = b.getAttribute('data-k');
+    Array.prototype.forEach.call(document.querySelectorAll('#f button'), function (x) { x.classList.toggle('on', x === b); });
+    Array.prototype.forEach.call(document.querySelectorAll('#list li'), function (li) { li.style.display = (k === 'all' || li.querySelector('.tag.' + k)) ? '' : 'none'; });
+    Array.prototype.forEach.call(document.querySelectorAll('#list .rel'), function (r) { var any = Array.prototype.some.call(r.querySelectorAll('li'), function (li) { return li.style.display !== 'none'; }); r.style.display = any ? '' : 'none'; });
+  });
+</script>
+<script src="terramine-config.js"></script>
+<script src="./tm-uilayout.js?v=tm-20261128-1517-c66db4a"></script>
+<script>
+(function () {
+  var rc = window.RUNTIME_CONFIG || {}, api = (rc.GAME_API || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api').replace(/\/$/, '');
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function when(t) { try { var d = new Date(t); return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } }
+  fetch(api + '/geo/updates').then(function (r) { return r.json(); }).then(function (g) {
+    if (!g || !g.ok) throw 0;
+    document.getElementById('geo-meta').textContent = Number(g.total).toLocaleString() + ' real mineral localities on the map · ' + g.countriesStarted + ' countries so far' + (g.lastAt ? ' · last update ' + when(g.lastAt) : '');
+    document.getElementById('geo-top').innerHTML = (g.top || []).map(function (t) { return '<span title="' + esc(t.country) + '" style="display:inline-flex;align-items:center;gap:5px;max-width:100%;white-space:nowrap;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)"><span style="overflow:hidden;text-overflow:ellipsis;max-width:180px">' + esc(t.country) + '</span><b style="color:#ffd86b">' + Number(t.n).toLocaleString() + '</b></span>'; }).join('');
+    document.getElementById('geo-log').innerHTML = (g.log || []).map(function (e) {
+      return e.kind === 'complete'
+        ? '<li><span class="tag new">MAPPED</span>' + esc(e.country) + ' — all known <b>' + esc(e.what) + '</b> localities are now on the map <span class="sub" style="font-size:11px">' + when(e.at) + '</span></li>'
+        : '<li><span class="tag imp">ADDED</span><b>' + Number(e.n).toLocaleString() + '</b> ' + esc(e.what) + ' localities in ' + esc(e.country) + ' <span class="sub" style="font-size:11px">' + when(e.at) + '</span></li>';
+    }).join('') || '<li class="sub">The first batch arrives with the next world update.</li>';
+  }).catch(function () { document.getElementById('geo-meta').textContent = 'Live data unavailable right now.'; });
+})();
+</script>
+<script>
+/* 📰 Admin overrides (Ryan 2026-10-14): hidden or edited release notes from the admin page (game-api /updates-overrides). */
+(function () {
+  var rc = window.RUNTIME_CONFIG || {}, api = (rc.GAME_API || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api').replace(/\/$/, '');
+  function relId(r) { var h = r.querySelector('h2'), dt = r.querySelector('.date'), s = ((h && h.textContent) || '').trim() + '|' + ((dt && dt.textContent) || '').trim(), x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return 'u' + x.toString(36); }
+  window.TMRelId = relId;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var CLS = { NEW: 'new', IMPROVED: 'imp', CHANGED: 'imp', ADDED: 'imp', SAFE: 'imp', FIX: 'fix', FIXED: 'fix', SECURITY: 'sec' };
+  fetch(api + '/updates-overrides').then(function (r) { return r.json(); }).then(function (o) {
+    if (!o || !o.ok) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.rel'), function (r) {
+      var id = relId(r);
+      if ((o.hidden || []).indexOf(id) >= 0) { r.remove(); return; }
+      var e = (o.edits || {})[id]; if (!e) return;
+      var h = r.querySelector('h2'), dt = r.querySelector('.date'), ul = r.querySelector('ul');
+      if (h && e.title) h.textContent = e.title; if (dt && e.date) dt.textContent = e.date;
+      if (ul && e.items && e.items.length) ul.innerHTML = e.items.map(function (it) { var t = esc(it.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); return '<li>' + (it.tag ? '<span class="tag ' + (CLS[it.tag] || 'imp') + '">' + esc(it.tag) + '</span>' : '') + t + '</li>'; }).join('');
+    });
+  }).catch(function () {});
+})();
+</script>
+<nav style="max-width:880px;margin:30px auto 20px;padding:12px 16px;font:13px system-ui,sans-serif;color:#a99d84;border-top:1px solid rgba(255,215,0,.18)"><a style="color:#ffd86b" href="./">Play TerraFormer.Online</a> · <a style="color:#ffd86b" href="./about.html">About</a> · <a style="color:#ffd86b" href="./games-like-atlas-earth.html">Games like Atlas Earth &amp; TerraMine</a> · <a style="color:#ffd86b" href="./gem-atlas.html">Mineral Atlas</a> · <a style="color:#ffd86b" href="./help.html">Help</a></nav>
+</body>
+</html>

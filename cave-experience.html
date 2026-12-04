@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./tm-storage-guard.js?v=tm-20261128-1517-c66db4a"></script>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<style>html.tm-boot-veil::before{content:'';position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 40%,#2a1d10 0%,#0b0805 70%);}
+html.tm-boot-veil::after{content:attr(data-veil);position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2147483647;text-align:center;color:#f3d9a4;font:600 20px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.04em;text-shadow:0 2px 12px #000;animation:tmVeilPulse 1.4s ease-in-out infinite;white-space:pre;}
+@keyframes tmVeilPulse{50%{opacity:.55}}
+html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}</style>
+<script>(function(){var h=document.documentElement,t=(location.search.match(/mineType=(\w+)/)||[])[1];h.setAttribute('data-veil',t==='crystal'?'\uD83D\uDC8E  Loading crystal cavern\u2026':'\u26CF\uFE0F  Loading mine\u2026');h.classList.add('tm-boot-veil');
+window.addEventListener('load',function(){setTimeout(function(){h.classList.remove('tm-boot-veil');},450);});setTimeout(function(){h.classList.remove('tm-boot-veil');},20000);
+/* no double-tap / pinch zoom while mining */
+['gesturestart','gesturechange','dblclick'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});})();</script>
+<title>TerraFormer.Online — Cave Mine</title>
+<script src="./terramine-config.js"></script>
+  <script src="./tm-uilayout.js?v=tm-20261128-1517-c66db4a"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png?v=2" />
+<link rel="stylesheet" href="./terramine-ui.css?v=tm-20261128-1517-c66db4a" />
+<script src="./terramine-ui.js?v=tm-20261128-1517-c66db4a" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>
+  /* Share the main game's Supabase session (same origin, same storageKey) so
+     ore sales in the cave settle server-side via the mine-settle edge function. */
+  (function(){
+    try{
+      var rc=window.RUNTIME_CONFIG||{};
+      if(window.supabase&&rc.SUPABASE_URL&&rc.SUPABASE_ANON_KEY&&!window.__cfgSupabase){
+        window.__cfgSupabase=window.supabase.createClient(rc.SUPABASE_URL,rc.SUPABASE_ANON_KEY,{auth:{storageKey:'cfg-auth-token',persistSession:true,autoRefreshToken:true}});
+      }
+    }catch(e){ console.warn('[Energy] cave: Supabase client unavailable — sales will settle locally', e); }
+  })();
+</script>
+<script src="./tm-session.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./tm-cloudsave.js?v=tm-20261128-1517-c66db4a"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;}
+  #c{display:block;width:100vw;height:100vh;}
+  #hint{position:fixed;left:12px;bottom:12px;color:#c9b48a;background:rgba(8,6,10,.72);
+        padding:6px 12px;border-radius:8px;font-size:13px;border:1px solid rgba(200,168,75,.3);
+        pointer-events:none;transition:opacity 1s;z-index:10;}
+  #title{position:fixed;left:12px;top:12px;color:#e9d9b0;font-weight:700;font-size:14px;
+         text-shadow:0 1px 3px #000;pointer-events:none;z-index:10;}
+  button{touch-action:manipulation;}
+  /* Phones: compact HUD so buttons fit and the view isn't covered */
+  @media (max-width:760px),(max-height:520px){
+    #title{display:none;}
+    #hint{font-size:10px;padding:4px 8px;left:6px;right:6px;bottom:auto;top:auto;bottom:4px;text-align:center;}
+    #cme-top{top:max(6px,env(safe-area-inset-top))!important;left:6px!important;right:6px!important;gap:4px!important;flex-wrap:wrap;}
+    #cme-top>div{gap:4px!important;flex-wrap:wrap;}
+    #cme-top>div>div,#cme-top>div:first-child{padding:3px 7px!important;font-size:11px!important;border-radius:8px!important;}
+    #cme-exit-btn{padding:5px 10px!important;font-size:12px!important;}
+    /* ✕ Exit + 🐞 pinned top-right so the balance pills can never push them off screen (Ryan 2026-10-14) */
+    #cme-corner{position:fixed!important;top:max(6px,env(safe-area-inset-top))!important;right:max(6px,env(safe-area-inset-right))!important;z-index:1001;gap:5px!important;}
+    #cme-bug-btn{width:30px!important;height:30px!important;font-size:14px!important;}
+    #cme-top{padding-right:112px;box-sizing:border-box;justify-content:flex-start!important;}
+    #cme-dig-btn,#cme-sell-btn{width:60px!important;height:60px!important;font-size:22px!important;}
+    #cme-lantern-btn{width:48px!important;height:48px!important;font-size:18px!important;}
+    #cme-toast{top:46px!important;font-size:11px!important;max-width:92%!important;}
+    #cme-panel{max-height:80%!important;}
+  }
+  @media (max-width:420px){ #cme-mine-label{font-size:10px;} }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">⛏️ Cave Mine</div>
+<div id="xhair" style="position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid rgba(255,230,170,.75);border-radius:50%;pointer-events:none;z-index:11"></div>
+<div id="hint">Drag to look · W/A/S/D move · Click or E = dig / pry / pick up · L = hang lantern (light lets you dig deep and see ore) · F = sell</div>
+<script>
+  (function(){
+    var isMobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||('ontouchstart' in window);
+    if(isMobile){ var h=document.getElementById('hint'); if(h) h.textContent='Drag to look · Joystick to move · Tap ore or walls to dig · 🏮 hang lanterns to see ore deep down · 💰 sell'; }
+  })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./terramine-3d-kit.js?v=tm-20261128-1517-c66db4a"></script>
+<script>
+(function(){
+  /* ── Read URL params ── */
+  var params = new URLSearchParams(location.search);
+  var MINE_TYPE   = params.get('mineType') || 'rock';   // 'rock' | 'crystal'
+  var PLOT_ID     = params.get('plotId')   || 'demo';
+  var RETURN_URL  = params.get('returnUrl') || document.referrer || './index.html';
+  // Only ever return to a page on this site (blocks javascript: / off-site redirects).
+  try { var _ru = new URL(RETURN_URL, location.href); RETURN_URL = (_ru.origin === location.origin) ? _ru.href : './index.html'; }
+  catch (e) { RETURN_URL = './index.html'; }
+  var IS_CRYSTAL  = (MINE_TYPE === 'crystal' || MINE_TYPE === 'gem');
+  /* Guard: the cave is only reachable through a plot's surface camp gate (which
+     checks progression + membership and writes cfgCaveEntry). A direct link with
+     no matching entry goes back to the map instead of opening a free cavern. */
+  try {
+    var _ent = JSON.parse(localStorage.getItem('cfgCaveEntry') || 'null');
+    var _okType = _ent && (IS_CRYSTAL ? (_ent.mineType === 'crystal' || _ent.mineType === 'gem') : true);
+    if (!_ent || !_ent.plotId || _ent.plotId !== PLOT_ID || !_okType) {
+      location.replace('./index.html');
+      return;
+    }
+  } catch (e) { location.replace('./index.html'); return; }
+
+  /* ── Per-theme palette ── */
+  var PAL = IS_CRYSTAL ? {
+    bg: 0x06030f, fogColor: 0x080520, fogNear: 5, fogFar: 36,
+    shellColor: 0x2a1258, shellBase: '#1a0e38', fleckColors: ['#9b30d4','#2255cc','#00c04a','#d91040'],
+    ambientColor: 0x1a0828, ambientInt: 0.28,
+    hemiSky: 0x4a1880, hemiGnd: 0x12083a, hemiInt: 0.30,
+    torchColor: 0xbb77ff, torchInt: 3.5, torchDist: 70,
+    torch2Color: 0x9944dd, torch2Int: 1.8, torch2Dist: 18,
+    funnelColor: 0xb06aff, funnelRayColor: 0xc07aff,
+    veinColor: 0x9b30d4, veinEmissive: 0x4a0080, veinEmissiveInt: 0.7,
+    floorColor: 0x18082a, stalColor: 0x2a1258,
+    titleLabel: '💎 Crystal Cavern'
+  } : {
+    bg: 0x050403, fogColor: 0x0a0805, fogNear: 6, fogFar: 46,
+    shellColor: 0x6b6157, shellBase: '#3b342d', fleckColors: ['#c9a24a','#8a7a55','#b0a070'],
+    ambientColor: 0x2a2030, ambientInt: 0.35,
+    hemiSky: 0x3a2c22, hemiGnd: 0x0a0705, hemiInt: 0.35,
+    torchColor: 0xffc184, torchInt: 3.1, torchDist: 34,
+    torch2Color: 0xff8a3a, torch2Int: 1.1, torch2Dist: 12,
+    funnelColor: 0xffcf8f, funnelRayColor: 0xffce86,
+    veinColor: 0xffbf40, veinEmissive: 0x6a4a00, veinEmissiveInt: 0.5,
+    floorColor: 0x5a5148, stalColor: 0x554c43,
+    titleLabel: '⛰️ Rock Mine'
+  };
+
+  document.getElementById('title').textContent = PAL.titleLabel;
+  document.body.style.background = '#' + PAL.bg.toString(16).padStart(6,'0');
+
+  var THREE = window.THREE;
+  var canvas = document.getElementById('c');
+  // (Ryan 2026-10-20) phones: no MSAA, 1× pixels, cheap shadows — the caves were the laggiest part of the game
+  var IS_MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 760;
+  window.__caveMobile = IS_MOB;
+  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: !IS_MOB, powerPreference: IS_MOB ? 'default' : 'high-performance'});
+  renderer.setPixelRatio(IS_MOB ? 1 : Math.min(2, window.devicePixelRatio||1));
+  (window.__tmSnapHooks = window.__tmSnapHooks || []).cave = function () { try { renderer.render(scene, camera); } catch (_) {} };
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = !IS_MOB; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if(THREE.sRGBEncoding!==undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+  if(THREE.ACESFilmicToneMapping!==undefined){ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = IS_CRYSTAL ? 0.88 : 0.95; }
+
+  var KIT = window.TM3D ? window.TM3D.init(THREE) : null;
+  var OBSTACLES = [];   // {x,z,r} — solid props the player walks around
+  var scene = new THREE.Scene();
+  if (KIT) { try { scene.environment = KIT.environment(renderer, { dark: IS_CRYSTAL ? 0x1a1030 : 0x1c1814 }); } catch (e) {} }
+  scene.background = new THREE.Color(PAL.bg);
+  scene.fog = new THREE.Fog(PAL.fogColor, PAL.fogNear, PAL.fogFar);
+
+  function fovFor(){ var a=innerWidth/Math.max(1,innerHeight); return a<0.8?86:a<1.2?78:70; }
+  var camera = new THREE.PerspectiveCamera(fovFor(), innerWidth/innerHeight, 0.05, 400);
+  camera.position.set(0, 2.2, 24);
+
+  /* ── Lighting ── */
+  scene.add(new THREE.AmbientLight(PAL.ambientColor, PAL.ambientInt));
+  var hemi = new THREE.HemisphereLight(PAL.hemiSky, PAL.hemiGnd, PAL.hemiInt); scene.add(hemi);
+
+  /* God-ray funnel from ceiling crack */
+  var funnel = new THREE.SpotLight(PAL.funnelColor, IS_CRYSTAL ? 4.0 : 5.0, 120, 0.16, 0.85, 1.1);
+  funnel.position.set(-4, 40, -8); funnel.target.position.set(-4, 0, -8);
+  funnel.castShadow = true; funnel.shadow.mapSize.set(2048, 2048);
+  scene.add(funnel); scene.add(funnel.target);
+  (function(){
+    var h=40, r=9;
+    var cone = new THREE.Mesh(
+      new THREE.ConeGeometry(r, h, 40, 1, true),
+      new THREE.MeshBasicMaterial({color: PAL.funnelRayColor, transparent:true, opacity: IS_CRYSTAL ? 0.05 : 0.06, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, depthWrite:false, fog:false})
+    );
+    cone.position.set(-4, h/2, -8); scene.add(cone);
+    var pool = new THREE.Mesh(new THREE.CircleGeometry(r*0.9, 40),
+      new THREE.MeshBasicMaterial({color: PAL.funnelRayColor, transparent:true, opacity:0.10, blending:THREE.AdditiveBlending, depthWrite:false, fog:false}));
+    pool.rotation.x = -Math.PI/2; pool.position.set(-4, 0.05, -8); scene.add(pool);
+  })();
+
+  /* Player torch */
+  var torch = new THREE.PointLight(PAL.torchColor, PAL.torchInt, PAL.torchDist, 1.1);
+  scene.add(torch);
+  var torch2 = new THREE.PointLight(PAL.torch2Color, PAL.torch2Int, PAL.torch2Dist, 1.4);
+  scene.add(torch2);
+
+  /* ── Procedural rock texture ── */
+  function rockTex(baseColor, flecks){
+    var c=document.createElement('canvas'); c.width=c.height=512; var x=c.getContext('2d');
+    x.fillStyle=baseColor||'#3b342d'; x.fillRect(0,0,512,512);
+    for(var i=0;i<2600;i++){
+      var g=(26+Math.random()*70)|0;
+      x.fillStyle='rgba('+g+','+((g-6)|0)+','+((g-12)|0)+','+(0.05+Math.random()*0.16).toFixed(3)+')';
+      var s=3+Math.random()*30; x.beginPath(); x.ellipse(Math.random()*512,Math.random()*512,s,s*0.6,Math.random()*3,0,Math.PI*2); x.fill();
+    }
+    for(var k=0;k<160;k++){
+      x.strokeStyle='rgba(8,6,5,'+(0.10+Math.random()*0.30).toFixed(3)+')'; x.lineWidth=0.4+Math.random()*2;
+      x.beginPath(); var px=Math.random()*512, py=Math.random()*512; x.moveTo(px,py);
+      for(var s2=0;s2<5;s2++){ px+=(Math.random()-0.5)*90; py+=(Math.random()-0.5)*90; x.lineTo(px,py); } x.stroke();
+    }
+    var fc = flecks || ['#c9a24a','#8a7a55','#b0a070'];
+    for(var m=0;m<300;m++){ x.fillStyle=fc[(Math.random()*fc.length)|0]; var ss=0.6+Math.random()*1.6; x.fillRect(Math.random()*512,Math.random()*512,ss,ss); }
+    var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,3);
+    if(THREE.sRGBEncoding!==undefined) t.encoding=THREE.sRGBEncoding; return t;
+  }
+  var albedo, bump;
+  if (KIT) { var _rk = KIT.tex.rock({ base: IS_CRYSTAL ? '#3a2d52' : '#7a6e62', flecks: PAL.fleckColors, strata: !IS_CRYSTAL, repeat: [6, 6] }); albedo = _rk.map; bump = _rk.bump; }
+  else { albedo = rockTex(PAL.shellBase, PAL.fleckColors); bump = rockTex(PAL.shellBase, PAL.fleckColors); }
+
+  /* ── FBM displacement ── */
+  function fbm(x,y,z){
+    var v=0, a=0.5, f=1.0;
+    for(var o=0;o<5;o++){ v += a*Math.sin(x*f*1.7+y*f*1.3)*Math.cos(z*f*1.9 - y*f*0.7); f*=2.03; a*=0.5; }
+    return v;
+  }
+
+  /* ── Organic cave shell (high-poly displaced sphere seen from inside) ── */
+  var R = 34;
+  var shellGeo = new THREE.IcosahedronGeometry(R, 24);
+  (function(){
+    var p=shellGeo.attributes.position, v=new THREE.Vector3(), col=[];
+    for(var i=0;i<p.count;i++){
+      v.set(p.getX(i),p.getY(i),p.getZ(i));
+      var n=v.clone().normalize();
+      var d = fbm(n.x*2.1, n.y*2.1, n.z*2.1)*4.2 + fbm(n.x*5.3,n.y*5.3,n.z*5.3)*1.4;
+      v.multiplyScalar(1 + d/R);
+      v.y *= 0.62;
+      p.setXYZ(i, v.x, v.y, v.z);
+      var sh = 0.5 + 0.5*Math.max(0, n.y);
+      if(IS_CRYSTAL){ col.push(0.12*sh+0.04, 0.05*sh+0.02, 0.30*sh+0.08); }
+      else           { col.push(0.22*sh+0.05, 0.19*sh+0.04, 0.16*sh+0.035); }
+    }
+    shellGeo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+    shellGeo.computeVertexNormals();
+  })();
+  var shell = new THREE.Mesh(shellGeo, new THREE.MeshStandardMaterial({
+    map:albedo, bumpMap:bump, bumpScale:0.6, vertexColors:true,
+    color: new THREE.Color(PAL.shellColor), roughness:1, metalness: IS_CRYSTAL ? 0.18 : 0.02, side:THREE.BackSide
+  }));
+  shell.position.y = 6; shell.receiveShadow = true; scene.add(shell);
+  /* Wall radius around the cavern (sampled once) so entrances can sit flush against the rock
+     and the player clamp follows the real wall instead of a fixed circle. */
+  var WALL_SAMPLES = 180, wallR = new Float32Array(WALL_SAMPLES);
+  (function(){
+    shell.updateMatrixWorld(true);
+    var rc = new THREE.Raycaster(), o = new THREE.Vector3(), d = new THREE.Vector3();
+    for (var i = 0; i < WALL_SAMPLES; i++) {
+      var a = i / WALL_SAMPLES * Math.PI * 2, best = R;
+      [0.5, 1.6, 2.9].forEach(function(y){ o.set(0, y, 0); d.set(Math.sin(a), 0, -Math.cos(a)); rc.set(o, d); var h = rc.intersectObject(shell, false); if (h.length && h[0].distance < best) best = h[0].distance; });
+      wallR[i] = best;
+    }
+  })();
+  function wallRadius(a){ var f = ((a / (Math.PI * 2)) % 1 + 1) % 1 * WALL_SAMPLES, i0 = Math.floor(f) % WALL_SAMPLES, i1 = (i0 + 1) % WALL_SAMPLES, t = f - Math.floor(f); return wallR[i0] * (1 - t) + wallR[i1] * t; }
+
+  /* ── Displaced floor ── */
+  var floorGeo = new THREE.PlaneGeometry(90, 90, 120, 120); floorGeo.rotateX(-Math.PI/2);
+  (function(){ var p=floorGeo.attributes.position;
+    for(var i=0;i<p.count;i++){ var x=p.getX(i), z=p.getZ(i);
+      p.setY(i, fbm(x*0.18,0,z*0.18)*0.7 + fbm(x*0.5,3,z*0.5)*0.2 - Math.max(0,4-Math.hypot(x+4,z+8))*0.05); }
+    floorGeo.computeVertexNormals();
+  })();
+  var floorAlb = albedo, floorBump = bump;
+  if (KIT) { var _fr = KIT.tex.setRepeat({ map: albedo, bump: bump }, 22, 22); floorAlb = _fr.map; floorBump = _fr.bump; }
+  var floor = new THREE.Mesh(floorGeo, new THREE.MeshStandardMaterial({
+    map:floorAlb, bumpMap:floorBump, bumpScale:0.5,
+    color: new THREE.Color(PAL.floorColor), roughness:1, metalness: IS_CRYSTAL ? 0.15 : 0.02
+  }));
+  floor.receiveShadow = true; scene.add(floor);
+
+  /* ── Stalactites (ceiling) + stalagmites (floor) ── */
+  (function(){
+    var geo = KIT ? KIT.dripstoneGeometry(5.5, 0.7, 5) : new THREE.ConeGeometry(0.7, 5.5, 7);
+    if (KIT) geo.translate(0, -2.75, 0);
+    var mat = new THREE.MeshStandardMaterial({
+      map:albedo, bumpMap:bump, bumpScale:0.4,
+      color: new THREE.Color(PAL.stalColor), roughness:1, metalness: IS_CRYSTAL ? 0.12 : 0.02, flatShading:true
+    });
+    var N=70, inst=new THREE.InstancedMesh(geo, mat, N*2), d=new THREE.Object3D(); var idx=0;
+    for(var s=0;s<N;s++){
+      var a=s*2.3999632, rad=6+((s*7)%26);
+      var cy = 6 + 0.62*Math.sqrt(Math.max(0,R*R-rad*rad)) - 1.4;
+      d.position.set(Math.cos(a)*rad, cy, Math.sin(a)*rad);
+      var sc=0.5+((s*13)%10)*0.14; d.scale.set(sc, 0.8+((s*11)%9)*0.18, sc); d.rotation.set(Math.PI, s*0.7, 0);
+      d.updateMatrix(); inst.setMatrixAt(idx++, d.matrix);
+      var a2=a+1.3, r2=7+((s*5)%24);
+      d.position.set(Math.cos(a2)*r2, fbm(Math.cos(a2)*r2*0.18,0,Math.sin(a2)*r2*0.18)*0.7, Math.sin(a2)*r2);
+      var sc2=0.45+((s*17)%9)*0.16; d.scale.set(sc2, 0.7+((s*7)%8)*0.2, sc2); d.rotation.set(0, s*0.9, 0);
+      d.updateMatrix(); inst.setMatrixAt(idx++, d.matrix);
+    }
+    inst.castShadow=false; inst.receiveShadow=true; scene.add(inst);
+  })();
+
+  /* ── Crystal formations (crystal mine only) — BRIGHT cavern (Ryan 2026-07-07):
+     more crystals, hotter emissive glow, clustered spires, and pulsing lights on
+     every 3rd formation so the crystal mine reads unmistakably richer than rock. */
+  if(IS_CRYSTAL){
+    var cColors=[0x9b30d4,0x2255cc,0x00c04a,0xd91040,0x6ab04c,0xffd060,0xcc44ff,0x44aaff,0xff66cc,0x66ffe0];
+    // (Ryan 2026-10-16) far fewer crystals so phones keep up: 4 formations round the centre of the cavern and one beside
+    // each of the 6 tunnel entrances (WALL_ANGLES in cave-mine-gameplay.js) — was 40 formations + 26 hanging points
+    var CSPOTS=[], ENT_A=[-2.0,-1.1,-0.3,0.6,1.5,2.4];
+    for(var c4=0;c4<3;c4++){ var a4=c4*2.0944+0.6, r4=4.8; CSPOTS.push([Math.cos(a4)*r4, Math.sin(a4)*r4]); }   // (2026-10-20) 3 in the middle, the rest round the edges
+    ENT_A.forEach(function(ea,ei){ var off=ea+(ei%2?0.16:-0.16), wr=Math.min(R-5, wallRadius(off)-3.2); CSPOTS.push([Math.sin(off)*wr, -Math.cos(off)*wr]); });
+    for(var ci=0;ci<CSPOTS.length;ci++){
+      var cCol=cColors[ci%cColors.length];
+      var cx0=CSPOTS[ci][0], cz0=CSPOTS[ci][1], cy0=fbm(cx0*0.18,0,cz0*0.18)*0.7;
+      var cm;
+      if (KIT) {
+        cm = KIT.crystalCluster({ color: cCol, seed: ci + 11, size: 0.6 + ((ci*13)%7)*0.1, count: 4, glow: 0.45 });
+        cm.position.set(cx0, cy0 - 0.05, cz0); cm.rotation.y = ci * 1.7; scene.add(cm);
+        OBSTACLES.push({ x: cx0, z: cz0, r: 0.9 + ((ci*13)%7)*0.1 });
+      } else {
+        var cMat=new THREE.MeshStandardMaterial({color:cCol,emissive:cCol,emissiveIntensity:1.1,metalness:0.85,roughness:0.15,transparent:true,opacity:0.92});
+        cm=new THREE.Mesh(new THREE.ConeGeometry(0.15+((ci*11)%8)*0.07, 1.4+((ci*7)%10)*0.32, 6),cMat);
+        cm.position.set(cx0, cy0, cz0); scene.add(cm);
+      }
+      if(ci<4 && ci%2===0){   // just two glowing lights (each point light costs every pixel on a phone)
+        var cl=new THREE.PointLight(cCol, 1.6, 14);
+        cl.position.set(cx0, cy0 + 0.9, cz0);
+        scene.add(cl);
+        (function(light, phase){ setTimeout(function(){
+          if(window.CaveExp && window.CaveExp.crystalLights) window.CaveExp.crystalLights.push({light:light, phase:phase});
+        }, 80); })(cl, ci*0.37);
+      }
+    }
+    /* Hanging crystal points from the ceiling */
+    if (KIT) {
+      for (var hc = 0; hc < (IS_MOB ? 0 : 4); hc++) {
+        var ha = hc * 2.39996, hr = 5 + ((hc * 11) % 24), hy = 6 + 0.62 * Math.sqrt(Math.max(0, R * R - hr * hr)) - 1.6;
+        var hm = new THREE.Mesh(KIT.crystalGeometry(0.12 + (hc % 4) * 0.05, 0.8 + (hc % 5) * 0.35), KIT.crystalMaterial(cColors[hc % cColors.length], 0.6));
+        hm.rotation.x = Math.PI; hm.position.set(Math.cos(ha) * hr, hy, Math.sin(ha) * hr); scene.add(hm);
+      }
+    }
+    /* Lift the whole cavern's ambience — crystal mine glows */
+    scene.add(new THREE.AmbientLight(0x8a7ab8, 0.5));
+  } else {
+    /* Rock mine: gold veins in walls */
+    var veinMat=new THREE.MeshStandardMaterial({color:PAL.veinColor, emissive:PAL.veinEmissive, emissiveIntensity:PAL.veinEmissiveInt, metalness:0.9, roughness:0.35});
+    for(var vi=0;vi<14;vi++){
+      var va=Math.random()*Math.PI*2, vr=18+Math.random()*10;
+      var vein=new THREE.Mesh(new THREE.IcosahedronGeometry(0.2+Math.random()*0.25, 0), veinMat);
+      vein.position.set(Math.cos(va)*vr, 1+Math.random()*8, Math.sin(va)*vr); scene.add(vein);
+    }
+    /* Working-mine infrastructure: timber sets, rails, ore cars, lanterns, crates */
+    if (KIT) {
+      window.__caveLanterns = [];
+      var path = [[0,22],[0,17],[1.5,12],[3,7],[2,2],[-1,-3],[-4,-8]];
+      for (var pi = 0; pi < path.length - 1; pi++) {
+        var p0 = path[pi], p1 = path[pi+1], dx = p1[0]-p0[0], dz = p1[1]-p0[1], len = Math.hypot(dx, dz), ang = Math.atan2(dx, dz);
+        var rail = KIT.railSegment(len + 0.2, 0.9); rail.position.set((p0[0]+p1[0])/2, fbm((p0[0]+p1[0])*0.09,0,(p0[1]+p1[1])*0.09)*0.7, (p0[1]+p1[1])/2); rail.rotation.y = ang; scene.add(rail);
+        var ts = KIT.timberSet(3.4, 3.1); ts.position.set(p0[0], fbm(p0[0]*0.18,0,p0[1]*0.18)*0.7 - 0.1, p0[1]); ts.rotation.y = ang; scene.add(ts);
+        if (pi % 2 === 0) { var ln = KIT.hangingLantern(0xffa24a, 1.5, 11); ln.position.set(p0[0] + Math.cos(ang) * 0.9, 2.75, p0[1] - Math.sin(ang) * 0.9); scene.add(ln); window.__caveLanterns.push(ln); }
+      }
+      // ore cars sit on the rails: car travels along its local X, rails run along local Z → yaw = segmentAngle − 90°
+      function carOn(seg, t, loaded) { var a = path[seg], b = path[seg+1], ang = Math.atan2(b[0]-a[0], b[1]-a[1]);
+        var x = a[0] + (b[0]-a[0])*t, z = a[1] + (b[1]-a[1])*t, c = KIT.oreCar({ loaded: loaded, gauge: 0.9 });
+        c.position.set(x, fbm(x*0.09,0,z*0.09)*0.7 + 0.12, z); c.rotation.y = ang - Math.PI/2; scene.add(c); return c; }
+      carOn(1, 0.5, true); carOn(4, 0.4, false);
+      var crateMat = KIT.mat(KIT.tex.planks({ base: '#7a5a34', boards: 5 }), { roughness: 0.9 });
+      [[4.5,20,0.7],[5.2,19.2,0.55],[-3.5,15,0.65],[6.5,4,0.6]].forEach(function(c){ var cr = new THREE.Mesh(new THREE.BoxGeometry(c[2],c[2],c[2]), crateMat); cr.position.set(c[0], c[2]/2 + fbm(c[0]*0.18,0,c[1]*0.18)*0.7, c[1]); cr.rotation.y = c[0]; cr.castShadow = cr.receiveShadow = true; scene.add(cr); });
+      window.__caveMotes = KIT.dustMotes(scene, { x: -4, z: -8 }, 7, 18, 160, 0xffe0a8);
+    }
+  }
+
+  /* ── First-person controls ── */
+  var yaw=0, pitch=-0.05, keys={}, locked=false;
+  canvas.style.touchAction='none';
+  /* Same controls as the sand camp: click-and-drag to look, click/tap to act (no pointer lock) */
+  canvas.style.cursor='grab';
+  document.addEventListener('pointerlockchange', function(){
+    locked = document.pointerLockElement===canvas;
+    var ov = document.getElementById('cave-click-overlay');
+    if(ov) ov.style.display = locked ? 'none' : 'flex';
+  });
+  document.addEventListener('mousemove', function(e){ if(!locked) return; yaw -= e.movementX*0.0025; pitch = Math.max(-1.2, Math.min(0.9, pitch - e.movementY*0.0025)); });
+  /* ── Touch / pointer drag to look (mobile + unlocked desktop) ── */
+  (function(){
+    var drag=null;
+    canvas.addEventListener('pointerdown',function(e){
+      if(locked) return; // pointer-lock handles desktop look
+      if(drag) return;   // already tracking a finger
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()}; canvas.style.cursor='grabbing';
+      try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    canvas.addEventListener('pointermove',function(e){
+      if(locked||!drag||e.pointerId!==drag.id) return;
+      yaw  -= (e.clientX-drag.x)*0.0042;
+      pitch  = Math.max(-1.2,Math.min(0.9, pitch-(e.clientY-drag.y)*0.003));
+      drag.x=e.clientX; drag.y=e.clientY;
+    });
+    canvas.addEventListener('pointerup',    function(e){
+      if(drag&&e.pointerId===drag.id){
+        var tap=Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<10 && performance.now()-drag.t<400;
+        drag=null; canvas.style.cursor='grab';
+        if(tap && window.CaveExp && window.CaveExp.onAction){ var r=canvas.getBoundingClientRect(); window.CaveExp.onAction(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); }
+      } });
+    canvas.addEventListener('pointercancel',function(){ drag=null; canvas.style.cursor='grab'; });
+  })();
+  window.addEventListener('keydown', function(e){ if(/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'')) return; keys[e.key.toLowerCase()]=true; });
+  window.addEventListener('keyup',   function(e){ keys[e.key.toLowerCase()]=false; });
+  window.addEventListener('resize',  function(){ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.fov=fovFor(); camera.updateProjectionMatrix(); });
+
+  /* ── Expose CaveExp globally so cave-mine-gameplay.js can hook in ── */
+  window.CaveExp = {
+    THREE: THREE, scene: scene, camera: camera, renderer: renderer,
+    MINE_TYPE: MINE_TYPE, PLOT_ID: PLOT_ID, RETURN_URL: RETURN_URL, IS_CRYSTAL: IS_CRYSTAL,
+    crystalLights: [], obstacles: OBSTACLES, shell: shell, R: R,
+    wallRadius: wallRadius,   // radius of the cavern wall at angle a (x = sin a·r, z = −cos a·r)
+    maxRadiusAt: null,        // gameplay hook: function(x, z) → allowed radius at this spot (entrances)
+    getYaw: function(){ return yaw; },
+    setYaw: function(v){ yaw = v; },
+    isLocked: function(){ return locked; },
+    torchScale: 1,          // gameplay dims the torch inside tunnels so lanterns matter
+    constrain: null,        // gameplay hook: function(prevX, prevZ) → true when it handled collision
+    onAction: null,         // gameplay hook: click / tap at normalised screen coords
+    /* Gameplay scripts register an update callback here: */
+    onUpdate: null
+  };
+
+  /* ── Render loop ── */
+  var clock = new THREE.Clock();
+  function loop(){
+    requestAnimationFrame(loop);
+    var dt = Math.min(0.05, clock.getDelta()), now=performance.now();
+    var mx=0, mz=0;
+    if(keys['w']||keys['arrowup']) mz-=1; if(keys['s']||keys['arrowdown']) mz+=1;
+    if(keys['a']||keys['arrowleft']) mx-=1; if(keys['d']||keys['arrowright']) mx+=1;
+    /* Mobile joystick injection from cave-mine-gameplay.js */
+    if(window._caveJoyDx) mx+=window._caveJoyDx;
+    if(window._caveJoyDy) mz-=window._caveJoyDy;
+    var ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; }
+    var sp=6.2*(window.__caveSpeedMult||1)*dt, sy=Math.sin(yaw), cy=Math.cos(yaw), prevX=camera.position.x, prevZ=camera.position.z;
+    // forward = (-sin yaw, -cos yaw), right = (cos yaw, -sin yaw); mz<0 means forward
+    camera.position.x += (mx*cy + mz*sy)*sp;
+    camera.position.z += (-mx*sy + mz*cy)*sp;
+    var handled = window.CaveExp.constrain ? window.CaveExp.constrain(prevX, prevZ) : false;
+    /* Solid props: slide around them instead of walking through */
+    if (!handled) for (var oi = 0; oi < OBSTACLES.length; oi++) { var ob = OBSTACLES[oi], odx = camera.position.x - ob.x, odz = camera.position.z - ob.z, od = Math.hypot(odx, odz);
+      if (od < ob.r && od > 1e-4) { camera.position.x = ob.x + odx / od * ob.r; camera.position.z = ob.z + odz / od * ob.r; } }
+    /* Clamp inside cavern */
+    var rr=Math.hypot(camera.position.x, camera.position.z);
+    var maxR = window.CaveExp.maxRadiusAt ? window.CaveExp.maxRadiusAt(camera.position.x, camera.position.z) : Math.min(R-4, wallRadius(Math.atan2(camera.position.x, -camera.position.z)) - 1.5);
+    if(!handled && rr>maxR){ var ss=maxR/rr; camera.position.x*=ss; camera.position.z*=ss; }
+    camera.position.y = 2.2;
+    var euler=new THREE.Euler(pitch, yaw, 0, 'YXZ'); camera.quaternion.setFromEuler(euler);
+    /* Torch follows camera with flicker */
+    var fk = 0.85 + Math.sin(now*0.017)*0.09 + Math.sin(now*0.043)*0.05;
+    var fwd=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+    torch.position.copy(camera.position).addScaledVector(fwd, 1.5); torch.position.y += 0.4; torch.intensity=PAL.torchInt*fk*(window.CaveExp.torchScale==null?1:window.CaveExp.torchScale);
+    torch2.position.copy(torch.position); torch2.intensity=PAL.torch2Int*fk*(window.CaveExp.torchScale==null?1:window.CaveExp.torchScale);
+    /* Lantern flicker + floating dust in the light shaft */
+    if (window.__caveLanterns) for (var li2 = 0; li2 < window.__caveLanterns.length; li2++) { var L2 = window.__caveLanterns[li2].userData; if (L2 && L2.light) L2.light.intensity = L2.base * (0.85 + Math.sin(now*0.013 + li2*1.7)*0.08 + Math.sin(now*0.041 + li2)*0.05); }
+    if (window.__caveMotes) window.__caveMotes.update(now);
+    /* Pulse crystal lights */
+    var cl=window.CaveExp.crystalLights;
+    for(var cli=0;cli<cl.length;cli++){
+      var item=cl[cli]; item.light.intensity = 0.6 + 0.35*Math.sin(now*0.003 + item.phase*2.1);
+    }
+    /* Gameplay update hook */
+    if(window.CaveExp.onUpdate) window.CaveExp.onUpdate(dt, now, camera.position, yaw, pitch);
+    renderer.render(scene, camera);
+  }
+  loop();
+})();
+</script>
+<!-- Cave mining gameplay layer — adds ore veins, HUD, dig/sell mechanics.
+     ?v= cache-buster: bump on deploy so players never run stale gameplay JS. -->
+<script src="./cave-tunnels.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./cave-mine-gameplay.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./tm-usd.js?v=tm-20261128-1517-c66db4a" defer></script>
+  <script src="./tm-bugs.js?v=tm-20261128-1517-c66db4a" defer></script>
+<script src="./tm-update-check.js?v=tm-20261128-1517-c66db4a" defer></script>
+</body>
+</html>

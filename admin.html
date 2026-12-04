@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<!-- RootIB: RB-20260404141333-A3F7C2D1 -->
+<html lang="en">
+<head>
+<script src="./tm-storage-guard.js?v=tm-20261128-1517-c66db4a"></script>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="rootib" content="RootIB: RB-20260404141333-A3F7C2D1">
+  <title>TerraFormer — Admin</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png?v=2" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#060810;color:#ddd;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;min-height:100vh;}
+    a{color:#ffd700;text-decoration:none;}a:hover{text-decoration:underline;}
+    /* ── Header ── */
+    #adm-header{background:rgba(5,6,8,0.98);border-bottom:2px solid rgba(255,215,0,0.4);
+      padding:14px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;}
+    #adm-header h1{color:#ffd700;font-size:18px;font-weight:800;letter-spacing:1px;}
+    #adm-header .adm-badge{background:rgba(255,100,0,0.2);border:1px solid rgba(255,100,0,0.6);
+      color:#ff8040;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;}
+    #adm-user-info{margin-left:auto;color:#aaa;font-size:12px;}
+    #adm-logout-btn{background:none;border:1px solid rgba(255,80,80,0.5);color:#ff8080;
+      border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+    /* ── Login ── */
+    #adm-login-screen{display:flex;align-items:center;justify-content:center;
+      min-height:100vh;background:#060810;}
+    #adm-login-card{width:min(400px,94vw);background:#0a0d14;
+      border:1px solid rgba(255,215,0,0.45);border-radius:16px;padding:32px 28px;}
+    #adm-login-card h2{color:#ffd700;font-size:20px;font-weight:800;text-align:center;margin-bottom:6px;}
+    .adm-sub{color:#888;font-size:12px;text-align:center;margin-bottom:20px;}
+    .adm-label{color:#888;font-size:11px;margin-bottom:4px;display:block;}
+    .adm-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,215,0,0.25);
+      border-radius:8px;padding:10px 12px;color:#fff;font-size:14px;margin-bottom:12px;outline:none;}
+    .adm-input:focus{border-color:rgba(255,215,0,0.7);}
+    .adm-btn{background:linear-gradient(135deg,#1a0a00,#3d2000);border:1px solid rgba(255,215,0,0.7);
+      color:#ffd700;border-radius:8px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;
+      transition:opacity 0.2s;width:100%;}
+    .adm-btn:hover{opacity:0.85;}
+    .adm-btn.small{width:auto;padding:7px 14px;font-size:12px;}
+    .adm-btn.danger{border-color:rgba(200,60,60,0.7);color:#ff6060;background:rgba(60,0,0,0.5);}
+    .adm-btn.green{border-color:rgba(50,205,50,0.7);color:#32cd32;background:rgba(0,40,0,0.5);}
+    .adm-btn.blue{border-color:rgba(60,120,255,0.7);color:#60a0ff;background:rgba(0,20,60,0.5);}
+    .adm-btn:disabled{opacity:0.4;cursor:not-allowed;}
+    .adm-err{color:#ff6060;font-size:12px;text-align:center;margin-top:8px;min-height:16px;}
+    /* ── Main layout ── */
+    #adm-main{display:none;padding:16px 20px 40px;}
+    /* ── Tabs ── */
+    .adm-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid rgba(255,215,0,0.2);padding-bottom:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;flex-wrap:nowrap;}
+    .adm-tabs .adm-tab{flex:0 0 auto;white-space:nowrap;}
+    @media(max-width:700px){.adm-tabs{flex-wrap:wrap;gap:4px;border-bottom:0}.adm-tabs .adm-tab{padding:8px 10px;font-size:12px;border-radius:8px;border:1px solid rgba(255,215,0,.15)}}
+    .adm-tab{padding:10px 18px;cursor:pointer;color:#888;border-radius:8px 8px 0 0;font-weight:600;
+      border:1px solid transparent;border-bottom:none;font-size:13px;background:transparent;
+      transition:color 0.2s,background 0.2s;}
+    .adm-tab.active{color:#ffd700;background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);}
+    .adm-tab:hover:not(.active){color:#ccc;}
+    .adm-tab-body{display:none;}
+    .adm-tab-body.active{display:block;}
+    /* ── Cards / tables ── */
+    .adm-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,215,0,0.15);
+      border-radius:10px;padding:16px;margin-bottom:14px;}
+    .adm-card h3{color:#ffd700;font-size:14px;font-weight:700;margin-bottom:10px;}
+    .adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;}
+    .adm-stat{background:rgba(0,0,0,0.3);border:1px solid rgba(255,215,0,0.15);border-radius:8px;
+      padding:12px;text-align:center;}
+    .adm-stat-val{color:#ffd700;font-size:22px;font-weight:800;}
+    .adm-stat-lbl{color:#888;font-size:11px;margin-top:3px;}
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th{color:#888;font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle;}
+    tr:hover td{background:rgba(255,255,255,0.03);}
+    .badge-ok{color:#32cd32;}.badge-pending{color:#ffd700;}.badge-rejected{color:#ff6060;}
+    .badge-processed{color:#60a0ff;}
+    /* ── Wallet section ── */
+    .adm-wallet-card{background:linear-gradient(135deg,rgba(180,60,255,0.08),rgba(0,0,0,0.3));
+      border:1px solid rgba(180,60,255,0.35);border-radius:12px;padding:18px;margin-bottom:14px;}
+    .adm-wallet-addr{font-size:11px;word-break:break-all;color:#aaa;margin:4px 0 12px;}
+    .adm-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+    /* ── Status toast ── */
+    #adm-toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+      background:rgba(20,120,40,0.95);color:#fff;padding:10px 22px;border-radius:20px;
+      font-size:13px;font-weight:700;z-index:9999;pointer-events:none;opacity:0;
+      transition:opacity 0.35s;display:none;}
+    /* ── Edit modal ── */
+    #adm-edit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:500;
+      align-items:center;justify-content:center;}
+    #adm-edit-overlay.open{display:flex;}
+    #adm-edit-modal{background:#0a0d14;border:1px solid rgba(255,215,0,0.4);border-radius:14px;
+      padding:24px;width:min(440px,95vw);max-height:80vh;overflow-y:auto;}
+    #adm-edit-modal h3{color:#ffd700;font-size:15px;font-weight:800;margin-bottom:14px;}
+    .adm-edit-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+    .adm-edit-row label{width:110px;flex-shrink:0;color:#888;font-size:12px;}
+    .adm-edit-row input{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,215,0,0.25);
+      border-radius:6px;padding:8px 10px;color:#fff;font-size:13px;outline:none;}
+    .adm-edit-row input:focus{border-color:rgba(255,215,0,0.7);}
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,215,0,0.3);
+      border-top-color:#ffd700;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    textarea.adm-input{display:block;}
+    .du-entry{background:rgba(255,255,255,0.04);border:1px solid rgba(255,215,0,0.15);border-radius:10px;
+      padding:14px 16px;margin-bottom:12px;}
+    .du-entry-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+    .du-entry-title{color:#ffd700;font-size:14px;font-weight:700;}
+    .du-entry-meta{color:#888;font-size:11px;}
+    .du-entry-body{color:#ccc;font-size:12px;white-space:pre-wrap;word-break:break-word;margin-top:6px;line-height:1.55;}
+    .du-del-btn{margin-left:auto;background:none;border:1px solid rgba(255,80,80,0.4);color:#ff8080;
+      border-radius:5px;padding:3px 9px;font-size:11px;cursor:pointer;}
+    .du-del-btn:hover{background:rgba(255,80,80,0.15);}
+  </style>
+</head>
+<body>
+
+<!-- ── Login Screen ── -->
+<div id="adm-login-screen">
+  <div id="adm-login-card">
+    <h2>⛏️ TerraMine Admin</h2>
+    <p class="adm-sub">Sign in with your admin account to access the dashboard</p>
+    <label class="adm-label">Email</label>
+    <input class="adm-input" id="adm-email" type="email" placeholder="admin" autocomplete="username"/>
+    <label class="adm-label">Password</label>
+    <input class="adm-input" id="adm-pass" type="password" placeholder="Password" autocomplete="current-password"/>
+    <button class="adm-btn" id="adm-login-btn">Sign In as Admin</button>
+    <div class="adm-err" id="adm-login-err"></div>
+  </div>
+</div>
+
+<!-- ── Main Dashboard ── -->
+<div id="adm-main" style="display:none;">
+  <div id="adm-header">
+    <h1>⛏️ TerraMine — Admin</h1>
+    <span class="adm-badge">ADMIN</span>
+    <span id="adm-user-info" style="font-size:12px;color:#aaa;"></span>
+    <button id="adm-logout-btn" class="adm-btn small danger" style="margin-left:8px;">Sign Out</button>
+  </div>
+
+  <div style="padding:16px 20px 40px;">
+    <div class="adm-tabs">
+      <button class="adm-tab active" data-tab="overview">📊 Overview</button>
+      <button class="adm-tab" data-tab="players">👥 Players</button>
+      <button class="adm-tab" data-tab="plots">🗺️ Plots</button>
+      <button class="adm-tab" data-tab="withdrawals">💸 Withdrawals</button>
+      <button class="adm-tab" data-tab="wallet">⚡ Distributor Wallet</button>
+      <button class="adm-tab" data-tab="agents">🤖 Agents &amp; Health</button>
+      <button class="adm-tab" data-tab="backup">💾 Backup &amp; Restore</button>
+      <button class="adm-tab" data-tab="antifraud">🛡️ Anti-Fraud</button>
+      <button class="adm-tab" data-tab="devupdates">📋 Dev Updates</button>
+      <!-- Deploy tab retired: TerraFormer.Online deploys straight from its own GitHub repo (see LAUNCH_CHECKLIST.md) -->
+      <button class="adm-tab" data-tab="database">🗄️ Database</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div id="tab-overview" class="adm-tab-body active">
+      <div class="adm-grid" id="adm-summary-grid">
+        <div class="adm-stat"><div class="adm-stat-val" id="stat-players">—</div><div class="adm-stat-lbl">Players</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="stat-plots">—</div><div class="adm-stat-lbl">Plots Claimed</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="stat-pending-wd">—</div><div class="adm-stat-lbl">Pending Withdrawals</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="stat-okk-ingame">—</div><div class="adm-stat-lbl">ARAYA Energy (⚡) In-Game (total)</div></div>
+      </div>
+      <div class="adm-card">
+        <h3>⚡ ARAYA Energy (⚡) Distributor Wallet</h3>
+        <div class="adm-wallet-addr" id="ov-wallet-addr">Loading…</div>
+        <div class="adm-row">
+          <div>ARAYA Energy (⚡): <strong id="ov-okk-bal" style="color:#c060ff;">—</strong></div>
+          <div>SOL: <strong id="ov-sol-bal" style="color:#00e6a0;">—</strong></div>
+          <button class="adm-btn small blue" id="ov-refresh-btn">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="adm-card">
+        <h3>⚠️ Pending Withdrawals (quick view)</h3>
+        <div id="ov-pending-list" style="color:#888;text-align:center;padding:10px;">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Players Tab -->
+    <div id="tab-players" class="adm-tab-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <input class="adm-input" id="adm-player-search" placeholder="Filter by name/email…"
+          style="max-width:280px;margin-bottom:0;"/>
+        <button class="adm-btn small" id="adm-players-refresh">↻ Refresh</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="adm-players-table">
+          <thead>
+            <tr>
+              <th>User</th><th>Email</th><th>Lv</th><th>XP</th>
+              <th>Gold</th><th>ARAYA Energy (⚡)</th><th>Plots</th><th>Joined</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adm-players-tbody"><tr><td colspan="9" style="text-align:center;color:#888;padding:20px;">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Plots Tab -->
+    <div id="tab-plots" class="adm-tab-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <input class="adm-input" id="adm-plot-search" placeholder="Filter by plot ID or owner…"
+          style="max-width:280px;margin-bottom:0;"/>
+        <span id="adm-plots-count" style="color:#888;font-size:12px;"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="adm-plots-table">
+          <thead>
+            <tr>
+              <th>Plot ID</th><th>Owner</th><th>Type</th><th>State</th>
+              <th>Score</th><th>Region</th><th>Claimed</th>
+            </tr>
+          </thead>
+          <tbody id="adm-plots-tbody"><tr><td colspan="7" style="text-align:center;color:#888;padding:20px;">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Withdrawals Tab -->
+    <div id="tab-withdrawals" class="adm-tab-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
+        <select class="adm-input" id="adm-wd-filter" style="max-width:160px;margin-bottom:0;padding:8px 10px;">
+          <option value="">All statuses</option>
+          <option value="pending" selected>Pending</option>
+          <option value="processed">Processed</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button class="adm-btn small" id="adm-wd-refresh">↻ Refresh</button>
+        <span id="adm-wd-count" style="color:#888;font-size:12px;"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Player</th><th>Amount</th><th>Destination Wallet</th>
+              <th>Status</th><th>Submitted</th><th>Tx</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adm-wd-tbody"><tr><td colspan="7" style="text-align:center;color:#888;padding:20px;">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Distributor Wallet Tab -->
+    <div id="tab-wallet" class="adm-tab-body">
+      <div class="adm-wallet-card">
+        <div style="color:#c060ff;font-size:16px;font-weight:800;">⚡ ARAYA Energy (⚡) Distributor Wallet</div>
+        <div class="adm-wallet-addr" id="wt-addr">5cEViMoVC383m92PhLxKRjUQUmLtktCWd2TDxYmKrajN</div>
+        <div class="adm-row">
+          <div style="font-size:14px;">ARAYA Energy (⚡) Balance: <strong id="wt-okk-bal" style="color:#c060ff;">—</strong></div>
+          <div style="font-size:14px;">SOL Balance: <strong id="wt-sol-bal" style="color:#00e6a0;">—</strong></div>
+          <button class="adm-btn small blue" id="wt-refresh-btn">↻ Refresh Balance</button>
+        </div>
+        <div id="wt-pk-status" style="color:#888;font-size:11px;margin-top:4px;"></div>
+        <a id="wt-explorer-link" href="https://solscan.io/account/5cEViMoVC383m92PhLxKRjUQUmLtktCWd2TDxYmKrajN"
+           target="_blank" rel="noopener noreferrer" style="font-size:11px;display:inline-block;margin-top:4px;">
+          ↗ View on Solscan
+        </a>
+      </div>
+
+      <div class="adm-card">
+        <h3>📤 Send ARAYA Energy (⚡) from Distributor Wallet</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:12px;">
+          Sends ARAYA Energy (⚡) from the distributor wallet to any Solana address.
+          Requires <code style="color:#ffd700;">OKK_DISTRIBUTOR_PRIVATE_KEY</code> to be set in Railway environment variables.
+        </p>
+        <div class="adm-row">
+          <input class="adm-input" id="wt-send-addr" placeholder="Destination Solana address" style="flex:2;margin-bottom:0;"/>
+          <input class="adm-input" id="wt-send-amt" type="number" min="0.000001" step="any" placeholder="ARAYA Energy (⚡) amount" style="flex:1;margin-bottom:0;"/>
+          <button class="adm-btn small green" id="wt-send-btn">Send ARAYA Energy (⚡)</button>
+        </div>
+        <div id="wt-send-result" style="margin-top:8px;font-size:12px;min-height:16px;"></div>
+      </div>
+
+      <div class="adm-card">
+        <h3>ℹ️ Setup Instructions</h3>
+        <ol style="color:#aaa;font-size:12px;line-height:1.8;padding-left:18px;">
+          <li>Export your Solflare wallet's private key for the distributor address (5cEViMoVC383m92PhLxKRjUQUmLtktCWd2TDxYmKrajN).</li>
+          <li>In your Railway project, add an environment variable: <code style="color:#ffd700;">OKK_DISTRIBUTOR_PRIVATE_KEY</code> = (base58-encoded private key).</li>
+          <li>Also optionally set <code style="color:#ffd700;">SOLANA_RPC_URL</code> to a faster RPC endpoint (e.g., Helius, QuickNode).</li>
+          <li>The backend will use these credentials to automatically send ARAYA Energy (⚡) for approved withdrawal requests.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Agents & Health Tab -->
+    <div id="tab-agents" class="adm-tab-body">
+      <div class="adm-grid">
+        <div class="adm-stat"><div class="adm-stat-val" id="ag-npc-count">—</div><div class="adm-stat-lbl">NPC Play-testers</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="ag-health-status">—</div><div class="adm-stat-lbl">Health Status</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="ag-fail-count">—</div><div class="adm-stat-lbl">Failed Checks</div></div>
+        <div class="adm-stat"><div class="adm-stat-val" id="ag-alert-count">—</div><div class="adm-stat-lbl">Open Errors</div></div>
+      </div>
+      <div class="adm-card" id="ag-metrics-card">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;flex:1">📈 Server health <span style="color:#888;font-size:12px;font-weight:400">(game-api, per route)</span></h3>
+          <select id="ag-metrics-win" class="adm-input" style="width:auto;margin:0"><option value="15">15 min</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option></select>
+          <button class="adm-btn small" id="ag-metrics-refresh">↻</button></div>
+        <div id="ag-metrics-body" style="margin-top:8px;color:#888">Loading…</div>
+      </div>
+
+      <div class="adm-card">
+        <h3>🤖 NPC Agent Control</h3>
+        <div class="adm-row" style="margin-bottom:10px;">
+          <span style="color:#888;font-size:12px;">Status: <strong id="ag-npc-enabled" style="color:#ffd700;">loading…</strong></span>
+          <span style="color:#888;font-size:12px;margin-left:16px;">Last tick: <span id="ag-last-tick" style="color:#aaa;">—</span></span>
+          <button class="adm-btn small green" id="ag-enable-btn">Enable NPCs</button>
+          <button class="adm-btn small danger" id="ag-disable-btn">Disable NPCs</button>
+          <button class="adm-btn small blue" id="ag-refresh-btn">↻ Refresh</button>
+        </div>
+        <p style="color:#888;font-size:12px;margin-bottom:10px;">
+          8 NPC play-testers live near Clark Fork: they claim land, mine, pan, prospect, list plots, chat and browse — through the same
+          game API real players use — every 5 minutes. Anything that breaks for them lands in the Error Log below, together with
+          server errors and errors from players' browsers.
+        </p>
+        <div id="ag-npc-list" style="color:#888;font-size:12px;">Loading NPC list…</div>
+      </div>
+
+      <div class="adm-card">
+        <h3>🩺 Game Mechanics Health</h3>
+        <div style="color:#888;font-size:12px;margin-bottom:8px;">Last check: <span id="ag-health-ts">—</span></div>
+        <div id="ag-health-checks" style="color:#888;font-size:12px;">Loading…</div>
+      </div>
+
+      <div class="adm-card" id="ag-alerts-card">
+        <h3>⚠️ Error Log (NPCs · server · players' browsers)</h3>
+        <div id="ag-alerts-list" style="color:#888;font-size:12px;">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Backup & Restore Tab -->
+    <div id="tab-backup" class="adm-tab-body">
+      <div class="adm-card">
+        <h3>💾 Export Game Data</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:12px;">
+          Downloads a sanitized snapshot of all player accounts and claimed plots.
+          Passwords are redacted for safety. Store this file somewhere secure —
+          you can use it to restore player progress if the server is ever redeployed.
+        </p>
+        <button class="adm-btn green small" id="bk-export-btn">⬇️ Export Data Now</button>
+        <div id="bk-export-status" style="margin-top:8px;font-size:12px;color:#aaa;"></div>
+      </div>
+
+      <div class="adm-card">
+        <h3>📥 Import / Restore Data</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:12px;">
+          Paste a previously exported JSON backup below, then click Restore.
+          Existing account passwords are preserved; only game-progress fields are
+          overwritten from the backup.
+        </p>
+        <textarea id="bk-import-text" rows="10"
+          placeholder='Paste exported JSON here (the full {"exportedAt":…,"players":{…},"plots":{…}} object)'
+          style="width:100%;background:rgba(0,0,0,0.4);color:#eee;border:1px solid rgba(255,200,0,0.3);border-radius:6px;padding:10px;font-family:monospace;font-size:11px;resize:vertical;box-sizing:border-box;"></textarea>
+        <div style="margin-top:10px;">
+          <button class="adm-btn small" id="bk-import-btn" style="background:rgba(255,100,0,0.2);border-color:rgba(255,100,0,0.5);">📥 Restore from Backup</button>
+        </div>
+        <div id="bk-import-status" style="margin-top:8px;font-size:12px;color:#aaa;"></div>
+      </div>
+
+      <div class="adm-card">
+        <h3>ℹ️ Data Loss Prevention</h3>
+        <p style="color:#888;font-size:12px;">
+          Player data is stored on the backend server's filesystem. When the server is redeployed
+          the filesystem resets and <strong style="color:#ffd700;">all progress since the last git commit is lost</strong>.
+        </p>
+        <p style="color:#888;font-size:12px;margin-top:8px;">
+          <strong style="color:#32cd32;">Primary protection (encrypted Gist):</strong> Set
+          <code style="color:#ffd700;">CFG_DATA_ENC_KEY</code> in Railway service variables.
+          The server will automatically back up all player data (including passwords) to a private
+          GitHub Gist after every write, and restore it on startup after a redeploy.
+        </p>
+        <p style="color:#888;font-size:12px;margin-top:8px;">
+          <strong style="color:#aaa;">Generate the key:</strong>
+          <code style="color:#ffd700;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;">node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>
+        </p>
+        <p style="color:#888;font-size:12px;margin-top:8px;">
+          <strong style="color:#aaa;">Secondary protection (sanitized backup):</strong> Set the
+          <code style="color:#ffd700;">CFG_BACKEND_URL</code> and
+          <code style="color:#ffd700;">CFG_ADMIN_USER_ID</code>
+          GitHub Secrets so the automated
+          <em>Backup TerraMine Game Data</em> workflow exports a snapshot every 6 hours.
+          This backup does not include passwords.
+        </p>
+      </div>
+
+      <div class="adm-card">
+        <h3>🔐 Encrypted Gist Backup</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:12px;">
+          Status of the primary encrypted backup (requires <code>CFG_DATA_ENC_KEY</code> + <code>AGENTR</code> in Railway).
+        </p>
+        <div id="gist-status-display" style="font-size:12px;color:#aaa;background:rgba(0,0,0,0.3);padding:10px;border-radius:6px;margin-bottom:12px;">
+          Loading…
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="adm-btn small" id="gist-status-btn">🔄 Check Status</button>
+          <button class="adm-btn green small" id="gist-backup-btn">⬆️ Backup Now</button>
+          <button class="adm-btn small" id="gist-restore-btn" style="background:rgba(255,100,0,0.2);border-color:rgba(255,100,0,0.5);">⬇️ Restore from Gist</button>
+        </div>
+        <div id="gist-action-status" style="margin-top:8px;font-size:12px;color:#aaa;"></div>
+      </div>
+    </div>
+
+    <!-- Anti-Fraud Tab -->
+    <div id="tab-antifraud" class="adm-tab-body">
+      <div class="adm-card">
+        <h3>🛡️ Flagged &amp; Suspended Players</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:12px;">
+          Players are automatically flagged when the anti-fraud system detects suspicious signals
+          (shared IP, shared device fingerprint, datacenter/VPN IP, GPS spoof, or automated browser).
+          Trust scores range from 0 (banned) to 100 (fully trusted).
+          Players below 40 receive 50% reduced rewards; players at 0-10 are auto-suspended.
+        </p>
+        <button class="adm-btn small" id="af-refresh-btn">🔄 Refresh List</button>
+        <div id="af-status" style="margin-top:8px;font-size:12px;color:#aaa;"></div>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table id="af-flagged-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Trust</th>
+                <th>Banned?</th>
+                <th>Flags</th>
+                <th>Reg IP</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="af-flagged-tbody">
+              <tr><td colspan="6" style="color:#888;text-align:center;">Click Refresh to load</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deploy to GitHub Pages Tab -->
+    <div id="tab-deploy" class="adm-tab-body">
+      <div class="adm-card">
+        <h3>🚀 Deploy to GitHub Pages</h3>
+        <p style="color:#888;font-size:12px;margin-bottom:10px;">
+          Copies files from this repo (<strong style="color:#ffd700;">barbrickdesign/clarkForkGold</strong>)
+          directly to the live Pages repo
+          (<strong style="color:#ffd700;">barbrickdesign/barbrickdesign.github.io</strong>)
+          via the GitHub API. No more copy-pasting!
+        </p>
+        <div id="deploy-token-status" style="font-size:12px;margin-bottom:14px;padding:8px 12px;background:rgba(0,0,0,0.35);border-radius:6px;">
+          <span class="spinner"></span> Checking configuration…
+        </div>
+        <div id="deploy-file-list" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <button class="adm-btn green small" id="deploy-all-btn" disabled>🚀 Deploy All Files</button>
+          <button class="adm-btn blue small" id="deploy-selected-btn" disabled>📂 Deploy Selected</button>
+          <button class="adm-btn small" id="deploy-refresh-btn">↻ Refresh</button>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="adm-label">Custom commit message (optional)</label>
+          <input class="adm-input" id="deploy-commit-msg" type="text"
+            placeholder="Deploy from TerraMine admin"
+            style="max-width:480px;margin-bottom:0;"/>
+        </div>
+        <div id="deploy-progress" style="margin-top:12px;font-size:12px;"></div>
+      </div>
+
+      <div class="adm-card">
+        <h3>⚙️ Setup Instructions</h3>
+        <ol style="color:#aaa;font-size:12px;line-height:2;padding-left:18px;">
+          <li>Go to <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer" style="color:#ffd700;">GitHub → Settings → Fine-grained tokens</a> and create a new token.</li>
+          <li>Set <strong style="color:#fff;">Repository access</strong> to <em>barbrickdesign/barbrickdesign.github.io</em> only.</li>
+          <li>Grant <strong style="color:#fff;">Contents: Read and write</strong> permission.</li>
+          <li>Copy the token and add it to your Railway service as:<br>
+            <code style="color:#ffd700;background:rgba(0,0,0,0.4);padding:2px 8px;border-radius:4px;">CFG_DEPLOY_TOKEN</code> = (your fine-grained PAT)</li>
+          <li>Redeploy Railway so the new env var is picked up, then return here.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Dev Updates Tab -->
+    <div id="tab-devupdates" class="adm-tab-body">
+      <div class="adm-card" style="margin-bottom:18px;">
+        <h3>✏️ Post a New Update</h3>
+        <div style="margin-bottom:8px;">
+          <label class="adm-label">Title</label>
+          <input class="adm-input" id="du-title" type="text" placeholder="e.g. v1.4 — New prospecting mechanics" maxlength="200" style="margin-bottom:8px;"/>
+          <label class="adm-label">Details (optional)</label>
+          <textarea id="du-body" class="adm-input" rows="4" maxlength="4000"
+            style="resize:vertical;font-family:inherit;line-height:1.5;"
+            placeholder="Describe the change, fix, or new feature…"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <button class="adm-btn small green" id="du-post-btn">🚀 Post Update</button>
+          <span id="du-post-status" style="font-size:12px;color:#aaa;"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:#ffd700;font-size:14px;font-weight:700;margin:0;">📋 Update History</h3>
+        <button class="adm-btn small blue" id="du-refresh-btn">↻ Refresh</button>
+      </div>
+      <div id="du-list" style="color:#888;text-align:center;padding:20px;">Click Refresh to load</div>
+    </div>
+
+    <!-- Database Tab -->
+    <div id="tab-database" class="adm-tab-body">
+      <!-- Connection status -->
+      <div class="adm-card" id="db-status-card">
+        <h3>🗄️ Supabase Connection</h3>
+        <div id="db-conn-status" style="font-size:13px;color:#aaa;padding:8px 0;">
+          <span class="spinner"></span> Checking…
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="adm-btn small blue" id="db-refresh-btn">↻ Refresh Status</button>
+          <button class="adm-btn small green" id="db-sync-btn">⬆️ Sync All Data to Supabase</button>
+        </div>
+        <div id="db-sync-status" style="margin-top:8px;font-size:12px;color:#aaa;min-height:14px;"></div>
+      </div>
+
+      <!-- Table row counts -->
+      <div class="adm-card">
+        <h3>📊 Table Stats</h3>
+        <div class="adm-grid" id="db-table-stats-grid">
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-game_data">—</div><div class="adm-stat-lbl">game_data (KV)</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-players">—</div><div class="adm-stat-lbl">players</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-plots">—</div><div class="adm-stat-lbl">plots</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-dev_updates">—</div><div class="adm-stat-lbl">dev_updates</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-tm_withdrawals">—</div><div class="adm-stat-lbl">Energy withdrawals</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-tm_error_log">—</div><div class="adm-stat-lbl">Error log</div></div>
+          <div class="adm-stat"><div class="adm-stat-val" id="dbs-tm_purchases">—</div><div class="adm-stat-lbl">Purchases</div></div>
+        </div>
+      </div>
+
+      <!-- Table viewer -->
+      <div class="adm-card">
+        <h3>🔍 Table Viewer</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <select class="adm-input" id="db-table-select" style="max-width:220px;margin-bottom:0;padding:8px 10px;">
+            <option value="game_data">game_data (KV store)</option>
+            <option value="players">players</option>
+            <option value="plots">plots</option>
+            <option value="dev_updates">dev_updates</option>
+            <option value="tm_withdrawals">tm_withdrawals (Energy cash-outs)</option>
+            <option value="tm_error_log">tm_error_log</option>
+            <option value="tm_purchases">tm_purchases (tools &amp; upgrades bought)</option>
+            <option value="tm_economy_log">tm_economy_log (auto-regulator)</option>
+          </select>
+          <input class="adm-input" id="db-table-limit" type="number" min="1" max="100" value="25"
+            style="max-width:80px;margin-bottom:0;" placeholder="Limit"/>
+          <button class="adm-btn small" id="db-query-btn">▶ Query</button>
+          <span id="db-query-count" style="color:#888;font-size:12px;"></span>
+        </div>
+        <div id="db-table-result" style="overflow-x:auto;font-size:12px;min-height:60px;">
+          <span style="color:#666;">Select a table and click Query.</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center;">
+          <button class="adm-btn small" id="db-prev-btn" disabled>◀ Prev</button>
+          <span id="db-page-info" style="color:#888;font-size:12px;">Page 1</span>
+          <button class="adm-btn small" id="db-next-btn" disabled>Next ▶</button>
+        </div>
+      </div>
+
+      <!-- OAuth 2.1 / OIDC Endpoints -->
+      <div class="adm-card">
+        <h3>🔑 OAuth 2.1 / OIDC Endpoints</h3>
+        <p style="font-size:12px;color:#aaa;margin:0 0 12px;">
+          Share these with third-party applications that need to integrate with your Supabase identity provider.
+        </p>
+        <div id="db-oauth-status" style="font-size:12px;color:#aaa;margin-bottom:10px;">
+          <span class="spinner"></span> Loading…
+        </div>
+        <div id="db-oauth-endpoints" style="display:none;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:6px 8px;color:#ffd700;border-bottom:1px solid rgba(255,215,0,0.2);white-space:nowrap;">Endpoint</th>
+                <th style="text-align:left;padding:6px 8px;color:#ffd700;border-bottom:1px solid rgba(255,215,0,0.2);">URL</th>
+                <th style="padding:6px 8px;border-bottom:1px solid rgba(255,215,0,0.2);"></th>
+              </tr>
+            </thead>
+            <tbody id="db-oauth-rows"></tbody>
+          </table>
+        </div>
+        <button class="adm-btn small blue" id="db-oauth-refresh-btn" style="margin-top:10px;">↻ Refresh Endpoints</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Edit Player Modal ── -->
+<div id="adm-edit-overlay">
+  <div id="adm-edit-modal">
+    <h3>✏️ Edit Player</h3>
+    <input type="hidden" id="adm-edit-uid"/>
+    <div class="adm-edit-row"><label>Display Name</label><input id="adm-edit-name" type="text"/></div>
+    <div class="adm-edit-row"><label>XP</label><input id="adm-edit-xp" type="number" min="0"/></div>
+    <div class="adm-edit-row"><label>Gold</label><input id="adm-edit-gold" type="number" min="0"/></div>
+    <div class="adm-edit-row"><label>ARAYA Energy (⚡) Balance</label><input id="adm-edit-okk" type="number" min="0"/></div>
+    <div class="adm-edit-row"><label>Premium Plots</label><input id="adm-edit-pp" type="number" min="0"/></div>
+    <div class="adm-edit-row"><label>👑 Membership</label><span id="adm-edit-mem" style="font-size:12px;color:#ffd700;">—</span></div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 2px;">
+      <select id="adm-mem-type" style="padding:5px;background:#111;color:#fff;border:1px solid #444;border-radius:5px;"><option value="monthly">1 month</option><option value="yearly">1 year</option><option value="lifetime">Lifetime</option></select>
+      <button class="adm-btn green small" id="adm-mem-grant" type="button">👑 Make member</button>
+      <button class="adm-btn danger small" id="adm-mem-revoke" type="button">End membership</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="adm-btn green small" id="adm-edit-save">💾 Save Changes</button>
+      <button class="adm-btn danger small" id="adm-edit-cancel">✕ Cancel</button>
+    </div>
+    <div class="adm-err" id="adm-edit-err"></div>
+    <hr style="border-color:rgba(255,100,0,0.3);margin:16px 0;"/>
+    <div style="font-size:12px;color:#f90;font-weight:700;margin-bottom:8px;">🔑 Reset Player Password</div>
+    <div class="adm-edit-row"><label>New Password</label><input id="adm-reset-newpass" type="password" placeholder="Min 6 chars"/></div>
+    <button class="adm-btn small" id="adm-reset-pass-btn" style="margin-top:8px;background:rgba(255,100,0,0.2);border-color:rgba(255,100,0,0.5);">🔑 Reset Password</button>
+    <div class="adm-err" id="adm-reset-err"></div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div id="adm-toast"></div>
+
+<!-- Supabase auth (game accounts live here) + runtime config — powers the
+     fallback admin login for accounts that don't exist in Railway. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="./terramine-config.js"></script>
+
+<script>
+// ── Config ────────────────────────────────────────────────────────────────────
+var API = ((window.RUNTIME_CONFIG && window.RUNTIME_CONFIG.GAME_API) || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api');
+// Admin rights are decided by the server only (no admin addresses in page source).
+
+// ── State ─────────────────────────────────────────────────────────────────────
+var adminUserId  = null;
+var cachedStats  = null;
+
+// ── DOM helpers ───────────────────────────────────────────────────────────────
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n){ if(n===null||n===undefined)return '—'; if(n>=1e6)return (n/1e6).toFixed(2)+'M'; if(n>=1e3)return (n/1e3).toFixed(1)+'k'; return String(Math.floor(n)); }
+function fmtDate(s){ try{ return new Date(s).toLocaleString(); }catch(e){ return s||'—'; } }
+
+function toast(msg, type){
+  var t = el('adm-toast');
+  t.textContent = msg;
+  t.style.background = type==='error' ? 'rgba(180,20,20,0.95)' : 'rgba(20,120,40,0.95)';
+  t.style.display='block'; t.style.opacity='1';
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.style.opacity='0'; setTimeout(function(){ t.style.display='none'; },400); }, 3000);
+}
+
+// ── API helpers ───────────────────────────────────────────────────────────────
+// Every admin call carries the admin's Supabase session (the game API checks
+// that the userId in the request really belongs to the signed-in admin).
+var adminSb = null;
+function authHeaders(json){
+  var h = json ? {'Content-Type':'application/json'} : {};
+  var rc = window.RUNTIME_CONFIG || {};
+  if (rc.SUPABASE_ANON_KEY) h['apikey'] = rc.SUPABASE_ANON_KEY;
+  return (adminSb ? adminSb.auth.getSession() : Promise.resolve(null)).then(function(r){
+    var tok = r && r.data && r.data.session && r.data.session.access_token;
+    if (tok) h['Authorization'] = 'Bearer ' + tok;
+    return h;
+  });
+}
+function apiGet(path){
+  return authHeaders(false).then(function(h){ return fetch(API + path, { headers: h }); }).then(function(r){ return r.json(); });
+}
+function apiPost(path, body){
+  return authHeaders(true).then(function(h){
+    return fetch(API + path, { method:'POST', headers:h, body: JSON.stringify(body) });
+  }).then(function(r){ return r.json(); });
+}
+function apiDelete(path, body){
+  return authHeaders(true).then(function(h){
+    return fetch(API + path, { method:'DELETE', headers:h, body: JSON.stringify(body || {}) });
+  }).then(function(r){ return r.json(); });
+}
+
+// ── Login ─────────────────────────────────────────────────────────────────────
+el('adm-login-btn').addEventListener('click', function(){
+  var email = el('adm-email').value.trim();
+  var pass  = el('adm-pass').value;
+  var errEl = el('adm-login-err');
+  errEl.textContent = '';
+
+  if(!email || !pass){
+    errEl.textContent = 'Enter email and password.'; return;
+  }
+
+  var btn = el('adm-login-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Signing in…';
+
+  function finishLogin(userId, displayName, emailAddr){
+    adminUserId = userId;
+    el('adm-login-screen').style.display='none';
+    el('adm-main').style.display='block';
+    el('adm-user-info').textContent = (displayName || emailAddr) + ' (' + emailAddr + ')';
+    loadAdminStats();
+  }
+  /* Admins sign in with the same Supabase account they use in the game. */
+  if(!window.supabase || !window.RUNTIME_CONFIG || !RUNTIME_CONFIG.SUPABASE_URL){
+    errEl.textContent = 'Sign-in service unavailable.';
+    btn.disabled=false; btn.innerHTML='Sign In as Admin';
+    return;
+  }
+  // (2026-10-20) never fail sign-in because the browser's storage is full: localStorage → sessionStorage → memory
+  var _admMem = {}, _admStore = { getItem: function (k) { try { var v = localStorage.getItem(k); if (v != null) return v; } catch (_) {} try { var s2 = sessionStorage.getItem(k); if (s2 != null) return s2; } catch (_) {} return _admMem[k] == null ? null : _admMem[k]; },
+    setItem: function (k, v) { _admMem[k] = v; try { localStorage.setItem(k, v); return; } catch (_) {} try { sessionStorage.setItem(k, v); } catch (_) {} },
+    removeItem: function (k) { delete _admMem[k]; try { localStorage.removeItem(k); } catch (_) {} try { sessionStorage.removeItem(k); } catch (_) {} } };
+  adminSb = adminSb || window.supabase.createClient(RUNTIME_CONFIG.SUPABASE_URL, RUNTIME_CONFIG.SUPABASE_ANON_KEY, { auth: { storageKey: 'tm-admin-auth', storage: _admStore } });
+  adminSb.auth.signInWithPassword({ email: email, password: pass }).then(function(res){
+    if(res.error) throw new Error(res.error.message || 'Login failed');
+    var u = res.data && res.data.user;
+    if(!u) throw new Error('Login failed.');
+    return apiGet('/admin/whoami?userId=' + encodeURIComponent('sb_' + u.id)).then(function(w){
+      if(!w || !w.ok || !w.admin){ try { adminSb.auth.signOut(); } catch(_){} throw new Error('Sign-in failed.'); }
+      finishLogin('sb_' + u.id, (u.user_metadata && (u.user_metadata.display_name || u.user_metadata.displayName)) || w.displayName || 'Admin', u.email);
+    });
+  }).catch(function(e){
+    errEl.textContent = e.message || 'Login failed.';
+  }).finally(function(){
+    btn.disabled=false; btn.innerHTML='Sign In as Admin';
+  });
+});
+
+el('adm-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') el('adm-login-btn').click(); });
+
+el('adm-logout-btn').addEventListener('click', function(){
+  adminUserId = null; cachedStats = null;
+  try { if (adminSb) adminSb.auth.signOut(); } catch(e){}
+  el('adm-main').style.display='none';
+  el('adm-login-screen').style.display='flex';
+  el('adm-pass').value='';
+});
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+document.querySelectorAll('.adm-tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.adm-tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.adm-tab-body').forEach(function(b){ b.classList.remove('active'); });
+    tab.classList.add('active');
+    var body = el('tab-' + tab.dataset.tab);
+    if(body) body.classList.add('active');
+    // lazy-load tab content
+    if(tab.dataset.tab==='players') renderPlayersTable(cachedStats);
+    if(tab.dataset.tab==='plots')   renderPlotsTable(cachedStats);
+    if(tab.dataset.tab==='withdrawals') loadWithdrawals();
+    if(tab.dataset.tab==='wallet')  loadTransactorBalance('wt-okk-bal','wt-sol-bal','wt-pk-status');
+    if(tab.dataset.tab==='agents')  { loadAgentStatus(); loadHealthStatus(); loadAdminAlerts(); loadServerMetrics(); }
+    if(tab.dataset.tab==='devupdates') loadDevUpdates();
+    if(tab.dataset.tab==='deploy')     loadDeployStatus();
+    if(tab.dataset.tab==='database')   loadDbStatus();
+  });
+});
+
+// ── Load admin stats ──────────────────────────────────────────────────────────
+function loadAdminStats(){
+  apiGet('/admin/stats?userId=' + encodeURIComponent(adminUserId)).then(function(data){
+    if(!data.ok){ toast('Failed to load stats: ' + data.error, 'error'); return; }
+    cachedStats = data;
+    // Summary
+    el('stat-players').textContent  = fmt(data.summary.totalPlayers);
+    el('stat-plots').textContent    = fmt(data.summary.totalPlots);
+    el('stat-pending-wd').textContent = fmt(data.summary.pendingWithdrawals);
+    el('stat-okk-ingame').textContent = fmt(data.summary.totalOKKInGame);
+    // Overview wallet
+    el('ov-wallet-addr').textContent = data.distributorWallet || '—';
+    // Pending withdrawals quick view
+    var pending = (data.withdrawals||[]).filter(function(w){ return w.status==='pending'; });
+    if(pending.length===0){
+      el('ov-pending-list').innerHTML = '<span style="color:#32cd32;">✓ No pending withdrawals</span>';
+    } else {
+      el('ov-pending-list').innerHTML = pending.slice(0,5).map(function(w){
+        return '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
+          + '<strong style="color:#ffd700;">' + esc(w.displayName) + '</strong> &mdash; '
+          + w.amount + ' ARAYA Energy (⚡) → <code>' + esc(w.walletAddress.slice(0,16)) + '…</code>'
+          + ' <span style="color:#888;">' + fmtDate(w.ts) + '</span></div>';
+      }).join('') + (pending.length>5 ? '<div style="color:#888;margin-top:6px;">… and '+(pending.length-5)+' more</div>' : '');
+    }
+    // Load distributor balance
+    loadTransactorBalance('ov-okk-bal','ov-sol-bal');
+  }).catch(function(e){ toast('Stats load error: ' + e.message, 'error'); });
+}
+
+el('ov-refresh-btn').addEventListener('click', loadAdminStats);
+el('adm-players-refresh').addEventListener('click', function(){ loadAdminStats(); setTimeout(function(){ renderPlayersTable(cachedStats); }, 800); });
+el('adm-wd-refresh').addEventListener('click', loadWithdrawals);
+
+// ── Transactor balance ────────────────────────────────────────────────────────
+function loadTransactorBalance(okkElId, solElId, pkElId){
+  if(okkElId) el(okkElId) && (el(okkElId).innerHTML = '<span class="spinner"></span>');
+  if(solElId) el(solElId) && (el(solElId).innerHTML = '<span class="spinner"></span>');
+  apiGet('/admin/transactor-balance?userId=' + encodeURIComponent(adminUserId)).then(function(data){
+    if(!data.ok){ toast('Wallet balance error: ' + data.error, 'error'); return; }
+    if(okkElId && el(okkElId)) el(okkElId).textContent = data.arayaEnergyBalance !== null ? data.arayaEnergyBalance.toLocaleString(undefined, {maximumFractionDigits:4}) : 'RPC error';
+    if(solElId && el(solElId)) el(solElId).textContent = data.solBalance !== null ? data.solBalance.toFixed(4) + ' SOL' : 'RPC error';
+    if(pkElId  && el(pkElId))  el(pkElId).textContent  = data.hasPrivateKey ? '🔑 Private key loaded from environment' : '⚠️ Energy payout key not set — auto-send disabled (use Energy Treasury tab)';
+    if(el('wt-explorer-link')) el('wt-explorer-link').href = data.explorerUrl || '#';
+  }).catch(function(e){
+    if(okkElId && el(okkElId)) el(okkElId).textContent = 'Error';
+    if(solElId && el(solElId)) el(solElId).textContent = 'Error';
+    toast('RPC error: ' + e.message, 'error');
+  });
+}
+
+el('wt-refresh-btn').addEventListener('click', function(){
+  loadTransactorBalance('wt-okk-bal','wt-sol-bal','wt-pk-status');
+});
+
+// ── Send ARAYA Energy (⚡) ──────────────────────────────────────────────────────────────────
+el('wt-send-btn').addEventListener('click', function(){
+  var addr = el('wt-send-addr').value.trim();
+  var amt  = parseFloat(el('wt-send-amt').value);
+  var res  = el('wt-send-result');
+  res.textContent='';
+  if(!addr){ toast('Enter destination address', 'error'); return; }
+  if(!amt || amt<=0){ toast('Enter a valid ARAYA Energy (⚡) amount', 'error'); return; }
+  if(!confirm('Send ' + amt + ' ARAYA Energy (⚡) to ' + addr + '?')) return;
+
+  el('wt-send-btn').disabled=true;
+  el('wt-send-btn').innerHTML='<span class="spinner"></span> Sending…';
+  apiPost('/admin/send-okk', { userId: adminUserId, toAddress: addr, amount: amt }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    res.innerHTML = '✅ Sent! Tx: <a href="' + esc(data.explorerUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(data.txSignature.slice(0,16)) + '…</a>';
+    toast('ARAYA Energy (⚡) sent successfully!', 'success');
+    loadTransactorBalance('wt-okk-bal','wt-sol-bal','wt-pk-status');
+  }).catch(function(e){
+    res.textContent = '❌ ' + (e.message||'Send failed');
+    toast('Send failed: ' + e.message, 'error');
+  }).finally(function(){ el('wt-send-btn').disabled=false; el('wt-send-btn').textContent='Send ARAYA Energy (⚡)'; });
+});
+
+// ── Players table ─────────────────────────────────────────────────────────────
+el('adm-player-search').addEventListener('input', function(){
+  renderPlayersTable(cachedStats, this.value);
+});
+
+function renderPlayersTable(data, filter){
+  if(!data) return;
+  var tbody = el('adm-players-tbody');
+  var players = data.players || [];
+  if(filter){
+    var q = filter.toLowerCase();
+    players = players.filter(function(p){
+      return (p.displayName||'').toLowerCase().includes(q) || (p.email||'').toLowerCase().includes(q);
+    });
+  }
+  if(players.length===0){
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;color:#888;padding:14px;">No players found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = players.map(function(p){
+    return '<tr>'
+      + '<td><strong style="color:#ffd700;">' + esc(p.displayName) + '</strong>' + (p.member ? ' <span title="Member" style="font-size:11px;">👑</span>' : '') + '<br><code style="color:#555;font-size:10px;">' + esc(p.userId) + '</code></td>'
+      + '<td>' + esc(p.email||'—') + '</td>'
+      + '<td>' + (p.level||1) + ' <span style="color:#888;font-size:10px;">' + esc(p.levelName||'') + '</span></td>'
+      + '<td>' + fmt(p.xp) + '</td>'
+      + '<td style="color:#ffd700;">' + fmt(p.gold) + '</td>'
+      + '<td style="color:#c060ff;">' + fmt(p.arayaEnergyBalance) + '</td>'
+      + '<td>' + (p.plotCount||0) + '</td>'
+      + '<td style="font-size:10px;color:#888;">' + fmtDate(p.createdAt) + '</td>'
+      + '<td><button class="adm-btn small adm-edit-player-btn" data-uid="' + esc(p.userId) + '">✏️ Edit</button></td>'
+      + '</tr>';
+  }).join('');
+  // Attach edit handlers to avoid inline onclick with interpolated strings
+  tbody.querySelectorAll('.adm-edit-player-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ openEditPlayer(this.dataset.uid); });
+  });
+}
+
+// ── Plots table ───────────────────────────────────────────────────────────────
+el('adm-plot-search').addEventListener('input', function(){
+  renderPlotsTable(cachedStats, this.value);
+});
+
+function renderPlotsTable(data, filter){
+  if(!data) return;
+  var tbody = el('adm-plots-tbody');
+  var plots = data.plots || [];
+  el('adm-plots-count').textContent = plots.length + ' total';
+  if(filter){
+    var q = filter.toLowerCase();
+    plots = plots.filter(function(p){
+      return (p.plotId||'').toLowerCase().includes(q) || (p.ownerName||'').toLowerCase().includes(q) || (p.owner||'').toLowerCase().includes(q);
+    });
+  }
+  if(plots.length===0){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:#888;padding:14px;">No plots found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = plots.slice(0,200).map(function(p){
+    var stateColor = p.state==='claimed'?'#60a0ff': p.state==='fortified'?'#b464ff': p.state==='abandoned'?'#888':'#32cd32';
+    return '<tr>'
+      + '<td><code style="font-size:11px;">' + esc(p.plotId) + '</code></td>'
+      + '<td>' + esc(p.ownerName||p.owner||'—') + '</td>'
+      + '<td>' + esc(p.type||'—') + '</td>'
+      + '<td style="color:' + stateColor + ';">' + esc(p.state||'—') + '</td>'
+      + '<td>' + (p.mineralScore||0) + '</td>'
+      + '<td>' + esc(p.region||'—') + '</td>'
+      + '<td style="font-size:10px;color:#888;">' + fmtDate(p.claimedAt) + '</td>'
+      + '</tr>';
+  }).join('');
+  if(plots.length>200){
+    tbody.innerHTML += '<tr><td colspan="7" style="text-align:center;color:#888;padding:8px;">Showing first 200 of ' + plots.length + '</td></tr>';
+  }
+}
+
+// ── Withdrawals ───────────────────────────────────────────────────────────────
+function loadWithdrawals(){
+  var filter = el('adm-wd-filter').value;
+  var tbody  = el('adm-wd-tbody');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#888;padding:14px;"><span class="spinner"></span> Loading…</td></tr>';
+  var url = '/admin/withdrawals?userId=' + encodeURIComponent(adminUserId) + (filter ? '&status='+encodeURIComponent(filter) : '');
+  apiGet(url).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    el('adm-wd-count').textContent = data.total + ' records';
+    var wds = data.withdrawals || [];
+    if(wds.length===0){
+      tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:#888;padding:14px;">No withdrawal records</td></tr>';
+      return;
+    }
+    tbody.innerHTML = wds.map(function(w){
+      var stCls = w.status==='pending'?'badge-pending': w.status==='processed'?'badge-processed':'badge-rejected';
+      var txLink = w.txSignature
+        ? '<a href="https://solscan.io/tx/' + esc(w.txSignature) + '" target="_blank" rel="noopener noreferrer" style="font-size:10px;">' + esc(w.txSignature.slice(0,10)) + '…</a>'
+        : '—';
+      var actions = '';
+      if(w.status==='pending'){
+        var safeIdx = parseInt(w.wdIndex, 10);
+        actions = '<button class="adm-btn small green wd-auto-btn" style="margin-right:4px;" '
+          + 'data-uid="' + esc(w.userId) + '" data-idx="' + safeIdx + '">⚡ Auto-Send</button>'
+          + '<button class="adm-btn small wd-mark-btn" style="margin-right:4px;" '
+          + 'data-uid="' + esc(w.userId) + '" data-idx="' + safeIdx + '">✓ Mark Done</button>'
+          + '<button class="adm-btn small danger wd-reject-btn" '
+          + 'data-uid="' + esc(w.userId) + '" data-idx="' + safeIdx + '">✕ Reject</button>';
+      } else {
+        actions = '<span style="color:#888;font-size:11px;">' + fmtDate(w.processedAt) + '</span>';
+      }
+      return '<tr>'
+        + '<td><strong>' + esc(w.displayName) + '</strong><br><span style="color:#888;font-size:10px;">' + esc(w.email||'') + '</span></td>'
+        + '<td style="color:#c060ff;font-weight:700;">' + w.amount + ' ARAYA Energy (⚡)</td>'
+        + '<td style="font-size:10px;"><code>' + esc(w.walletAddress) + '</code></td>'
+        + '<td><span class="' + stCls + '">' + esc(w.status) + '</span></td>'
+        + '<td style="font-size:10px;color:#888;">' + fmtDate(w.ts) + '</td>'
+        + '<td>' + txLink + '</td>'
+        + '<td>' + actions + '</td>'
+        + '</tr>';
+    }).join('');
+    // Attach event listeners for withdrawal action buttons
+    tbody.querySelectorAll('.wd-auto-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ autoProcess(this.dataset.uid, parseInt(this.dataset.idx, 10)); });
+    });
+    tbody.querySelectorAll('.wd-mark-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ markProcessed(this.dataset.uid, parseInt(this.dataset.idx, 10)); });
+    });
+    tbody.querySelectorAll('.wd-reject-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ rejectWD(this.dataset.uid, parseInt(this.dataset.idx, 10)); });
+    });
+  }).catch(function(e){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:#ff6060;padding:14px;">' + esc(e.message) + '</td></tr>';
+  });
+}
+
+el('adm-wd-filter').addEventListener('change', loadWithdrawals);
+
+function autoProcess(userId, wdIndex){
+  if(!confirm('Auto-send ARAYA Energy (⚡) on-chain? This uses the Energy payout hot wallet.')) return;
+  apiPost('/admin/auto-process-withdrawal', { userId: adminUserId, targetUserId: userId, wdIndex: wdIndex }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    toast('ARAYA Energy (⚡) sent! Tx: ' + data.txSignature.slice(0,12) + '…', 'success');
+    loadWithdrawals();
+    loadAdminStats();
+  }).catch(function(e){ toast('Auto-send failed: ' + e.message, 'error'); });
+}
+
+function markProcessed(userId, wdIndex){
+  var tx = prompt('Enter tx signature (optional):') || '';
+  apiPost('/admin/process-withdrawal', { userId: adminUserId, targetUserId: userId, wdIndex: wdIndex, newStatus: 'processed', txSignature: tx || undefined }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    toast('Withdrawal marked as processed.', 'success');
+    loadWithdrawals();
+    loadAdminStats();
+  }).catch(function(e){ toast('Error: ' + e.message, 'error'); });
+}
+
+function rejectWD(userId, wdIndex){
+  if(!confirm('Reject this withdrawal? The ARAYA Energy (⚡) will be refunded to the player.')) return;
+  apiPost('/admin/process-withdrawal', { userId: adminUserId, targetUserId: userId, wdIndex: wdIndex, newStatus: 'rejected' }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    toast('Withdrawal rejected & ARAYA Energy (⚡) refunded.', 'success');
+    loadWithdrawals();
+    loadAdminStats();
+  }).catch(function(e){ toast('Error: ' + e.message, 'error'); });
+}
+
+// ── Edit player modal ─────────────────────────────────────────────────────────
+function openEditPlayer(userId){
+  var p = cachedStats && cachedStats.players && cachedStats.players.find(function(x){ return x.userId===userId; });
+  if(!p){ toast('Player not found in cache. Refresh players first.', 'error'); return; }
+  el('adm-edit-uid').value  = userId;
+  el('adm-edit-name').value = p.displayName || '';
+  el('adm-edit-xp').value   = p.xp || 0;
+  el('adm-edit-gold').value = p.gold || 0;
+  el('adm-edit-okk').value  = p.arayaEnergyBalance || 0;
+  el('adm-edit-pp').value   = p.premiumPlots || 0;
+  el('adm-edit-mem').textContent = p.member ? ('Active — ' + (p.memberType || 'member') + (p.memberUntil && p.memberType !== 'lifetime' ? ' until ' + fmtDate(p.memberUntil) : '')) : 'Not a member';
+  el('adm-edit-err').textContent = '';
+  el('adm-reset-err').textContent = '';
+  el('adm-reset-newpass').value = '';
+  el('adm-edit-overlay').classList.add('open');
+}
+
+el('adm-edit-cancel').addEventListener('click', function(){ el('adm-edit-overlay').classList.remove('open'); });
+function admMembership(grant){
+  var uid = el('adm-edit-uid').value, type = el('adm-mem-type').value;
+  if(!grant && !confirm('End this player\'s membership now?')) return;
+  var path = grant ? '/membership/admin-grant' : '/membership/admin-revoke';
+  apiPost(path, { userId: adminUserId, adminUserId: adminUserId, targetUserId: uid, type: type, amountUSD: 0 }).then(function(d){
+    if(!d.ok) throw new Error(d.error);
+    var m = d.membership || {}; el('adm-edit-mem').textContent = m.active ? ('Active — ' + (m.type || 'member') + (m.expiresAt && m.type !== 'lifetime' ? ' until ' + fmtDate(m.expiresAt) : '')) : 'Not a member';
+    toast(d.message || 'Membership updated', 'success'); loadAdminStats();
+  }).catch(function(e){ el('adm-edit-err').textContent = e.message || 'Membership change failed'; });
+}
+el('adm-mem-grant').addEventListener('click', function(){ admMembership(true); });
+el('adm-mem-revoke').addEventListener('click', function(){ admMembership(false); });
+el('adm-edit-overlay').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); });
+
+el('adm-edit-save').addEventListener('click', function(){
+  var uid  = el('adm-edit-uid').value;
+  var nameVal = el('adm-edit-name').value.trim();
+  var numericUpdates = {
+    xp:          parseInt(el('adm-edit-xp').value, 10),
+    gold:        parseInt(el('adm-edit-gold').value, 10),
+    arayaEnergyBalance:  parseInt(el('adm-edit-okk').value, 10),
+    premiumPlots:parseInt(el('adm-edit-pp').value, 10),
+  };
+  // Build updates: only include numeric fields that parsed successfully
+  var updates = {};
+  if(nameVal) updates.displayName = nameVal;
+  Object.keys(numericUpdates).forEach(function(k){
+    if(!isNaN(numericUpdates[k])) updates[k] = numericUpdates[k];
+  });
+
+  var btn = el('adm-edit-save');
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Saving…';
+
+  apiPost('/admin/update-player', { userId: adminUserId, targetUserId: uid, updates: updates }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    toast('Player updated!', 'success');
+    el('adm-edit-overlay').classList.remove('open');
+    loadAdminStats();
+    setTimeout(function(){ renderPlayersTable(cachedStats); }, 800);
+  }).catch(function(e){
+    el('adm-edit-err').textContent = e.message || 'Update failed';
+  }).finally(function(){ btn.disabled=false; btn.textContent='💾 Save Changes'; });
+});
+
+el('adm-reset-pass-btn').addEventListener('click', function(){
+  var uid = el('adm-edit-uid').value;
+  var newPass = el('adm-reset-newpass').value;
+  var errEl = el('adm-reset-err');
+  errEl.textContent = '';
+  if(!newPass || newPass.length < 6){
+    errEl.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+  var btn = el('adm-reset-pass-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Resetting…';
+  // Find the email of the target player from cachedStats
+  var targetPlayer = cachedStats && cachedStats.players && cachedStats.players.find(function(p){ return p.userId === uid; });
+  var targetEmail = targetPlayer && targetPlayer.email;
+  if(!targetEmail){
+    errEl.textContent = 'Could not determine player email. Refresh player list first.';
+    btn.disabled = false; btn.textContent = '🔑 Reset Password';
+    return;
+  }
+  apiPost('/admin/reset-password', { userId: adminUserId, targetEmail: targetEmail, newPassword: newPass }).then(function(data){
+    if(!data.ok) throw new Error(data.error);
+    toast('Password reset for ' + targetEmail, 'success');
+    el('adm-reset-newpass').value = '';
+    el('adm-edit-overlay').classList.remove('open');
+  }).catch(function(e){
+    errEl.textContent = e.message || 'Reset failed';
+  }).finally(function(){ btn.disabled = false; btn.textContent = '🔑 Reset Password'; });
+});
+
+// ── Agents & Health tab ───────────────────────────────────────────────────────
+function loadAgentStatus() {
+  apiGet('/admin/npc-status?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ el('ag-npc-list').textContent = 'Error: ' + d.error; return; }
+    el('ag-npc-count').textContent    = d.npcCount || 0;
+    el('ag-npc-enabled').textContent  = d.npcEnabled ? '✅ Enabled' : '⏸ Disabled';
+    el('ag-npc-enabled').style.color  = d.npcEnabled ? '#32cd32' : '#ff6060';
+    el('ag-last-tick').textContent    = d.lastTick ? new Date(d.lastTick).toLocaleString() : '—';
+    var npcs = d.npcs || [];
+    if(!npcs.length){
+      el('ag-npc-list').innerHTML = '<span style="color:#666;">No NPC play-testers yet — press Enable and they join the map right away, then play every 5 minutes.</span>';
+    } else {
+      el('ag-npc-list').innerHTML = '<table style="width:100%;">'
+        + '<thead><tr><th>Bot Name</th><th>Lv</th><th>XP</th><th>Gold</th><th>Plots</th></tr></thead><tbody>'
+        + npcs.map(function(n){
+            return '<tr>'
+              + '<td style="color:#ffd700;">' + esc(n.displayName) + '</td>'
+              + '<td>' + (n.level||1) + '</td>'
+              + '<td>' + fmt(n.xp) + '</td>'
+              + '<td style="color:#ffd700;">' + fmt(n.gold) + '</td>'
+              + '<td>' + (n.plotCount||0) + '</td>'
+              + '</tr>';
+          }).join('')
+        + '</tbody></table>';
+    }
+  }).catch(function(e){ el('ag-npc-list').textContent = 'Failed: ' + e.message; });
+}
+
+function loadHealthStatus() {
+  apiGet('/admin/health?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ el('ag-health-checks').textContent = 'Error: ' + d.error; return; }
+    var s = d.summary || {};
+    el('ag-health-status').textContent = s.status === 'healthy' ? '✅ Healthy' : (s.status === 'degraded' ? '⚠️ Degraded' : '❓');
+    el('ag-health-status').style.color = s.status === 'healthy' ? '#32cd32' : '#ffaa00';
+    el('ag-fail-count').textContent    = s.failures || 0;
+    if(s.ts) el('ag-health-ts').textContent = new Date(s.ts).toLocaleString();
+    var log = d.healthLog || [];
+    var latest = log[log.length - 1];
+    if(!latest){ el('ag-health-checks').innerHTML = '<span style="color:#666;">No health data yet — NPC play-tests run every 5 minutes while NPCs are enabled.</span>'; return; }
+    el('ag-health-checks').innerHTML = (latest.checks||[]).map(function(c){
+      var icon = c.pass ? '✅' : '❌';
+      var err  = !c.pass && c.error ? '<br><span style="color:#ff8080;font-size:11px;margin-left:18px;">↳ ' + esc(c.error) + '</span>' : '';
+      return '<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">' + icon + ' <strong>' + esc(c.name) + '</strong>' + err + '</div>';
+    }).join('') || '<span style="color:#666;">No checks recorded.</span>';
+  }).catch(function(e){ el('ag-health-checks').textContent = 'Failed: ' + e.message; });
+}
+
+function loadServerMetrics() {
+  var m = el('ag-metrics-win') ? el('ag-metrics-win').value : 60;
+  apiGet('/admin/metrics?userId=' + encodeURIComponent(adminUserId) + '&minutes=' + m).then(function(d){
+    if(!d.ok){ el('ag-metrics-body').textContent = 'Error: ' + d.error; return; }
+    var rows = d.routes || [], tot = rows.reduce(function(a, r){ a.n += +r.requests; a.e += +r.errors; a.r += +r.retries; return a; }, { n: 0, e: 0, r: 0 });
+    var col = function(ms){ return ms >= 2000 ? '#ff7070' : ms >= 800 ? '#ffb340' : '#7cff9b'; };
+    var h = '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px;font-size:13px"><span><b>' + tot.n + '</b> requests</span><span style="color:' + (tot.e ? '#ff7070' : '#7cff9b') + '"><b>' + tot.e + '</b> server errors</span><span><b>' + tot.r + '</b> save retries</span></div>';
+    h += rows.length ? '<div style="overflow-x:auto"><table><thead><tr><th>Route</th><th>Requests</th><th>Errors</th><th>Avg ms</th><th>p50 ≤</th><th>p95 ≤</th><th>Max ms</th><th>Retries</th><th>MB read</th></tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr><td>' + esc(r.route) + '</td><td>' + r.requests + '</td><td style="color:' + (+r.errors ? '#ff7070' : 'inherit') + '">' + r.errors + '</td><td>' + r.avg_ms + '</td><td>' + r.p50_ms + '</td><td style="color:' + col(r.p95_ms) + '">' + r.p95_ms + '</td><td>' + r.max_ms + '</td><td>' + r.retries + '</td><td>' + r.mb_read + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      : '<div style="color:#888">No traffic recorded in this window yet (metrics flush once a minute).</div>';
+    if ((d.topQueries || []).length) h += '<details style="margin-top:8px"><summary style="cursor:pointer;color:#ccc">Slowest database statements</summary><div style="overflow-x:auto"><table><thead><tr><th>Statement</th><th>Calls</th><th>Mean ms</th><th>Total s</th></tr></thead><tbody>' +
+      d.topQueries.map(function(q){ return '<tr><td style="font-family:monospace;font-size:11px">' + esc(q.query) + '</td><td>' + q.calls + '</td><td>' + q.mean_ms + '</td><td>' + q.total_s + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+    var st = d.store;
+    if (st) {
+      var lv = st.lastVerify, rc = st.rows || {};
+      var modeTxt = { docs: 'Documents (original)', dual: 'Dual-write (verifying)', rows: 'Rows (scaled)' }[st.mode] || st.mode;
+      h += '<div style="margin-top:10px;padding:8px;border:1px solid #333;border-radius:8px;font-size:13px"><b>Storage mode:</b> ' + esc(modeTxt) +
+        ' <span style="color:#888">· rows: ' + Object.keys(rc).map(function(k){ return esc(k) + ' ' + rc[k]; }).join(', ') + '</span>' +
+        (lv ? '<br><span style="color:' + (+lv.mismatches ? '#ff7070' : '#7cff9b') + '">Last verify: ' + lv.mismatches + ' mismatches</span> <span style="color:#888">(' + new Date(lv.at).toLocaleString() + ')</span>' : '') +
+        '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">' +
+        ['docs', 'dual', 'rows'].map(function(m){ return '<button class="adm-btn small" data-store-mode="' + m + '"' + (m === st.mode ? ' disabled' : '') + '>→ ' + m + '</button>'; }).join('') +
+        '<button class="adm-btn small" id="ag-store-verify">Verify now</button></div></div>';
+    }
+    el('ag-metrics-body').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-store-mode]'), function(b){
+      b.onclick = function(){
+        var m = b.getAttribute('data-store-mode');
+        if (!confirm('Switch game storage to "' + m + '"? Saves pause for a moment while it switches.')) return;
+        apiPost('/admin/store-mode', { userId: adminUserId, mode: m }).then(function(r){ alert(r.ok ? 'Storage mode: ' + r.mode : 'Failed: ' + r.error); loadServerMetrics(); });
+      };
+    });
+    if (el('ag-store-verify')) el('ag-store-verify').onclick = function(){
+      apiGet('/admin/store-verify?userId=' + encodeURIComponent(adminUserId)).then(function(r){ alert(r.ok ? r.verify.mismatches + ' mismatches' : 'Failed: ' + r.error); loadServerMetrics(); });
+    };
+  }).catch(function(e){ el('ag-metrics-body').textContent = 'Failed: ' + e.message; });
+}
+if (el('ag-metrics-refresh')) { el('ag-metrics-refresh').onclick = loadServerMetrics; el('ag-metrics-win').onchange = loadServerMetrics; }
+
+function loadAdminAlerts() {
+  apiGet('/admin/alerts?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ el('ag-alerts-list').textContent = 'Error: ' + d.error; return; }
+    el('ag-alert-count').textContent = d.count || 0;
+    var alerts = d.alerts || [];
+    if(!alerts.length){
+      el('ag-alerts-list').innerHTML = '<span style="color:#32cd32;">✓ No active alerts. All systems nominal.</span>';
+      return;
+    }
+    var col = { error: '#ff8080', warn: '#ffaa40', info: '#8ab4ff' };
+    el('ag-alerts-list').innerHTML = '<div style="text-align:right;margin-bottom:8px;"><button class="adm-btn" id="ag-resolve-all" style="font-size:11px;">✓ Mark all resolved</button></div>'
+      + alerts.map(function(a){
+        return '<div style="border:1px solid rgba(255,100,0,0.3);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:rgba(255,80,0,0.05);">'
+          + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">'
+          + '<div style="min-width:0;"><div style="color:' + (col[a.severity] || '#ffaa40') + ';font-weight:700;font-size:12px;">'
+          + esc(String(a.severity || 'error').toUpperCase()) + ' · ' + esc(a.source) + ' · <code>' + esc(a.mechanic || '') + '</code></div>'
+          + '<div style="color:#ddd;font-size:12px;margin-top:3px;word-break:break-word;">' + esc(a.message) + '</div>'
+          + '<div style="color:#888;font-size:11px;margin-top:3px;">×' + (a.count || 1) + ' · last ' + (a.ts ? new Date(a.ts).toLocaleString() : '') + (a.userId ? ' · ' + esc(a.userId) : '') + '</div></div>'
+          + '<button class="adm-btn" data-resolve="' + a.id + '" style="font-size:11px;flex:none;">Resolve</button></div></div>';
+      }).join('');
+    el('ag-alerts-list').querySelectorAll('[data-resolve]').forEach(function(btn){
+      btn.onclick = function(){ apiPost('/admin/alerts/resolve', { userId: adminUserId, id: Number(btn.dataset.resolve) }).then(loadAdminAlerts); };
+    });
+    el('ag-resolve-all').onclick = function(){ if(confirm('Mark every open error as resolved?')) apiPost('/admin/alerts/resolve', { userId: adminUserId, all: true }).then(loadAdminAlerts); };
+  }).catch(function(e){ el('ag-alerts-list').textContent = 'Failed: ' + e.message; });
+}
+
+el('ag-refresh-btn').addEventListener('click', function(){ loadAgentStatus(); loadHealthStatus(); loadAdminAlerts(); loadServerMetrics(); });
+
+el('ag-enable-btn').addEventListener('click', function(){
+  apiPost('/admin/npc-control', { userId: adminUserId, action: 'enable' }).then(function(d){
+    if(!d.ok) throw new Error(d.error);
+    toast(d.message || 'NPC agents enabled!', 'success');
+    loadAgentStatus(); loadHealthStatus(); loadAdminAlerts();
+  }).catch(function(e){ toast('Error: ' + e.message, 'error'); });
+});
+
+el('ag-disable-btn').addEventListener('click', function(){
+  if(!confirm('Disable NPC bots? The world will feel less alive until re-enabled.')) return;
+  apiPost('/admin/npc-control', { userId: adminUserId, action: 'disable' }).then(function(d){
+    if(!d.ok) throw new Error(d.error);
+    toast('NPC agents disabled.', 'success');
+    loadAgentStatus();
+  }).catch(function(e){ toast('Error: ' + e.message, 'error'); });
+});
+
+// ── Backup / Restore ──────────────────────────────────────────────────────────
+el('bk-export-btn').addEventListener('click', function(){
+  var statusEl = el('bk-export-status');
+  statusEl.style.color = '#aaa';
+  statusEl.textContent = 'Exporting…';
+  apiGet('/admin/export-data?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    var ts   = new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
+    a.href     = url;
+    a.download = 'clark-fork-gold-backup-' + ts + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    var players = Object.keys(d.players||{}).length;
+    var plots   = Object.keys(d.plots||{}).length;
+    statusEl.style.color = '#32cd32';
+    statusEl.textContent = '✅ Exported ' + players + ' players and ' + plots + ' plots.';
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message; });
+});
+
+el('bk-import-btn').addEventListener('click', function(){
+  var statusEl = el('bk-import-status');
+  var raw = (el('bk-import-text').value || '').trim();
+  if(!raw){ statusEl.style.color='#ff8080'; statusEl.textContent='Paste a backup JSON first.'; return; }
+  var parsed;
+  try { parsed = JSON.parse(raw); } catch(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Invalid JSON: ' + e.message; return; }
+
+  // Validate expected export format {exportedAt?, players:{}, plots:{}}
+  if(!parsed.players || typeof parsed.players !== 'object'){
+    statusEl.style.color='#ff8080';
+    statusEl.textContent='Invalid backup format: expected an object with a "players" key. Export via the Export panel first.';
+    return;
+  }
+  var players = parsed.players;
+  var plots   = parsed.plots || undefined;
+
+  if(!confirm(
+    '⚠️ DESTRUCTIVE OPERATION\n\n' +
+    'This will overwrite all player progress with the backup data.\n' +
+    'Existing account passwords will be preserved.\n\n' +
+    'Recommendation: Export current data first before restoring!\n\n' +
+    'Continue with restore?'
+  )){ return; }
+  statusEl.style.color = '#aaa';
+  statusEl.textContent = 'Restoring…';
+  apiPost('/admin/import-data', { userId: adminUserId, players: players, plots: plots }).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    statusEl.style.color = '#32cd32';
+    statusEl.textContent = '✅ Restored ' + d.playerCount + ' players and ' + d.plotCount + ' plots. Reload the page to see updated stats.';
+    toast('Data restored successfully!', 'success');
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message; });
+});
+
+// ── Encrypted Gist Backup ────────────────────────────────────────────────────
+function loadGistStatus() {
+  var display = el('gist-status-display');
+  display.style.color = '#aaa';
+  display.textContent = 'Checking…';
+  apiGet('/admin/gist-backup/status?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ display.style.color='#ff8080'; display.textContent='Error: ' + d.error; return; }
+    var lines = [];
+    lines.push('Configured: ' + (d.configured ? '✅ Yes' : '❌ No — add CFG_DATA_ENC_KEY to Railway'));
+    lines.push('Encryption key: ' + (d.encKeyConfigured ? '✅ Set' : '❌ Not set (CFG_DATA_ENC_KEY missing)'));
+    lines.push('GitHub PAT: ' + (d.patConfigured ? '✅ Set (AGENTR)' : '❌ Not set'));
+    lines.push('Gist ID: ' + d.gistId);
+    lines.push('Last backup: ' + d.lastBackupAt);
+    display.style.color = d.configured ? '#32cd32' : '#ffa500';
+    display.innerHTML = lines.map(function(l){ return '<div>' + l + '</div>'; }).join('');
+  }).catch(function(e){ display.style.color='#ff8080'; display.textContent='Failed: ' + e.message; });
+}
+
+el('gist-status-btn').addEventListener('click', loadGistStatus);
+
+el('gist-backup-btn').addEventListener('click', function(){
+  var statusEl = el('gist-action-status');
+  statusEl.style.color='#aaa'; statusEl.textContent='Pushing backup to Gist…';
+  apiPost('/admin/gist-backup/trigger', { userId: adminUserId }).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    statusEl.style.color='#32cd32';
+    statusEl.textContent='✅ Backed up at ' + d.backedUpAt + ' (Gist: ' + d.gistId + ')';
+    loadGistStatus();
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message; });
+});
+
+el('gist-restore-btn').addEventListener('click', function(){
+  if(!confirm('⚠️ EMERGENCY RESTORE\n\nThis will overwrite current player and plot data with the encrypted Gist backup.\n\nOnly do this after a server redeploy caused data loss.\n\nContinue?')){ return; }
+  var statusEl = el('gist-action-status');
+  statusEl.style.color='#aaa'; statusEl.textContent='Restoring from Gist…';
+  apiPost('/admin/gist-backup/restore', { userId: adminUserId }).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    statusEl.style.color='#32cd32';
+    statusEl.textContent='✅ Restored ' + d.playerCount + ' players and ' + d.plotCount + ' plots.';
+    toast('Data restored from Gist!', 'success');
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message; });
+});
+
+// Load Gist status when backup tab is opened
+document.querySelectorAll('.adm-tab[data-tab="backup"]').forEach(function(t){
+  t.addEventListener('click', function(){ setTimeout(loadGistStatus, 200); });
+});
+
+// ── Anti-fraud tab ────────────────────────────────────────────────────────────
+function loadFlaggedPlayers() {
+  var tbody   = el('af-flagged-tbody');
+  var statusEl = el('af-status');
+  statusEl.style.color = '#aaa';
+  statusEl.textContent = 'Loading…';
+  tbody.innerHTML = '<tr><td colspan="6" style="color:#888;text-align:center;">Loading…</td></tr>';
+  apiGet('/admin/anti-fraud/flagged?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    statusEl.textContent = d.count + ' flagged player(s)';
+    if (!d.players || d.players.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#32cd32;text-align:center;">✅ No flagged players</td></tr>';
+      return;
+    }
+    tbody.innerHTML = d.players.map(function(p){
+      var trust = p.trustScore !== undefined ? p.trustScore : 100;
+      var trustColor = trust >= 60 ? '#32cd32' : trust >= 30 ? '#ffa500' : '#ff4040';
+      var bannedBadge = p.isBanned ? '<span style="color:#ff4040;font-weight:700;">BANNED</span>' : '<span style="color:#aaa;">No</span>';
+      var flags = (p.flaggedReasons || []).map(function(r){ return '<div style="font-size:10px;color:#f90;">' + esc(r) + '</div>'; }).join('');
+      var actions = '<button class="adm-btn small" style="font-size:10px;padding:2px 8px;margin:2px;" onclick="adminBanPlayer(' + "'" + p.userId + "'" + ',' + (p.isBanned ? 'false' : 'true') + ')">'
+        + (p.isBanned ? '✅ Unban' : '🚫 Ban') + '</button>'
+        + '<button class="adm-btn small" style="font-size:10px;padding:2px 8px;margin:2px;background:rgba(0,100,200,0.2);" onclick="adminClearFlags(' + "'" + p.userId + "'" + ')">🧹 Clear</button>';
+      return '<tr>'
+        + '<td><strong>' + esc(p.displayName || p.userId) + '</strong><br><span style="color:#888;font-size:10px;">' + esc(p.userId) + '</span></td>'
+        + '<td style="color:' + trustColor + ';font-weight:700;">' + trust + '</td>'
+        + '<td>' + bannedBadge + '</td>'
+        + '<td>' + (flags || '<span style="color:#888;">—</span>') + '</td>'
+        + '<td style="font-size:10px;color:#aaa;">' + esc(p.registrationIP || '—') + '</td>'
+        + '<td>' + actions + '</td>'
+        + '</tr>';
+    }).join('');
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + e.message; });
+}
+
+function adminBanPlayer(userId, ban) {
+  var action = ban ? 'ban' : 'unban';
+  var reason = ban ? (prompt('Reason for ban:') || '') : '';
+  apiPost('/admin/anti-fraud/ban', { userId: adminUserId, targetUserId: userId, action: action, reason: reason }).then(function(d){
+    if (!d.ok) { toast('Error: ' + d.error, 'error'); return; }
+    toast((ban ? '🚫 Banned ' : '✅ Unbanned ') + userId, ban ? 'error' : 'success');
+    loadFlaggedPlayers();
+  }).catch(function(e){ toast('Failed: ' + e.message, 'error'); });
+}
+
+function adminClearFlags(userId) {
+  if (!confirm('Clear all flags and reset trust score for ' + userId + '?')) return;
+  apiPost('/admin/anti-fraud/clear-flags', { userId: adminUserId, targetUserId: userId }).then(function(d){
+    if (!d.ok) { toast('Error: ' + d.error, 'error'); return; }
+    toast('✅ Flags cleared for ' + userId, 'success');
+    loadFlaggedPlayers();
+  }).catch(function(e){ toast('Failed: ' + e.message, 'error'); });
+}
+
+el('af-refresh-btn').addEventListener('click', loadFlaggedPlayers);
+
+document.querySelectorAll('.adm-tab[data-tab="antifraud"]').forEach(function(t){
+  t.addEventListener('click', function(){ setTimeout(loadFlaggedPlayers, 200); });
+});
+
+// ── Dev Updates ───────────────────────────────────────────────────────────────
+function loadDevUpdates(){
+  var listEl = el('du-list');
+  listEl.innerHTML = '<span style="color:#888;">Loading…</span>';
+  apiGet('/dev-updates?userId=' + encodeURIComponent(adminUserId))
+    .then(function(data){
+      if(!data.ok){ listEl.innerHTML = '<span style="color:#ff8080;">Error: ' + esc(data.error) + '</span>'; return; }
+      var updates = data.updates || [];
+      if(!updates.length){ listEl.innerHTML = '<span style="color:#888;">No updates posted yet.</span>'; return; }
+      listEl.innerHTML = updates.map(function(u){
+        var bodyHtml = u.body ? '<div class="du-entry-body">' + esc(u.body) + '</div>' : '';
+        return '<div class="du-entry">'
+          + '<div class="du-entry-header">'
+          + '<span class="du-entry-title">' + esc(u.title) + '</span>'
+          + '<span class="du-entry-meta">by ' + esc(u.author) + ' &mdash; ' + fmtDate(u.postedAt) + '</span>'
+          + '<button class="du-del-btn" data-upd-id="' + esc(u.id) + '">🗑 Delete</button>'
+          + '</div>'
+          + bodyHtml
+          + '</div>';
+      }).join('');
+    }).catch(function(e){ listEl.innerHTML = '<span style="color:#ff8080;">Failed: ' + esc(e.message) + '</span>'; });
+}
+
+el('du-list').addEventListener('click', function(e){
+  var btn = e.target.closest('.du-del-btn');
+  if(!btn) return;
+  var id = btn.getAttribute('data-upd-id');
+  if(!id) return;
+  if(!confirm('Delete this update?')) return;
+  apiDelete('/dev-updates/' + encodeURIComponent(id) + '?userId=' + encodeURIComponent(adminUserId), { userId: adminUserId })
+  .then(function(d){
+    if(!d.ok){ toast('Error: ' + d.error, 'error'); return; }
+    toast('🗑 Update deleted', 'success');
+    loadDevUpdates();
+  }).catch(function(e){ toast('Failed: ' + e.message, 'error'); });
+});
+
+el('du-post-btn').addEventListener('click', function(){
+  var title = (el('du-title').value || '').trim();
+  var body  = (el('du-body').value  || '').trim();
+  var statusEl = el('du-post-status');
+  if(!title){ statusEl.style.color='#ff8080'; statusEl.textContent='Title is required.'; return; }
+  statusEl.textContent='';
+  var btn = el('du-post-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Posting…';
+  apiPost('/dev-updates', { userId: adminUserId, title: title, body: body }).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    toast('✅ Update posted!', 'success');
+    el('du-title').value = '';
+    el('du-body').value  = '';
+    loadDevUpdates();
+  }).catch(function(e){ statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message; })
+    .finally(function(){ btn.disabled=false; btn.innerHTML='🚀 Post Update'; });
+});
+
+el('du-refresh-btn').addEventListener('click', loadDevUpdates);
+
+// ── Deploy to GitHub Pages ────────────────────────────────────────────────────
+var deployFileMap = [];
+
+function loadDeployStatus() {
+  var tokenEl = el('deploy-token-status');
+  tokenEl.innerHTML = '<span class="spinner"></span> Checking configuration…';
+  el('deploy-all-btn').disabled = true;
+  el('deploy-selected-btn').disabled = true;
+
+  apiGet('/admin/deploy-to-pages/status?userId=' + encodeURIComponent(adminUserId))
+    .then(function(d) {
+      if (!d.ok) { tokenEl.style.color='#ff8080'; tokenEl.textContent='Error: ' + d.error; return; }
+      deployFileMap = d.files || [];
+
+      if (d.configured) {
+        tokenEl.style.color = '#32cd32';
+        tokenEl.innerHTML = '✅ <strong>CFG_DEPLOY_TOKEN</strong> is configured.'
+          + ' Source: <code>' + esc(d.sourceRepo) + '</code>'
+          + ' → Pages: <code>' + esc(d.pagesRepo) + '</code>';
+        el('deploy-all-btn').disabled = false;
+        el('deploy-selected-btn').disabled = false;
+      } else {
+        tokenEl.style.color = '#ffaa40';
+        tokenEl.innerHTML = '⚠️ <strong>CFG_DEPLOY_TOKEN</strong> is not set in Railway. See setup instructions below.';
+      }
+
+      // Render file list with checkboxes
+      var listEl = el('deploy-file-list');
+      if (!deployFileMap.length) { listEl.innerHTML=''; return; }
+      listEl.innerHTML = '<div style="color:#888;font-size:11px;margin-bottom:6px;">Select files to deploy:</div>'
+        + deployFileMap.map(function(f, i) {
+          return '<label style="display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;">'
+            + '<input type="checkbox" class="deploy-file-cb" data-src="' + esc(f.src) + '" checked style="accent-color:#ffd700;width:14px;height:14px;"/>'
+            + '<span style="color:#ffd700;font-size:12px;min-width:220px;">' + esc(f.src) + '</span>'
+            + '<span style="color:#555;font-size:11px;">→ ' + esc(f.dst) + '</span>'
+            + '<span style="color:#666;font-size:10px;margin-left:4px;">(' + esc(f.label) + ')</span>'
+            + '<span class="deploy-file-status" id="dfs-' + i + '" style="margin-left:auto;font-size:11px;"></span>'
+            + '</label>';
+        }).join('');
+    })
+    .catch(function(e) { tokenEl.style.color='#ff8080'; tokenEl.textContent='Failed: ' + e.message; });
+}
+
+function runDeploy(filesToDeploy) {
+  var progressEl = el('deploy-progress');
+  var commitMsg  = (el('deploy-commit-msg').value || '').trim();
+
+  if (!filesToDeploy || !filesToDeploy.length) {
+    toast('Select at least one file to deploy.', 'error'); return;
+  }
+  if (!confirm(
+    '🚀 Deploy ' + filesToDeploy.length + ' file(s) to barbrickdesign.github.io?\n\n'
+    + filesToDeploy.join('\n') + '\n\nThis will overwrite the live versions immediately.'
+  )) return;
+
+  progressEl.innerHTML = '<span class="spinner"></span> Deploying ' + filesToDeploy.length + ' file(s)…';
+  el('deploy-all-btn').disabled = true;
+  el('deploy-selected-btn').disabled = true;
+
+  // Mark each selected file as pending
+  document.querySelectorAll('.deploy-file-cb').forEach(function(cb, i) {
+    if (filesToDeploy.indexOf(cb.dataset.src) !== -1) {
+      var s = el('dfs-' + i);
+      if (s) { s.style.color='#ffd700'; s.textContent='⏳ Deploying…'; }
+    }
+  });
+
+  apiPost('/admin/deploy-to-pages', {
+    userId:  adminUserId,
+    files:   filesToDeploy,
+    message: commitMsg,
+  }).then(function(d) {
+    var ok    = d.deployed || 0;
+    var total = d.total    || filesToDeploy.length;
+    var results = d.results || [];
+
+    // Update per-file status badges
+    document.querySelectorAll('.deploy-file-cb').forEach(function(cb, i) {
+      var r = results.find(function(x){ return x.src === cb.dataset.src; });
+      if (!r) return;
+      var s = el('dfs-' + i);
+      if (!s) return;
+      if (r.ok) { s.style.color='#32cd32'; s.textContent='✅ Deployed'; }
+      else      { s.style.color='#ff6060'; s.textContent='❌ ' + (r.error||'failed'); }
+    });
+
+    if (ok === total) {
+      progressEl.innerHTML = '✅ All <strong>' + ok + '</strong> file(s) deployed. '
+        + '<a href="https://barbrickdesign.github.io" target="_blank" rel="noopener noreferrer" style="color:#ffd700;">View live site ↗</a>';
+      toast('🚀 Deployed ' + ok + '/' + total + ' files!', 'success');
+    } else {
+      progressEl.innerHTML = '⚠️ <strong>' + ok + '/' + total + '</strong> file(s) deployed. '
+        + '<span style="color:#ff8080;">Check per-file errors above.</span>';
+      toast('Deploy partially failed: ' + ok + '/' + total + ' files OK', 'error');
+    }
+  }).catch(function(e) {
+    progressEl.innerHTML = '<span style="color:#ff6060;">❌ Deploy failed: ' + esc(e.message) + '</span>';
+    toast('Deploy failed: ' + e.message, 'error');
+  }).finally(function() {
+    el('deploy-all-btn').disabled = false;
+    el('deploy-selected-btn').disabled = false;
+  });
+}
+
+el('deploy-all-btn').addEventListener('click', function() {
+  runDeploy(deployFileMap.map(function(f){ return f.src; }));
+});
+
+el('deploy-selected-btn').addEventListener('click', function() {
+  var selected = [];
+  document.querySelectorAll('.deploy-file-cb:checked').forEach(function(cb){
+    selected.push(cb.dataset.src);
+  });
+  runDeploy(selected);
+});
+
+el('deploy-refresh-btn').addEventListener('click', loadDeployStatus);
+
+// ── Database tab ──────────────────────────────────────────────────────────────
+var _dbOffset = 0;
+var _dbTotal  = 0;
+
+function loadDbStatus() {
+  var statusEl = el('db-conn-status');
+  statusEl.innerHTML = '<span class="spinner"></span> Checking…';
+  ['game_data','players','plots','dev_updates','tm_withdrawals','tm_error_log','tm_purchases'].forEach(function(t){
+    var el2 = el('dbs-' + t); if(el2) el2.textContent='—';
+  });
+  apiGet('/admin/db/status?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + esc(d.error); return; }
+    if(!d.enabled){
+      statusEl.style.color='#ffaa40';
+      statusEl.innerHTML = '⚠️ Supabase is <strong>not configured</strong>. '
+        + 'Set <code style="color:#ffd700;">SUPABASE_URL</code> and <code style="color:#ffd700;">SUPABASE_SERVICE_ROLE_KEY</code> in Railway environment variables.';
+      return;
+    }
+    statusEl.style.color='#32cd32';
+    statusEl.innerHTML='✅ Supabase is <strong>connected</strong>.';
+    var tables = d.tables || {};
+    ['game_data','players','plots','dev_updates','tm_withdrawals','tm_error_log','tm_purchases'].forEach(function(t){
+      var stat = tables[t];
+      var el2 = el('dbs-' + t);
+      if(!el2) return;
+      if(!stat) { el2.textContent='—'; return; }
+      if(stat.error){ el2.style.color='#ff8080'; el2.textContent='⚠️'; el2.title=stat.error; }
+      else           { el2.style.color='#ffd700'; el2.textContent=fmt(stat.count); }
+    });
+  }).catch(function(e){
+    statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message;
+  });
+}
+
+function runDbQuery(offset) {
+  var table = (el('db-table-select').value || 'game_data');
+  var limit = Math.max(1, Math.min(100, parseInt(el('db-table-limit').value, 10) || 25));
+  _dbOffset = offset || 0;
+  var resultEl = el('db-table-result');
+  var countEl  = el('db-query-count');
+  resultEl.innerHTML = '<span class="spinner"></span> Loading…';
+  countEl.textContent = '';
+
+  apiGet('/admin/db/table/' + encodeURIComponent(table) + '?userId=' + encodeURIComponent(adminUserId)
+      + '&limit=' + limit + '&offset=' + _dbOffset)
+    .then(function(d){
+      if(!d.ok){ resultEl.innerHTML='<span style="color:#ff8080;">Error: ' + esc(d.error) + '</span>'; return; }
+      _dbTotal = d.total || 0;
+      countEl.textContent = _dbTotal + ' total rows';
+      el('db-page-info').textContent = 'Rows ' + (_dbOffset + 1) + '–' + Math.min(_dbOffset + limit, _dbTotal) + ' of ' + _dbTotal;
+      el('db-prev-btn').disabled = (_dbOffset <= 0);
+      el('db-next-btn').disabled = (_dbOffset + limit >= _dbTotal);
+
+      var rows = d.rows || [];
+      if(!rows.length){
+        resultEl.innerHTML = '<span style="color:#666;">No rows found.</span>'; return;
+      }
+      // Build a compact table from the keys of the first row (excluding 'data' jsonb blob)
+      var skipCols = ['data'];
+      var cols = Object.keys(rows[0]).filter(function(k){ return skipCols.indexOf(k) === -1; });
+      var html = '<table style="min-width:600px;">'
+        + '<thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>'
+        + '<tbody>'
+        + rows.map(function(row){
+            return '<tr>' + cols.map(function(c){
+              var v = row[c];
+              if(v === null || v === undefined) return '<td style="color:#555;">—</td>';
+              var s = typeof v === 'object' ? JSON.stringify(v).slice(0, 120) : String(v).slice(0, 120);
+              return '<td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + esc(String(v)) + '">' + esc(s) + '</td>';
+            }).join('') + '</tr>';
+          }).join('')
+        + '</tbody></table>';
+      resultEl.innerHTML = html;
+    }).catch(function(e){
+      resultEl.innerHTML = '<span style="color:#ff8080;">Failed: ' + esc(e.message) + '</span>';
+    });
+}
+
+el('db-refresh-btn').addEventListener('click', loadDbStatus);
+el('db-query-btn').addEventListener('click', function(){ runDbQuery(0); });
+el('db-prev-btn').addEventListener('click', function(){
+  var limit = Math.max(1, parseInt(el('db-table-limit').value, 10) || 25);
+  runDbQuery(Math.max(0, _dbOffset - limit));
+});
+el('db-next-btn').addEventListener('click', function(){
+  var limit = Math.max(1, parseInt(el('db-table-limit').value, 10) || 25);
+  runDbQuery(_dbOffset + limit);
+});
+
+el('db-sync-btn').addEventListener('click', function(){
+  var statusEl = el('db-sync-status');
+  statusEl.style.color='#aaa'; statusEl.textContent='Syncing all data to Supabase…';
+  el('db-sync-btn').disabled=true;
+  apiPost('/admin/db/sync', { userId: adminUserId }).then(function(d){
+    if(!d.ok){ statusEl.style.color='#ff8080'; statusEl.textContent='Error: ' + d.error; return; }
+    var s = d.synced || {};
+    statusEl.style.color='#32cd32';
+    statusEl.textContent='✅ Synced — ' + (s.players||0) + ' players, ' + (s.plots||0) + ' plots, '
+      + (s.devUpdates||0) + ' dev updates, ' + (s.withdrawals||0) + ' withdrawals.';
+    toast('Database sync complete!', 'success');
+    loadDbStatus();
+  }).catch(function(e){
+    statusEl.style.color='#ff8080'; statusEl.textContent='Failed: ' + e.message;
+    toast('Sync failed: ' + e.message, 'error');
+  }).finally(function(){ el('db-sync-btn').disabled=false; });
+});
+
+// ── OAuth Endpoints ────────────────────────────────────────────────────────────
+var OAUTH_ENDPOINT_LABELS = {
+  authorization: 'Authorization',
+  token:         'Token',
+  jwks:          'JWKS',
+  oidcDiscovery: 'OIDC Discovery',
+};
+
+function loadOAuthEndpoints() {
+  var statusEl  = el('db-oauth-status');
+  var tableEl   = el('db-oauth-endpoints');
+  var rowsEl    = el('db-oauth-rows');
+  statusEl.style.color = '#aaa';
+  statusEl.innerHTML   = '<span class="spinner"></span> Loading…';
+  tableEl.style.display = 'none';
+
+  apiGet('/admin/db/oauth-endpoints?userId=' + encodeURIComponent(adminUserId)).then(function(d){
+    if (!d.ok) {
+      statusEl.style.color = '#ff8080';
+      statusEl.textContent = 'Error: ' + esc(d.error || 'Unknown error');
+      return;
+    }
+    var eps = d.endpoints || {};
+    var html = '';
+    Object.keys(OAUTH_ENDPOINT_LABELS).forEach(function(key){
+      var label = OAUTH_ENDPOINT_LABELS[key];
+      var url   = eps[key] || '';
+      html += '<tr>'
+        + '<td style="padding:6px 8px;white-space:nowrap;color:#ccc;">' + esc(label) + '</td>'
+        + '<td style="padding:6px 8px;word-break:break-all;">'
+        +   '<code style="color:#ffd700;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;font-size:11px;">' + esc(url) + '</code>'
+        + '</td>'
+        + '<td style="padding:6px 8px;">'
+        +   '<button class="adm-btn small oauth-copy-btn" data-url="' + esc(url) + '" title="Copy URL" style="padding:2px 8px;font-size:11px;">Copy</button>'
+        + '</td>'
+        + '</tr>';
+    });
+    rowsEl.innerHTML = html;
+    statusEl.style.display = 'none';
+    tableEl.style.display  = 'block';
+  }).catch(function(e){
+    statusEl.style.color = '#ff8080';
+    statusEl.textContent = 'Failed: ' + e.message;
+  });
+}
+
+el('db-oauth-rows').addEventListener('click', function(e){
+  var btn = e.target.closest('.oauth-copy-btn');
+  if (!btn) return;
+  var url = btn.getAttribute('data-url') || '';
+  if (url) navigator.clipboard.writeText(url).then(function(){ toast('Copied!', 'success'); });
+});
+
+el('db-oauth-refresh-btn').addEventListener('click', loadOAuthEndpoints);
+
+// Lazy-load when tab is activated
+document.querySelectorAll('.adm-tab[data-tab="database"]').forEach(function(t){
+  t.addEventListener('click', function(){ setTimeout(loadDbStatus, 100); setTimeout(loadOAuthEndpoints, 150); });
+});
+</script>  
+<script src="./admin-tm.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-insight.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-bugs.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-pageedit.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-integrity.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-referrals.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-giveaway.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-econ.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-updates.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./tm-listing-kit.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-shop.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-vendors.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-reports.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-quests.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="./admin-specialists.js?v=tm-20261128-1517-c66db4a"></script>
+</body>
+</html>

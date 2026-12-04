@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>⚡ ARAYA Energy — Tokenomics | TerraFormer.Online</title>
+<meta name="description" content="How ⚡ ARAYA Energy governs the TerraFormer.Online economy: supply, earning, spending, daily payout budget, exchange rate, cash-outs and safeguards." />
+<link rel="canonical" href="https://terraformer.online/tokenomics.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png?v=2" />
+<meta property="og:title" content="⚡ ARAYA Energy — Tokenomics" />
+<meta property="og:image" content="https://terraformer.online/images/brand/og-share.jpg?v=2" />
+<style>
+  :root{--gold:#ffd86b;--ink:#f3e6c4;--mute:#a99d84;--bg:#0d0b08;--card:rgba(255,255,255,.04);--line:rgba(255,215,0,.18);--green:#7cff9b}
+  *{box-sizing:border-box}html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1d10 0%,#0d0b08 60%);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--gold)}.wrap{max-width:980px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 60px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 18px}header img.coin{width:96px;height:96px;filter:drop-shadow(0 6px 18px rgba(255,200,80,.25))}
+  h1{margin:0;font-size:30px;color:var(--gold);line-height:1.15}h2{color:var(--gold);font-size:20px;margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}h3{font-size:16px;margin:16px 0 4px;color:#ffe9a8}
+  .sub{color:var(--mute)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}.v{font:800 20px system-ui;color:var(--gold)}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}th{color:var(--gold);font-weight:700}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.flow .arrow{font-size:28px;color:var(--gold);text-align:center}@media(max-width:640px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+  code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;font-size:12.5px;word-break:break-all}.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--gold);background:rgba(255,215,0,.12);color:var(--gold);text-decoration:none;font-weight:700;margin:4px 6px 4px 0}
+  .note{font-size:12.5px;color:var(--mute);border-left:3px solid var(--line);padding:6px 10px;margin:10px 0}.live{color:var(--green);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="coin" src="images/brand/energy-coin-256.webp?v=2" alt="ARAYA Energy" />
+    <div><h1>⚡ ARAYA Energy<br><span style="font-size:18px;color:var(--ink)">The governing token of TerraFormer.Online</span></h1>
+    <div class="sub">⚡ <b>ARAYA Energy</b> (ticker ENERGY, called <b>Energy</b> in the game) is the one currency in the game with real value — the energy that powers every camp, factory and plot. Everything else in the economy is measured against it.</div></div>
+  </header>
+  <a class="btn" href="./">⛏️ Play TerraFormer.Online</a> <a class="btn" target="_blank" rel="noopener" id="pump">Buy / sell Energy ↗</a>
+
+  <h2>Live numbers <span class="live" id="liveAt">loading…</span></h2>
+  <div class="grid">
+    <div class="card"><div class="k">Energy price</div><div class="v" id="price">—</div></div>
+    <div class="card"><div class="k">Market cap</div><div class="v" id="mcap">—</div></div>
+    <div class="card"><div class="k">Exchange rate</div><div class="v" id="gpt">—</div><div class="sub" style="font-size:12px">gold per Energy (floor 10)</div></div>
+    <div class="card"><div class="k">Treasury</div><div class="v" id="tre">—</div><div class="sub" style="font-size:12px">Energy held to pay players</div></div>
+    <div class="card"><div class="k">Daily payout limit</div><div class="v" id="cap">—</div><div class="sub" style="font-size:12px">Energy per player per day</div></div>
+    <div class="card"><div class="k">Fees</div><div class="v" id="fees">—</div><div class="sub" style="font-size:12px">convert / cash-out</div></div>
+  </div>
+
+  <h2>1. What Energy is — and what gold is</h2>
+  <table>
+    <tr><th></th><th>⚡ ARAYA Energy</th><th>Gold 💰</th></tr>
+    <tr><td>What it is</td><td>A real Solana token (mint <code id="mint">FwHB1xfXJWRz4ogkEdrt3LX7j9tQYkVwmN8Wi7eupump</code>, 6 decimals). Launched on pump.fun and graduated to PumpSwap. Total supply 1,847,855,606.89 ENERGY; about half is held long-term in the project's cold-storage wallets.</td><td>The in-game working currency</td></tr>
+    <tr><td>Can leave the game?</td><td><b>Yes</b> — withdraw to your Solana wallet (once cash-outs are open; email and ID verification required first)</td><td>No</td></tr>
+    <tr><td>How you get it</td><td>3D camps (live and idle), map auto-mining share, ore & gem sales, market trades, deposits from your wallet</td><td>Digging, panning, auto-mining, check-ins, referrals, gold packs, converting Energy</td></tr>
+    <tr><td>What it's for</td><td>Global upgrades, licences, 3D camp workers & buildings, Idle Autopilot, rescue lifts, converting to gold, cashing out</td><td>Land, tools, fuel, plot upgrades, water lines, storage, slots</td></tr>
+    <tr><td>Value rule</td><td colspan="2"><b>Energy is always worth more than gold.</b> 1 Energy = at least 10 gold, and more whenever Energy's dollar price is higher than gold's.</td></tr>
+  </table>
+
+  <h2>2. Why Energy governs the game</h2>
+  <p>Energy is the anchor every other number hangs from. The <b>economy regulator</b> reads the Energy market every 30 minutes — price, market cap, liquidity, volume — together with the treasury balance and what players earned and spent in the last 24 hours, and sets the game's levers from it:</p>
+  <ul>
+    <li><b>The daily Energy budget</b> — how much Energy all players together can earn per day.</li>
+    <li><b>Each player's daily payout limit</b> — the fair share of that budget.</li>
+    <li><b>The exchange rate</b> between Energy and gold.</li>
+    <li><b>Conversion and cash-out fees</b>, and the whole-game daily cash-out ceiling.</li>
+    <li><b>A circuit breaker</b> that pauses cash-outs automatically if the market crashes, and reopens them when it settles.</li>
+  </ul>
+  <p>So when Energy's market cap grows, the game can afford to pay players more; when it falls, payouts tighten automatically. That is what keeps the game able to pay out for years instead of weeks.</p>
+
+  <h2>3. The daily payout budget</h2>
+  <p>Each day, the Energy all players can earn is the <b>smallest</b> of three limits:</p>
+  <table>
+    <tr><th>Limit</th><th>Rule</th><th>Why</th></tr>
+    <tr><td>Treasury runway</td><td>Treasury Energy ÷ runway days (default 730)</td><td>The treasury lasts at least two years even if the full budget is paid every day.</td></tr>
+    <tr><td>Market-cap share</td><td>Up to 5% of Energy's market cap per year, in dollars</td><td>Payouts grow and shrink with the coin.</td></tr>
+    <tr><td>Liquidity</td><td>At most 0.5% of pool liquidity per day</td><td>Payouts never outrun what the market can absorb.</td></tr>
+  </table>
+  <p>Each player's limit is a fair share of that budget (split as if at least 5 players are active, up to 2× an even share), kept between a dollar floor and ceiling. Members get ×1.25. Anything you earn above your limit is <b>banked, not lost</b> — it pays out first as the next day's limit opens (members bank up to 30 days).</p>
+
+  <h2>4. Where Energy comes from and where it goes</h2>
+  <div class="flow">
+    <div class="card"><h3 style="margin-top:0">Energy in (earned)</h3><ul style="margin:0;padding-left:18px"><li>3D camps — workers, drills, rovers, live and while you're away</li><li>Map auto-mining — a Energy share bought from your fuel at the regulated rate</li><li>Ore, bar, gem and jewelry sales</li><li>Market trades and player trades</li><li>Deposits from your Solana wallet</li></ul></div>
+    <div class="arrow">⇄</div>
+    <div class="card"><h3 style="margin-top:0">Energy out (sinks)</h3><ul style="margin:0;padding-left:18px"><li>Camp workers, training, drill wages, buildings, merchant</li><li>Global upgrades, licences, Idle Autopilot, rescue lifts, quick-sale fees</li><li>Converting Energy → gold (fee 2–6%)</li><li>Cash-outs to your wallet (fee 3–15%)</li></ul></div>
+  </div>
+  <div class="note">Every Energy in and out is recorded in your personal <b>Energy ledger</b> — tap your Energy balance in the game. Gold has its own profit-and-loss ledger too.</div>
+
+  <h3>The exchange rate</h3>
+  <p><b>Energy → gold:</b> 1 Energy = the exchange rate in gold, minus the conversion fee. <b>Gold → Energy</b> (map auto-mining and the wallet): the exchange rate plus twice the fee, and only inside your daily payout limit. Converting back and forth always loses a little, so it can't be farmed.</p>
+
+  <h2>5. Cashing out</h2>
+  <ul>
+    <li>Cash-outs open once Energy's market cap passes <b>$100,000</b> (the gate set in the treasury rules) — the progress is shown live in every player's Energy Wallet.</li>
+    <li>To cash out, your account must be <b>at least 7 days old</b> with a <b>confirmed email</b>, and the wallet must be <b>linked by signing a message</b> from it (one wallet per account). One cash-out can be in progress at a time.</li>
+    <li>Each player's daily cash-out limit grows with level and with market-cap milestones; members get more.</li>
+    <li>The whole game has a daily dollar ceiling sized to what the market can absorb.</li>
+    <li>The circuit breaker pauses cash-outs automatically during a crash (−35% in 24 h or −25% in 6 h) or if liquidity gets very thin.</li>
+  </ul>
+
+  <h2>6. Safeguards</h2>
+  <ul>
+    <li><b>Server-priced everything</b> — rewards, item values and plot values are calculated on the server, never trusted from the device.</li>
+    <li><b>One daily limit across every way of earning Energy</b> — camps, auto-mining, digging and gold → Energy all share it.</li>
+    <li><b>Fair-value trading</b> — market listings and player-to-player trades must stay within a fair band of value.</li>
+    <li><b>No gold → Energy loopholes</b> — quick sales of land pay gold only; conversions always cost a fee.</li>
+    <li><b>Public ledgers</b> — completed trades are announced in the chat and kept on the public trade ledger.</li>
+    <li><b>Deposits are verified on chain</b> — Energy sent from your linked wallet to the treasury is credited only after the Solana transaction confirms.</li>
+    <li><b>Earnings are rate-limited</b> — camps can't report more than they could earn in the time that passed, and only on land you own.</li>
+  </ul>
+
+  <h2>7. Launch rewards (gold, not Energy)</h2>
+  <ul>
+    <li><b>10,000 gold</b> welcome bonus on your first sign-in.</li>
+    <li><b>Founder badge</b> for everyone who joins in the first 30 days after launch (October 4, 2026).</li>
+    <li><b>2,000 gold to both players</b> when a friend you invite reaches Level 5 — plus a share of the gold they spend with the game.</li>
+  </ul>
+  <p>Launch rewards are paid in gold, so they never draw on the Energy treasury.</p>
+
+  <h2>8. Open books</h2>
+  <p>What it has cost to build the game — tools, servers, domains, developer time — and the Energy held in the treasury to back the economy are published in the game: <b>Social Hub → “What it has cost to build TerraFormer”</b>.</p>
+
+  <h2>9. Membership & governance</h2>
+  <p>Members ($20/month) earn more of the daily budget (×1.25), bank up to 30 days of earnings, collect idle income for as long as they are members, auto-mine every plot they own and get ×2 check-in bonuses. The regulator's settings (runway, market-cap share, payout floor and ceiling, exchange-rate floor) are published here and tuned in the open as the game grows.</p>
+
+  <div class="note">Energy is a crypto token. Its price moves with the market and can go down as well as up. Nothing on this page is financial advice or a promise of earnings — in-game estimates are just estimates.</div>
+  <p class="sub" style="margin-top:24px">© TerraFormer.Online · <a href="./">Back to the game</a></p>
+</div>
+<script src="terramine-config.js"></script>
+<script src="./tm-uilayout.js?v=tm-20261128-1517-c66db4a"></script>
+<script>
+(function(){
+  var rc = window.RUNTIME_CONFIG || {}, api = (rc.GAME_API || 'https://iadptixzmckbetwpoycq.supabase.co/functions/v1/game-api').replace(/\/$/, '');
+  var mint = rc.TOKEN_MINT || 'FwHB1xfXJWRz4ogkEdrt3LX7j9tQYkVwmN8Wi7eupump';
+  document.getElementById('mint').textContent = mint; document.getElementById('pump').href = 'https://pump.fun/coin/' + mint;
+  function $(id){ return document.getElementById(id); }
+  function usd(n){ n = Number(n) || 0; return n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + Math.round(n).toLocaleString() : n >= 0.01 ? '$' + n.toFixed(2) : '$' + n.toPrecision(3); }
+  fetch(api + '/economy/public').then(function(r){ return r.json(); }).then(function(e){
+    if (!e || !e.ok) return;
+    $('price').textContent = e.priceUsd ? usd(e.priceUsd) : '—';
+    $('mcap').textContent = e.marketCapUsd ? usd(e.marketCapUsd) : '—';
+    $('gpt').textContent = (e.goldPerTm || 10) + ' 💰';
+    $('tre').textContent = e.treasuryTm ? Math.round(e.treasuryTm).toLocaleString() + ' Energy' : '—';
+    $('cap').textContent = e.mineUserDailyCap ? Math.round(e.mineUserDailyCap).toLocaleString() + ' Energy' : '—';
+    $('fees').textContent = ((e.convertFeeBp || 500)/100) + '% / ' + ((e.cashoutFeeBp || 500)/100) + '%';
+    $('liveAt').textContent = '● live' + (e.priceAt ? ' · ' + new Date(e.priceAt).toLocaleString() : '');
+  }).catch(function(){ $('liveAt').textContent = 'live data unavailable right now'; });
+})();
+</script>
+<nav style="max-width:880px;margin:30px auto 20px;padding:12px 16px;font:13px system-ui,sans-serif;color:#a99d84;border-top:1px solid rgba(255,215,0,.18)"><a style="color:#ffd86b" href="./">Play TerraFormer.Online</a> · <a style="color:#ffd86b" href="./about.html">About</a> · <a style="color:#ffd86b" href="./games-like-atlas-earth.html">Games like Atlas Earth &amp; TerraMine</a> · <a style="color:#ffd86b" href="./gem-atlas.html">Mineral Atlas</a> · <a style="color:#ffd86b" href="./help.html">Help</a></nav>
+</body>
+</html>

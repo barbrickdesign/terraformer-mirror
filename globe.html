@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="tm-build" content="tm-20261128-1517-c66db4a">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<title>TerraMine — World Mineral Globe</title>
+<style>
+  html,body{margin:0;height:100%;background:#03050a;color:#f2dfb0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;touch-action:none}
+  #globe{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #globe.drag{cursor:grabbing}
+  #labels{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .lbl{position:absolute;transform:translate(-50%,-135%);white-space:nowrap;font:700 11px system-ui;color:#fff;background:rgba(8,10,16,.72);border:1px solid rgba(255,216,107,.45);border-radius:999px;padding:2px 8px;pointer-events:auto;cursor:pointer;text-shadow:0 1px 2px #000}
+  .lbl.sel{background:rgba(60,40,6,.92);border-color:#ffd86b;color:#ffd86b;z-index:2}
+  .lbl.loc{border-color:rgba(90,220,255,.6);color:#bff3ff}
+  .back{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:30;padding:8px 13px;border-radius:16px;background:rgba(18,12,6,.92);border:1.5px solid rgba(214,168,74,.55);color:#f2dfb0;font:700 12px system-ui;text-decoration:none}
+  #panel{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;width:min(370px,92vw);max-height:calc(100vh - 20px);overflow-y:auto;z-index:20;scrollbar-width:thin}
+  .card{background:linear-gradient(180deg,rgba(24,16,7,.94),rgba(12,8,4,.94));border:1.5px solid rgba(214,168,74,.45);border-radius:12px;margin:0 0 8px;padding:11px 12px;backdrop-filter:blur(6px)}
+  h1{font:800 16px Georgia,serif;color:#ffd86b;margin:0 0 2px}
+  .sub{font-size:11px;color:#b8a888;line-height:1.45}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  input[type=search],select{background:#120c05;color:#f2dfb0;border:1px solid rgba(214,168,74,.45);border-radius:8px;padding:7px 9px;font:13px system-ui;min-width:0}
+  input[type=search]{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#e9dcc0;border-radius:999px;padding:3px 9px 3px 7px;font:600 11px system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 6px currentColor}
+  .chip.on{background:rgba(255,216,107,.16);border-color:#ffd86b;color:#fff}
+  .btn{display:inline-block;border:0;border-radius:9px;padding:7px 11px;font:800 12px system-ui;cursor:pointer;text-decoration:none;background:rgba(255,255,255,.08);color:#f2dfb0;border:1px solid rgba(214,168,74,.4)}
+  .btn.gold{background:linear-gradient(180deg,#ffd86b,#c8a84b);color:#241705;border-color:transparent}
+  .btn.cyan{background:rgba(60,190,230,.16);border-color:rgba(90,220,255,.55);color:#bff3ff}
+  .btn.sm{padding:4px 8px;font-size:11px}
+  details>summary{cursor:pointer;list-style:none;color:#ffd86b;font:700 13px system-ui}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary:after{content:'▾';float:right;opacity:.7}
+  details:not([open])>summary:after{content:'▸'}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px;line-height:1.5;margin:8px 0}
+  .kv b{color:#b8a888;font-weight:600}
+  .price{color:#7fd88f;font-weight:700}
+  .tag{display:inline-block;font:700 10px system-ui;border-radius:6px;padding:1px 6px;margin-right:4px}
+  .tag.A{background:#1f4d2a;color:#9ff0b0}.tag.D{background:#4d3d12;color:#ffd86b}.tag.H{background:#3a2a4d;color:#d7b8ff}.tag.C{background:#4d1f1f;color:#ffb0b0}
+  .list{max-height:38vh;overflow-y:auto;margin-top:6px}
+  .it{padding:6px 7px;border-radius:8px;cursor:pointer;font-size:12px;line-height:1.4;border:1px solid transparent}
+  .it:hover,.it.sel{background:rgba(200,168,75,.12);border-color:rgba(214,168,74,.35)}
+  .it small{color:#8a7a5c}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  table.px{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  table.px td{padding:3px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+  table.px td:last-child{text-align:right}
+  .toggles label{font-size:12px;display:inline-flex;align-items:center;gap:4px;margin:3px 10px 3px 0;cursor:pointer}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:40;background:#03050a;color:#ffd86b;font:700 14px system-ui;transition:opacity .6s}
+  #loading .bar{width:180px;height:4px;border-radius:4px;background:#222;overflow:hidden}
+  #loading .bar i{display:block;height:100%;width:30%;background:#ffd86b;animation:ld 1.1s infinite ease-in-out}
+  @keyframes ld{0%{margin-left:-30%}100%{margin-left:100%}}
+  #hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;font:600 11px system-ui;color:#cbb98f;background:rgba(8,10,16,.6);padding:4px 10px;border-radius:999px;pointer-events:none}
+  #toggleUI{display:none}
+  @media (max-width: 720px){
+    #panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:52vh;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,6,3,.0),rgba(8,6,3,.92) 18px)}
+    #panel.min .card{display:none}
+    #panel.min{background:none;pointer-events:none}
+    #toggleUI{display:block;position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:30}
+    #hint{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
+    .list{max-height:24vh}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Map</a>
+<button id="toggleUI" class="btn">☰ Panel</button>
+<canvas id="globe"></canvas>
+<div id="labels"></div>
+<div id="hint">Drag to spin · scroll / pinch to zoom · tap a marker or anywhere on Earth</div>
+<div id="panel"></div>
+<div id="loading"><div>🌍 Loading the globe…</div><div class="bar"><i></i></div></div>
+
+<script src="./terramine-config.js"></script>
+  <script src="./tm-uilayout.js?v=tm-20261128-1517-c66db4a"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./images/globe/topojson-client.min.js"></script>
+<script src="./images/globe/deposits.js"></script>
+<script src="./tm-gemrender.js"></script>
+<script src="./tm-gemdata.js"></script>
+<script src="./tm-gemgeo.js"></script>
+<script src="./tm-gemhab.js"></script>
+<script src="./tm-gemloc.js"></script>
+<script src="./tm-gemart.js"></script>
+<script>
+(function () {
+'use strict';
+var C = window.TM_COMMODITIES, DEP = window.TM_DEPOSITS;
+var IMG = 'images/globe/';
+var isMobile = Math.min(innerWidth, innerHeight) < 720 || /Mobi|Android/i.test(navigator.userAgent);
+var R2D = 180 / Math.PI, D2R = Math.PI / 180;
+
+/* ── helpers ── */
+function vec(lat, lng, r) { var phi = (90 - lat) * D2R, th = (lng + 180) * D2R;
+  return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th)); }
+function toLatLng(v) { var r = v.length(), lat = 90 - Math.acos(v.y / r) * R2D, lng = Math.atan2(v.z, -v.x) * R2D - 180; if (lng < -180) lng += 360; return { lat: lat, lng: lng }; }
+function km(a, b) { var dLa = (b.lat - a.lat) * D2R, dLo = (b.lng - a.lng) * D2R, x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * D2R) * Math.cos(b.lat * D2R) * Math.sin(dLo / 2) * Math.sin(dLo / 2); return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fmtLL(lat, lng) { return Math.abs(lat).toFixed(3) + '°' + (lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(lng).toFixed(3) + '°' + (lng >= 0 ? 'E' : 'W'); }
+function money(p) { return p >= 100 ? '$' + p.toLocaleString(undefined, { maximumFractionDigits: 0 }) : '$' + p.toFixed(2); }
+function priceTxt(k) { var c = C[k]; if (!c || c.price == null) return null; return money(c.price) + '/' + c.unit + (c.alt ? ' · ' + c.alt : ''); }
+
+/* real sun position (subsolar point) for an accurate day/night terminator */
+function subsolar(d) {
+  var start = Date.UTC(d.getUTCFullYear(), 0, 0), doy = (d.getTime() - start) / 864e5;
+  var decl = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10));
+  var B = 2 * Math.PI * (doy - 81) / 364, eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  var h = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+  var lng = -15 * (h - 12 + eot / 60); lng = ((lng + 540) % 360) - 180;
+  return { lat: decl, lng: lng };
+}
+
+/* ── renderer / scene ── */
+var canvas = document.getElementById('globe');
+var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+renderer.setPixelRatio(Math.min(isMobile ? 2 : 2, devicePixelRatio || 1));
+renderer.setClearColor(0x03050a, 1);
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(42, 1, 0.01, 200);
+var sunLight = new THREE.DirectionalLight(0xffffff, 1.0); scene.add(sunLight);
+var amb = new THREE.AmbientLight(0x404a60, 0.55); scene.add(amb);
+
+var opts = { realSun: true, clouds: true, borders: true, spin: true, labels: true, minerals: true };
+
+/* stars */
+(function () {
+  var n = 2600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (var i = 0; i < n; i++) { var v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize().multiplyScalar(60 + Math.random() * 40);
+    pos.set([v.x, v.y, v.z], i * 3); var t = 0.65 + Math.random() * 0.35; col.set([t, t, Math.min(1, t + 0.1)], i * 3); }
+  var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false })));
+})();
+
+/* Earth: day/night shader with ocean glint and bump relief */
+var loader = new THREE.TextureLoader();
+function tex(url, cb) { var t = loader.load(url, cb); t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; }
+var blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat); blank.needsUpdate = true;
+var earthU = {
+  dayMap: { value: blank }, nightMap: { value: blank }, waterMap: { value: blank }, bumpMap: { value: blank },
+  sunDir: { value: new THREE.Vector3(1, 0, 0) }, realSun: { value: 1 }, texel: { value: new THREE.Vector2(1 / 2048, 1 / 1024) }, bumpScale: { value: 2.2 },
+};
+var earthMat = new THREE.ShaderMaterial({
+  uniforms: earthU, extensions: { derivatives: true },
+  vertexShader: [
+    'varying vec2 vUv; varying vec3 vN; varying vec3 vW;',
+    'void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }'
+  ].join('\n'),
+  fragmentShader: [
+    'uniform sampler2D dayMap, nightMap, waterMap, bumpMap; uniform vec3 sunDir; uniform float realSun; uniform vec2 texel; uniform float bumpScale;',
+    'varying vec2 vUv; varying vec3 vN; varying vec3 vW;',
+    'void main(){',
+    '  vec3 N=normalize(vN);',
+    '  vec3 T=normalize(cross(vec3(0.0,1.0,0.0),N)); vec3 B=normalize(cross(N,T));',
+    '  float h0=texture2D(bumpMap,vUv).r, hu=texture2D(bumpMap,vUv+vec2(texel.x,0.0)).r, hv=texture2D(bumpMap,vUv+vec2(0.0,texel.y)).r;',
+    '  vec3 Nb=normalize(N - (T*(hu-h0) + B*(hv-h0))*bumpScale);',
+    '  vec3 day=texture2D(dayMap,vUv).rgb; vec3 night=texture2D(nightMap,vUv).rgb; float water=texture2D(waterMap,vUv).r;',
+    '  vec3 V=normalize(cameraPosition-vW);',
+    '  float ndl=dot(Nb,sunDir); float ndlS=dot(N,sunDir);',
+    '  float lit = realSun>0.5 ? smoothstep(-0.10,0.18,ndlS) : 1.0;',
+    '  float diff = realSun>0.5 ? clamp(ndl,0.0,1.0)*0.9+0.18 : clamp(dot(Nb,V),0.0,1.0)*0.35+0.75;',
+    '  vec3 col = day*diff;',
+    '  vec3 nightCol = day*0.16 + night*vec3(1.0,0.82,0.55)*1.25;',
+    '  col = mix(nightCol, col, lit);',
+    '  vec3 L = realSun>0.5 ? sunDir : V; vec3 H=normalize(L+V);',
+    '  float spec=pow(max(dot(N,H),0.0),48.0)*water*(realSun>0.5?0.55*lit:0.18);',
+    '  col += vec3(1.0,0.93,0.8)*spec;',
+    '  float rim=pow(1.0-max(dot(N,V),0.0),2.6);',
+    '  col += vec3(0.32,0.58,1.0)*rim*(realSun>0.5? (0.18+0.5*lit) : 0.5);',
+    '  gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n'),
+});
+var earth = new THREE.Mesh(new THREE.SphereGeometry(1, isMobile ? 128 : 192, isMobile ? 64 : 96), earthMat);
+scene.add(earth);
+
+var loadedDay = false;
+earthU.dayMap.value = tex(IMG + 'earth-2k.jpg', function () { loadedDay = true; hideLoading(); if (!isMobile) earthU.dayMap.value = tex(IMG + 'earth-4k.jpg'); });
+earthU.nightMap.value = tex(IMG + 'night-2k.jpg');
+earthU.waterMap.value = tex(IMG + 'water-2k.jpg');
+earthU.bumpMap.value = tex(IMG + 'bump-2k.jpg');
+function hideLoading() { var l = document.getElementById('loading'); l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 650); }
+setTimeout(function () { if (!loadedDay) hideLoading(); }, 9000);
+
+/* clouds */
+var clouds = new THREE.Mesh(new THREE.SphereGeometry(1.008, 96, 48),
+  new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: tex(IMG + 'clouds-2k.jpg'), transparent: true, opacity: 0.55, depthWrite: false }));
+scene.add(clouds);
+
+/* atmosphere halo */
+var atmo = new THREE.Mesh(new THREE.SphereGeometry(1.085, 96, 48), new THREE.ShaderMaterial({
+  side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  vertexShader: 'varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: 'varying vec3 vN; void main(){ float i=pow(0.68-dot(vN,vec3(0.0,0.0,1.0)),3.2); gl_FragColor=vec4(0.35,0.6,1.0,1.0)*i*1.6; }',
+}));
+scene.add(atmo);
+
+/* country borders + country lookup (Natural Earth via world-atlas) */
+var borders = null, countries = [];
+fetch(IMG + 'countries-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
+  var obj = topo.objects.countries;
+  countries = topojson.feature(topo, obj).features;
+  function lines(mesh, color, op, r) {
+    var pts = [];
+    mesh.coordinates.forEach(function (line) { for (var i = 1; i < line.length; i++) { var a = vec(line[i - 1][1], line[i - 1][0], r), b = vec(line[i][1], line[i][0], r); pts.push(a.x, a.y, a.z, b.x, b.y, b.z); } });
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: op, depthWrite: false }));
+  }
+  borders = new THREE.Group();
+  borders.add(lines(topojson.mesh(topo, obj, function (a, b) { return a !== b; }), 0xffe3a0, 0.42, 1.0016));
+  borders.add(lines(topojson.mesh(topo, obj, function (a, b) { return a === b; }), 0x9fd4ff, 0.22, 1.0016));
+  borders.visible = opts.borders; scene.add(borders);
+}).catch(function () {});
+function pip(pt, ring) { var x = pt[0], y = pt[1], inside = false; for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) { var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside; } return inside; }
+function countryAt(lat, lng) {
+  for (var i = 0; i < countries.length; i++) { var g = countries[i].geometry; if (!g) continue;
+    var polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    for (var p = 0; p < polys.length; p++) if (pip([lng, lat], polys[p][0])) { var hole = false; for (var h = 1; h < polys[p].length; h++) if (pip([lng, lat], polys[p][h])) hole = true; if (!hole) return countries[i].properties.name; } }
+  return null;
+}
+var MINDAT_COUNTRY = { 'United States of America': 'USA', 'United Kingdom': 'UK', 'Dem. Rep. Congo': 'DR Congo', 'Russia': 'Russia', 'Dominican Rep.': 'Dominican Republic', 'Central African Rep.': 'Central African Republic', 'Bosnia and Herz.': 'Bosnia and Herzegovina', 'S. Sudan': 'South Sudan', 'Eq. Guinea': 'Equatorial Guinea', 'Solomon Is.': 'Solomon Islands', "Côte d'Ivoire": 'Ivory Coast' };
+
+/* ── deposit markers ── */
+var markerGroup = new THREE.Group(); scene.add(markerGroup);
+var hitTargets = [], markers = [];
+var hitGeo = new THREE.SphereGeometry(0.022, 8, 8), hitMat = new THREE.MeshBasicMaterial({ visible: false });
+DEP.forEach(function (d, i) {
+  var col = new THREE.Color((C[d.k[0]] || {}).color || '#ffd86b');
+  var size = [0, 0.0055, 0.0072, 0.0095][d.sig || 1], h = [0, 0.018, 0.03, 0.05][d.sig || 1];
+  var g = new THREE.Group();
+  var base = vec(d.lat, d.lng, 1.0), tip = vec(d.lat, d.lng, 1.0 + h);
+  var spike = new THREE.Mesh(new THREE.CylinderGeometry(size * 0.28, size * 0.28, h, 6), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: d.s === 'H' || d.s === 'C' ? 0.55 : 0.9 }));
+  spike.position.copy(base.clone().add(tip).multiplyScalar(0.5)); spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), base.clone().normalize());
+  var head = new THREE.Mesh(new THREE.SphereGeometry(size, 12, 10), new THREE.MeshBasicMaterial({ color: col }));
+  head.position.copy(tip);
+  var ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.3, size * 1.9, 24), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+  ring.position.copy(vec(d.lat, d.lng, 1.0012)); ring.lookAt(vec(d.lat, d.lng, 2));
+  var hit = new THREE.Mesh(hitGeo, hitMat); hit.position.copy(tip); hit.userData.idx = i;
+  g.add(spike, head, ring, hit); markerGroup.add(g);
+  hitTargets.push(hit); markers.push({ g: g, head: head, ring: ring, tip: tip, d: d });
+});
+
+/* ── mineral & gem localities from the Gem & Mineral Atlas (TMGemData + famous-locality specimens TMGemLoc) ── */
+var GD = window.TMGemData, GL = window.TMGemLoc, MG = [], minGroup = new THREE.Group(), minHits = [], selMin = -1; scene.add(minGroup);
+if (GD) (function () { var idx = {};
+  function put(lat, lng, place, item) { if (!isFinite(lat) || !isFinite(lng)) return; var k = (Math.round(lat * 4) / 4) + ',' + (Math.round(lng * 4) / 4), g = idx[k];
+    if (!g) { g = idx[k] = { lat: lat, lng: lng, place: place, items: [], seen: {}, famous: 0 }; MG.push(g); } if (g.seen[item.key]) return; g.seen[item.key] = 1; g.items.push(item); if (item.loc) g.famous++; }
+  GD.list.forEach(function (e) { var par = e.p && GD.get(e.p); if (par && par.locs === e.locs) return;
+    (e.locs || []).forEach(function (l) { put(l[2], l[3], l[0] + ', ' + ((GD.geo && GD.geo.CC[l[1]]) || l[1]), { key: 'm:' + e.id, id: e.id, name: e.name, art: { name: e.name }, v: e.value || 0 }); }); });
+  if (GL) GL.list.forEach(function (v) { put(v.lat, v.lng, v.place + ', ' + ((GD.geo && GD.geo.CC[v.cc]) || v.cc), { key: 'l:' + v.id, id: v.id, name: v.name, art: { specId: v.id, name: v.name }, v: 100 + (v.prem || 1), loc: v }); });
+  var gGeo = new THREE.OctahedronGeometry(0.0062, 0), mFam = new THREE.MeshBasicMaterial({ color: 0xffd86b }), mMin = new THREE.MeshBasicMaterial({ color: 0x3fe0c5 });
+  MG.forEach(function (g, i) { g.items.sort(function (a, b) { return b.v - a.v; });
+    var m = new THREE.Mesh(gGeo, g.famous ? mFam : mMin); m.position.copy(vec(g.lat, g.lng, 1.006)); m.lookAt(vec(g.lat, g.lng, 2)); g.mesh = m; minGroup.add(m);
+    var hm = new THREE.Mesh(hitGeo, hitMat); hm.scale.setScalar(0.7); hm.position.copy(m.position); hm.userData.mg = i; minGroup.add(hm); minHits.push(hm); g.hit = hm; });
+})();
+function minVisible(g) { if (!opts.minerals) return false; if (!F.q) return true; var s = (g.place + ' ' + g.items.map(function (x) { return x.name; }).join(' ')).toLowerCase(); return s.indexOf(F.q) >= 0; }
+function applyMinFilter() { MG.forEach(function (g) { var v = minVisible(g); g.mesh.visible = v; g.hit.visible = v; }); }
+function artUrl(it, px) { try { return window.TMGemArt ? window.TMGemArt.url(it.art, px) : null; } catch (_) { return null; } }
+function selectMin(i, fly) { sel = -1; selPoint = null; selMin = i; pinGroup.clear(); pinGroup.userData.ll = null; mindatState = null; locGroup.clear(); locHits = [];
+  var g = MG[i]; if (fly) flyTo(g.lat, g.lng, Math.min(cam.dist, 1.8)); renderSel(); renderList(); if (isMobile) panel.classList.remove('min'); pickOut(g.lat, g.lng, g.place.split(',')[0]); }
+function minNear(lat, lng, kmMax) { return MG.map(function (g, i) { return { i: i, km: km({ lat: lat, lng: lng }, g) }; }).filter(function (x) { return x.km <= kmMax; }).sort(function (a, b) { return a.km - b.km; }); }
+function minListHtml(g) { return g.items.map(function (x) { var u = artUrl(x, 40);
+    return '<div class="it" style="display:flex;gap:8px;align-items:center;cursor:default">' + (u ? '<img src="' + u + '" width="40" height="40" alt="">' : '💎') + '<div style="flex:1"><b style="color:#fff">' + esc(x.name) + '</b>'
+      + (x.loc ? '<br><small style="color:#ffd86b">⭐ famous locality · ×' + x.loc.prem + ' trade premium</small><br><small style="color:#cdbf9c">' + esc(x.loc.trait) + '</small>' : '') + '</div>'
+      + '<a class="btn sm" href="gem-atlas.html#' + esc(x.id) + '" target="_blank" rel="noopener" title="Open in the Gem &amp; Mineral Atlas">📖</a></div>'; }).join(''); }
+
+/* Mindat localities + route layers */
+var locGroup = new THREE.Group(); scene.add(locGroup);
+var routeGroup = new THREE.Group(); scene.add(routeGroup);
+var pinGroup = new THREE.Group(); scene.add(pinGroup);
+var locHits = [];
+
+/* ── camera orbit (globe stays north-up so the real sun lines up) ── */
+var cam = { lat: 40, lng: -100, dist: isMobile ? 3.5 : 2.9 }, goal = null, vel = { lat: 0, lng: 0 };
+function placeCamera() { var p = vec(cam.lat, cam.lng, cam.dist); camera.position.copy(p); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); }
+function flyTo(lat, lng, dist) { goal = { lat: lat, lng: lng, dist: dist || Math.min(cam.dist, 2.1) }; opts.spin = false; syncToggles(); }
+
+var pointers = new Map(), dragStart = null, moved = false, pinch0 = 0, dist0 = 0;
+canvas.addEventListener('pointerdown', function (e) { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) { dragStart = { x: e.clientX, y: e.clientY }; moved = false; canvas.classList.add('drag'); goal = null; }
+  if (pointers.size === 2) { var a = [...pointers.values()]; pinch0 = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); dist0 = cam.dist; } });
+canvas.addEventListener('pointermove', function (e) {
+  var prev = pointers.get(e.pointerId); if (!prev) { hover(e); return; }
+  if (pointers.size === 2) { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); var a = [...pointers.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+    if (pinch0 > 0) cam.dist = Math.max(1.18, Math.min(6, dist0 * pinch0 / d)); moved = true; return; }
+  var dx = e.clientX - prev.x, dy = e.clientY - prev.y; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (Math.abs(e.clientX - dragStart.x) + Math.abs(e.clientY - dragStart.y) > 6) moved = true;
+  var k = (cam.dist - 1) * 0.0045; vel.lng = -dx * k * 57; vel.lat = dy * k * 57;
+  cam.lng -= dx * k * 57; cam.lat = Math.max(-85, Math.min(85, cam.lat + dy * k * 57)); opts.spin = false;
+});
+function up(e) { var was = pointers.has(e.pointerId); pointers.delete(e.pointerId); canvas.classList.remove('drag');
+  if (!was) return; if (pointers.size === 0 && !moved) click(e); if (pointers.size < 2) pinch0 = 0; }
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', function (e) { pointers.delete(e.pointerId); });
+canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(1.18, Math.min(6, cam.dist * (1 + e.deltaY * 0.0012))); goal = null; }, { passive: false });
+
+var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(e, targets) { var r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  var eh = ray.intersectObject(earth, false)[0]; var hits = targets ? ray.intersectObjects(targets, false) : [];
+  var h = hits.find(function (x) { return !eh || x.distance < eh.distance + 0.01; });
+  return { hit: h || null, earth: eh || null }; }
+function click(e) {
+  var p = pick(e, hitTargets.concat(locHits, minHits.filter(function (h) { return h.visible; })));
+  if (p.hit) { var u = p.hit.object.userData; if (u.loc) selectLoc(u.loc); else if (u.mg != null) selectMin(u.mg, true); else select(u.idx, true); return; }
+  if (p.earth) { var ll = toLatLng(p.earth.point); selectPoint(ll.lat, ll.lng); }
+}
+var hovered = -1;
+function hover(e) { if (isMobile) return; var p = pick(e, hitTargets); var i = p.hit ? p.hit.object.userData.idx : -1; if (i !== hovered) { hovered = i; canvas.style.cursor = i >= 0 ? 'pointer' : 'grab'; } }
+
+/* ── labels (HTML, projected each frame) ── */
+var labelBox = document.getElementById('labels'), labelEls = {};
+function labelFor(key, text, cls, onclick) { var el = labelEls[key]; if (!el) { el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.textContent = text; el.onclick = onclick; labelBox.appendChild(el); labelEls[key] = el; } return el; }
+var tmpV = new THREE.Vector3();
+function updateLabels() {
+  var camDir = camera.position.clone().normalize(), w = innerWidth, h = innerHeight, shown = {};
+  function place(key, pos, text, cls, onclick) {
+    if (pos.clone().normalize().dot(camDir) < 0.25) return;
+    tmpV.copy(pos).project(camera); if (tmpV.z > 1) return;
+    var el = labelFor(key, text, cls, onclick); el.style.left = ((tmpV.x + 1) / 2 * w) + 'px'; el.style.top = ((1 - tmpV.y) / 2 * h) + 'px'; el.style.display = 'block'; shown[key] = 1;
+  }
+  if (opts.labels) {
+    var zoomed = cam.dist < 2.2, budget = isMobile ? 10 : 22;
+    markers.forEach(function (m, i) { if (!m.g.visible || budget <= 0) return; var d = m.d;
+      if (i === sel || i === hovered || d.sig === 3 || (zoomed && d.sig >= 2) || cam.dist < 1.5) { place('d' + i, m.tip, d.n, i === sel ? 'sel' : '', function () { select(i, true); }); budget--; } });
+  } else if (sel >= 0) place('d' + sel, markers[sel].tip, markers[sel].d.n, 'sel', null);
+  if (selMin >= 0) place('mg' + selMin, MG[selMin].mesh.position, '💎 ' + MG[selMin].place.split(',')[0], 'sel', null);
+  if (opts.labels && opts.minerals && cam.dist < 1.7) { var mb = isMobile ? 6 : 14; MG.forEach(function (g, i) { if (mb <= 0 || !g.famous || i === selMin || !g.mesh.visible) return; place('mg' + i, g.mesh.position, '⭐ ' + g.items.filter(function (x) { return x.loc; })[0].name, 'loc', function () { selectMin(i, true); }); mb--; }); }
+  if (pinGroup.userData.ll) { var ll = pinGroup.userData.ll; place('pin', vec(ll.lat, ll.lng, 1.01), '📍 ' + fmtLL(ll.lat, ll.lng), 'loc'); }
+  for (var k in labelEls) { if (!shown[k]) labelEls[k].style.display = 'none'; if (k.charAt(0) === 'd') labelEls[k].classList.toggle('sel', k === 'd' + sel); }
+}
+
+/* ── filters ── */
+var F = { q: '', kinds: {}, status: 'all' };
+function visible(d) {
+  var ks = Object.keys(F.kinds).filter(function (k) { return F.kinds[k]; });
+  if (ks.length && !d.k.some(function (k) { return F.kinds[k]; })) return false;
+  if (F.status === 'active' && !(d.s === 'A' || d.s === 'D')) return false;
+  if (F.status === 'historic' && !(d.s === 'H' || d.s === 'C')) return false;
+  if (F.q) { var s = (d.n + ' ' + d.c + ' ' + d.r + ' ' + d.m + ' ' + d.t).toLowerCase(); if (s.indexOf(F.q) < 0) return false; }
+  return true;
+}
+function applyFilters() { markers.forEach(function (m) { m.g.visible = visible(m.d); }); applyMinFilter(); renderList(); }
+
+/* ── selection ── */
+var sel = -1, selPoint = null, mindatState = null, route = [];
+function select(i, fly) { sel = i; selPoint = null; selMin = -1; pinGroup.clear(); pinGroup.userData.ll = null; mindatState = null; locGroup.clear(); locHits = [];
+  var d = DEP[i]; if (fly) flyTo(d.lat, d.lng, Math.min(cam.dist, 2.0)); renderSel(); renderList(); if (isMobile) panel.classList.remove('min'); pickOut(d.lat, d.lng, d.name || d.n || ''); }
+var PICK = new URLSearchParams(location.search).get('pick');   // ?pick=travel: the game asks where to travel
+function pickOut(lat, lng, name) { if (PICK && window.parent !== window) window.parent.postMessage({ type: 'tm-globe-pick', lat: lat, lng: lng, name: name || '' }, location.origin); }
+function selectPoint(lat, lng) { sel = -1; selMin = -1; mindatState = null; locGroup.clear(); locHits = [];
+  selPoint = { lat: lat, lng: lng, country: countryAt(lat, lng) };
+  pinGroup.clear(); var pin = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 10), new THREE.MeshBasicMaterial({ color: 0x5ad8ff })); pin.position.copy(vec(lat, lng, 1.004)); pinGroup.add(pin); pinGroup.userData.ll = { lat: lat, lng: lng };
+  renderSel(); renderList(); if (isMobile) panel.classList.remove('min'); pickOut(lat, lng, selPoint.country || ''); }
+function selectLoc(l) { selPoint = { lat: l.lat, lng: l.lng, country: mindatState && mindatState.country, loc: l }; flyTo(l.lat, l.lng, Math.min(cam.dist, 1.6)); renderSel(); pickOut(l.lat, l.lng, l.name || ''); }
+function nearest(lat, lng, n) { return DEP.map(function (d, i) { return { i: i, km: km({ lat: lat, lng: lng }, d) }; }).sort(function (a, b) { return a.km - b.km; }).slice(0, n); }
+
+/* Mindat: real recorded localities around the selection */
+var MINDAT_EL = { au: 'Au', ag: 'Ag', cu: 'Cu', pgm: 'Pt', ni: 'Ni', li: 'Li', co: 'Co', u: 'U', fe: 'Fe', zn: 'Zn', sn: 'Sn', ree: 'Ce', mo: 'Mo' };
+function mindatNear(country, txt, k, center) {
+  var base = ((window.RUNTIME_CONFIG || {}).SUPABASE_URL || '').replace(/\/$/, '');
+  mindatState = { loading: true, country: country, txt: txt, k: k, list: [] }; renderSel();
+  var u = base + '/functions/v1/mindat/near?country=' + encodeURIComponent(country) + (txt ? '&txt=' + encodeURIComponent(txt) : '') + (MINDAT_EL[k] ? '&el=' + MINDAT_EL[k] : '') + '&page_size=50';
+  fetch(u, { headers: { apikey: (window.RUNTIME_CONFIG || {}).SUPABASE_ANON_KEY || '' } }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) throw new Error(j.error || 'Mindat unavailable');
+    var list = j.localities.map(function (l) { l.km = center ? km(center, l) : null; return l; }).sort(function (a, b) { return (a.km || 0) - (b.km || 0); });
+    mindatState = { country: country, txt: txt, k: k, list: list };
+    locGroup.clear(); locHits = [];
+    list.forEach(function (l) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 8, 8), new THREE.MeshBasicMaterial({ color: 0x5ad8ff })); m.position.copy(vec(l.lat, l.lng, 1.003)); locGroup.add(m);
+      var hm = new THREE.Mesh(hitGeo, hitMat); hm.scale.setScalar(0.6); hm.position.copy(m.position); hm.userData.loc = l; locGroup.add(hm); locHits.push(hm); });
+    renderSel();
+  }).catch(function (e) { mindatState = { country: country, error: e.message || String(e), list: [] }; renderSel(); });
+}
+
+/* route planner */
+function addStop(s) { route.push(s); drawRoute(); renderRoute(); tripQuote(s); }
+/* ── trip to a place: distance from where you are now, time & cost to walk / drive / fly, pay and go (in the game) ── */
+var GAME = null; try { if (window.parent !== window && window.parent.tmTravel) GAME = window.parent; } catch (_) {}
+var trip = null, tripGroup = new THREE.Group(); scene.add(tripGroup);
+// inside the game: map links fly the game's map (closing the globe) instead of reloading the page
+if (GAME) document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="index.html"]') : null; if (!a) return; ev.preventDefault(); ev.stopPropagation();
+  var u = new URL(a.href), la = parseFloat(u.searchParams.get('lat')), ln = parseFloat(u.searchParams.get('lng'));
+  if (isFinite(la) && isFinite(ln)) GAME.tmTravel.show(la, ln); else if (GAME.tmCloseGlobe) GAME.tmCloseGlobe(); }, true);
+function arcLine(a0, b0, color) { var a = vec(a0.lat, a0.lng, 1).normalize(), b = vec(b0.lat, b0.lng, 1).normalize(), ang = a.angleTo(b), pts = [], n = Math.max(16, Math.ceil(ang * 60));
+  for (var t = 0; t <= n; t++) { var f = t / n, sn = Math.sin(ang), p = sn < 1e-6 ? a.clone() : a.clone().multiplyScalar(Math.sin((1 - f) * ang) / sn).add(b.clone().multiplyScalar(Math.sin(f * ang) / sn)); pts.push(p.multiplyScalar(1.004 + Math.sin(f * Math.PI) * Math.min(0.3, ang * 0.2))); }
+  return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.95 })); }
+function drawTrip() { tripGroup.clear(); if (!trip || !trip.q || !trip.q.from || !isFinite(trip.q.from.lat)) return; var q = trip.q;
+  tripGroup.add(arcLine(q.from, q.to, trip.done ? 0x7cff9b : 0xffd86b));
+  var me = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 10), new THREE.MeshBasicMaterial({ color: 0x7cff9b })); me.position.copy(vec(q.from.lat, q.from.lng, 1.005)); tripGroup.add(me);
+  var to = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffd86b })); to.position.copy(vec(q.to.lat, q.to.lng, 1.005)); tripGroup.add(to); }
+function tripQuote(s) {
+  if (!GAME) { trip = { s: s, standalone: 1 }; return renderTrip(); }
+  var me = GAME.tmTravel.me(); if (!me) { trip = { s: s, error: 'Sign in to the game to travel.' }; return renderTrip(); }
+  trip = { s: s, loading: 1, me: me }; renderTrip();
+  GAME.tmTravel.quote(s.lat, s.lng, s.name).then(function (q) { trip = { s: s, q: q, me: me }; drawTrip(); renderTrip(); flyTo(s.lat, s.lng, Math.max(cam.dist, 2.4)); })
+    .catch(function (e) { trip = { s: s, error: (e && e.message) || 'Could not plan that trip.' }; renderTrip(); }); }
+function fmtMin(m) { return m >= 1440 ? Math.floor(m / 1440) + ' d ' + Math.floor((m % 1440) / 60) + ' h' : m >= 120 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'; }
+function renderTrip() { var c = document.getElementById('tripCard'); if (!c) return; if (!trip) { c.style.display = 'none'; return; } c.style.display = 'block'; var s0 = trip.s, h = '';
+  h += '<div class="row" style="justify-content:space-between"><b style="font:800 15px Georgia,serif;color:#ffd86b">🧭 Trip to ' + esc(s0.name) + '</b><button class="btn sm" id="tripX">✕</button></div>';
+  if (trip.standalone) h += '<div class="sub">Open the globe from inside the game (the 🌍 button) to see the distance from where you are, the cost, and to pay and start the trip with your account.</div><div class="row" style="margin-top:6px"><a class="btn gold" href="index.html?lat=' + s0.lat.toFixed(4) + '&lng=' + s0.lng.toFixed(4) + '&z=12">⛏️ Open the game here</a></div>';
+  else if (trip.loading) h += '<div class="sub">Working out the distance and cost from where you are…</div>';
+  else if (trip.error) h += '<div class="sub" style="color:#ffb0b0">' + esc(trip.error) + '</div>';
+  else if (trip.done) h += '<div class="sub" style="color:#9ff0b0;font-size:13px">✅ ' + esc(trip.done.message || 'On your way!') + '</div><div class="sub">When you arrive you can buy plots inside your orange circle there.</div>'
+      + '<div class="row" style="margin-top:6px"><button class="btn gold" id="tripShow">⛏️ Show the plots there</button></div>';
+  else if (trip.q) { var q = trip.q, me = trip.me || {};
+    h += '<div class="kv"><b>From</b><span>' + esc((q.from && q.from.name) || 'your location') + '</span><b>To</b><span>' + esc(q.to.name || s0.name) + ' · ' + fmtLL(q.to.lat, q.to.lng) + '</span><b>Distance</b><span><b style="color:#fff">' + q.km.toLocaleString() + ' km</b>' + (q.land ? '' : ' <span style="color:#ffb0b0">(open ocean)</span>') + '</span><b>Your gold</b><span>' + Math.round(me.gold || 0).toLocaleString() + ' 💰</span></div>';
+    if (q.buyAnywhere || me.member) h += '<div class="sub" style="color:#ffd86b;margin-top:6px">👑 You\'re a member — you can buy plots anywhere without travelling.</div><div class="row" style="margin-top:4px"><button class="btn gold" id="tripShow">⛏️ Buy plots there now</button></div><div class="sub" style="margin-top:6px">Or travel there anyway (members pay 25% less):</div>';
+    else h += '<div class="sub" style="margin-top:6px">You can buy land inside the orange circle around where you are — travel there to buy plots near this spot.</div>';
+    if (me.travelling) h += '<div class="sub" style="color:#ffb0b0">You\'re already travelling to ' + esc(me.travelling.destName || 'somewhere') + ' — wait until you arrive or cancel it in the Travel tab.</div>';
+    h += '<div class="row" style="margin-top:6px;gap:6px">' + q.modes.map(function (m) { return '<button class="btn ' + (m.ok ? 'cyan' : '') + '" data-go="' + esc(m.mode) + '"' + (m.ok && !me.travelling ? '' : ' disabled style="opacity:.45" title="' + esc(m.why || '') + '"') + '>' + m.icon + ' ' + esc(m.label) + '<br><small style="font-weight:600">' + fmtMin(m.minutes) + ' · ' + (m.cost ? m.cost.toLocaleString() + ' 💰' : 'free') + '</small>' + (m.ok ? '' : '<br><small style="color:#ffb0b0">' + esc(m.why || '') + '</small>') + '</button>'; }).join('') + '</div>'
+      + '<div class="sub" style="margin-top:4px">Tap a way to travel to pay and start the trip.</div>'; }
+  c.innerHTML = h;
+  var x = document.getElementById('tripX'); if (x) x.onclick = function () { trip = null; tripGroup.clear(); renderTrip(); };
+  var sh = document.getElementById('tripShow'); if (sh) sh.onclick = function () { GAME.tmTravel.show(s0.lat, s0.lng); };
+  Array.prototype.forEach.call(c.querySelectorAll('[data-go]'), function (b) { b.onclick = function () { var m = b.getAttribute('data-go'), mm = trip.q.modes.filter(function (z) { return z.mode === m; })[0];
+    if (mm && mm.cost && !confirm('Pay ' + mm.cost.toLocaleString() + ' gold to ' + mm.label.toLowerCase() + ' to ' + (trip.q.to.name || s0.name) + ' (' + trip.q.km.toLocaleString() + ' km, ' + fmtMin(mm.minutes) + ')?')) return;
+    b.disabled = true; b.textContent = 'Starting…';
+    GAME.tmTravel.go(m).then(function (d) { trip.done = d; drawTrip(); renderTrip(); }).catch(function (e) { trip.error = (e && e.message) || 'Travel failed'; trip.q = null; renderTrip(); }); }; });
+  if (isMobile) panel.classList.remove('min'); try { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {} }
+function drawRoute() {
+  routeGroup.clear();
+  for (var i = 1; i < route.length; i++) {
+    var a = vec(route[i - 1].lat, route[i - 1].lng, 1).normalize(), b = vec(route[i].lat, route[i].lng, 1).normalize();
+    var ang = a.angleTo(b), pts = [], n = Math.max(16, Math.ceil(ang * 60));
+    for (var t = 0; t <= n; t++) { var f = t / n, s = Math.sin(ang), p = s < 1e-6 ? a.clone() : a.clone().multiplyScalar(Math.sin((1 - f) * ang) / s).add(b.clone().multiplyScalar(Math.sin(f * ang) / s));
+      pts.push(p.multiplyScalar(1.003 + Math.sin(f * Math.PI) * Math.min(0.25, ang * 0.18))); }
+    routeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x5ad8ff, transparent: true, opacity: 0.9 })));
+  }
+  route.forEach(function (s, i) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.007, 10, 8), new THREE.MeshBasicMaterial({ color: i === 0 ? 0x7cff9b : 0x5ad8ff })); m.position.copy(vec(s.lat, s.lng, 1.004)); routeGroup.add(m); });
+}
+
+/* ── UI ── */
+var panel = document.getElementById('panel'); if (isMobile) panel.classList.add('min');
+var tgl = document.getElementById('toggleUI');
+function syncTgl() { tgl.textContent = panel.classList.contains('min') ? '☰ Show panel' : '✕ Hide panel'; }
+tgl.onclick = function () { panel.classList.toggle('min'); syncTgl(); };
+setTimeout(syncTgl, 0);
+panel.innerHTML =
+  '<div class="card keep"><h1>🌍 World Mineral Globe</h1><div class="sub">' + (MG.length ? '<b style="color:#7ff0dc">💎 ' + MG.length + ' mineral &amp; gem localities</b> from the Gem &amp; Mineral Atlas (⭐ gold = famous localities) and ' : '') + DEP.length + ' real deposits — producing mines, giants in development and historic camps. Tap a marker or any point on Earth; pull real recorded localities from Mindat.org and plan a route.</div>' +
+  '<div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search mine, country, mineral…"><select id="st"><option value="all">All</option><option value="active">Producing / dev.</option><option value="historic">Historic / closed</option></select></div>' +
+  '<div class="chips" id="chips"></div></div>' +
+  '<div class="card keep" id="selCard" style="display:none"></div>' +
+  '<div class="card keep" id="tripCard" style="display:none"></div>' +
+  '<details class="card" id="routeCard"><summary>🧭 Trip planner <span id="routeCount" style="color:#b8a888;font-weight:600"></span></summary><div id="route"></div></details>' +
+  '<details class="card" id="listCard"><summary>🗺️ Deposits <span id="listCount" style="color:#b8a888;font-weight:600"></span></summary><div class="list" id="list"></div></details>' +
+  '<details class="card"><summary>💰 Reference prices</summary><table class="px" id="px"></table><div class="sub" style="margin-top:6px">' + esc(window.TM_PRICE_SOURCES) + '</div></details>' +
+  '<details class="card"><summary>🛰️ Layers</summary><div class="toggles" id="tg" style="margin-top:6px"></div><div class="sub" style="margin-top:4px">Day/night follows the real position of the Sun right now. Imagery: NASA Blue Marble; borders: Natural Earth.</div></details>';
+var chips = document.getElementById('chips');
+Object.keys(C).forEach(function (k) {
+  var n = DEP.filter(function (d) { return d.k.indexOf(k) >= 0; }).length; if (!n) return;
+  var b = document.createElement('span'); b.className = 'chip'; b.innerHTML = '<i style="background:' + C[k].color + ';color:' + C[k].color + '"></i>' + esc(C[k].name.split(' (')[0]) + ' <small style="opacity:.6">' + n + '</small>';
+  b.onclick = function () { F.kinds[k] = !F.kinds[k]; b.classList.toggle('on', !!F.kinds[k]); applyFilters(); }; chips.appendChild(b);
+});
+document.getElementById('q').oninput = function (e) { F.q = e.target.value.trim().toLowerCase(); applyFilters(); };
+document.getElementById('st').onchange = function (e) { F.status = e.target.value; applyFilters(); };
+document.getElementById('px').innerHTML = Object.keys(C).filter(function (k) { return C[k].price != null; }).map(function (k) {
+  return '<tr><td><span class="dot" style="background:' + C[k].color + '"></span>' + esc(C[k].name) + (C[k].note ? ' <small style="color:#8a7a5c">(' + esc(C[k].note) + ')</small>' : '') + '</td><td><span class="price">' + money(C[k].price) + '</span>/' + esc(C[k].unit) + '<br><small style="color:#8a7a5c">' + esc(C[k].asOf) + '</small></td></tr>'; }).join('');
+/* live spot prices for the metals with a public market (game-api → gold-api.com), replacing the reference table */
+(function () {
+  var base = ((window.RUNTIME_CONFIG || {}).GAME_API || ((window.RUNTIME_CONFIG || {}).SUPABASE_URL || '') + '/functions/v1/game-api');
+  fetch(base + '/mineral-prices').then(function (r) { return r.json(); }).then(function (d) {
+    var px = (d && d.prices) || {}; var map = { au: 'gold', ag: 'silver', cu: 'copper' };
+    Object.keys(map).forEach(function (k) { var m = px[map[k]]; if (m && m.live && C[k]) { C[k].price = m.price; C[k].asOf = (m.updatedAt || d.asOf || '').slice(0, 10) + ' live'; } });
+    if (px.platinum && px.platinum.live && C.pgm) { C.pgm.price = px.platinum.price; C.pgm.alt = px.palladium && px.palladium.live ? 'Pd $' + Math.round(px.palladium.price).toLocaleString() + '/oz' : C.pgm.alt; C.pgm.asOf = (px.platinum.updatedAt || '').slice(0, 10) + ' live'; }
+    var t = document.getElementById('px'); if (t) t.innerHTML = Object.keys(C).filter(function (k) { return C[k].price != null; }).map(function (k) {
+      return '<tr><td><span class="dot" style="background:' + C[k].color + '"></span>' + esc(C[k].name) + '</td><td><span class="price">' + money(C[k].price) + '</span>/' + esc(C[k].unit) + '<br><small style="color:#8a7a5c">' + esc(C[k].asOf || '') + '</small></td></tr>'; }).join('');
+    if (typeof renderSel === 'function') renderSel();
+  }).catch(function () {});
+})();
+var TG = [['minerals', '💎 Mineral & gem localities'], ['realSun', '☀️ Real day / night'], ['clouds', '☁️ Clouds'], ['borders', '🗺️ Borders'], ['labels', '🏷️ Labels'], ['spin', '🔄 Auto-spin']];
+function syncToggles() { document.getElementById('tg').innerHTML = TG.map(function (t) { return '<label><input type="checkbox" data-k="' + t[0] + '"' + (opts[t[0]] ? ' checked' : '') + '>' + t[1] + '</label>'; }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#tg input'), function (inp) { inp.onchange = function () { opts[inp.dataset.k] = inp.checked; applyOpts(); }; }); }
+function applyOpts() { if (typeof applyMinFilter === 'function') applyMinFilter(); earthU.realSun.value = opts.realSun ? 1 : 0; clouds.visible = opts.clouds; if (borders) borders.visible = opts.borders; amb.intensity = opts.realSun ? 0.35 : 0.9; }
+syncToggles(); applyOpts();
+
+var STATUS = { A: 'Producing', D: 'In development', H: 'Historic', C: 'Closed' };
+function renderSel() {
+  var card = document.getElementById('selCard'), h = '';
+  if (selMin >= 0) { var gm = MG[selMin];
+    h += '<div class="row" style="justify-content:space-between"><b style="font:800 15px Georgia,serif;color:' + (gm.famous ? '#ffd86b' : '#7ff0dc') + '">💎 ' + esc(gm.place) + '</b><button class="btn sm" id="selX">✕</button></div>'
+      + '<div class="kv"><b>Coordinates</b><span>' + fmtLL(gm.lat, gm.lng) + '</span><b>Found here</b><span>' + gm.items.length + ' mineral' + (gm.items.length > 1 ? 's' : '') + (gm.famous ? ' · ' + gm.famous + ' famous-locality specimen' + (gm.famous > 1 ? 's' : '') : '') + '</span></div>'
+      + '<div class="list" style="max-height:34vh">' + minListHtml(gm) + '</div>'
+      + '<div class="row" style="margin-top:8px"><a class="btn gold" href="index.html?lat=' + gm.lat.toFixed(4) + '&lng=' + gm.lng.toFixed(4) + '&z=12">⛏️ Claim map</a><button class="btn cyan" id="addStop">＋ Trip</button>'
+      + '<a class="btn" target="_blank" rel="noopener" href="gem-atlas.html?near=' + gm.lat.toFixed(3) + ',' + gm.lng.toFixed(3) + '">📖 Atlas: minerals near here</a></div>';
+  } else if (sel >= 0) {
+    var d = DEP[sel];
+    h += '<div class="row" style="justify-content:space-between"><b style="font:800 15px Georgia,serif;color:#ffd86b">' + esc(d.n) + '</b><button class="btn sm" id="selX">✕</button></div>' +
+      '<div style="margin-top:3px"><span class="tag ' + d.s + '">' + STATUS[d.s] + '</span>' + (d.sig === 3 ? '<span class="tag" style="background:#3d3210;color:#ffd86b">World-class</span>' : '') + '</div>' +
+      '<div class="kv"><b>Location</b><span>' + esc(d.r ? d.r + ', ' : '') + esc(d.c) + '</span>' +
+      '<b>Coordinates</b><span>' + fmtLL(d.lat, d.lng) + (d.d ? ' <small style="color:#8a7a5c">(district centre)</small>' : '') + '</span>' +
+      '<b>Minerals</b><span>' + esc(d.m) + '</span><b>Deposit type</b><span>' + esc(d.t) + '</span>' +
+      d.k.filter(function (k) { return priceTxt(k); }).map(function (k) { return '<b>' + esc(C[k].name.split(' /')[0]) + '</b><span class="price">' + esc(priceTxt(k)) + '</span>'; }).join('') +
+      '</div><div class="sub" style="color:#d8c8a0">' + esc(d.note) + '</div>' +
+      '<div class="row" style="margin-top:9px">' +
+      '<a class="btn gold" href="index.html?lat=' + d.lat + '&lng=' + d.lng + '&z=13">⛏️ Claim map</a>' +
+      '<button class="btn cyan" id="addStop">＋ Trip</button>' +
+      '<button class="btn" id="mdNear">🔎 Mindat nearby</button>' +
+      '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/@' + d.lat + ',' + d.lng + ',' + (d.d ? 10 : 14) + 'z/data=!3m1!1e3">🛰️ Satellite</a></div>';
+  } else if (selPoint) {
+    var p = selPoint;
+    h += '<div class="row" style="justify-content:space-between"><b style="font:800 15px Georgia,serif;color:#9fe6ff">' + (p.loc ? esc(p.loc.name) : '📍 ' + fmtLL(p.lat, p.lng)) + '</b><button class="btn sm" id="selX">✕</button></div>' +
+      '<div class="kv"><b>Coordinates</b><span>' + fmtLL(p.lat, p.lng) + '</span><b>Country</b><span>' + esc(p.country || 'Ocean / unknown') + '</span></div>' +
+      (p.loc && p.loc.description ? '<div class="sub" style="color:#d8c8a0">' + esc(p.loc.description) + '</div>' : '') +
+      '<div class="row" style="margin-top:6px"><a class="btn gold" href="index.html?lat=' + p.lat.toFixed(5) + '&lng=' + p.lng.toFixed(5) + '&z=12">⛏️ Claim map</a><button class="btn cyan" id="addStop">＋ Trip</button>' +
+      (p.country && !p.loc ? '<button class="btn" id="mdNear">🔎 Mindat in ' + esc(p.country) + '</button>' : '') +
+      (p.loc ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.loc.url) + '">Mindat page ↗</a>' : '') + '</div>';
+    if (!p.loc) h += '<div class="sub" style="margin-top:8px">Nearest known deposits:</div>' + nearest(p.lat, p.lng, 5).map(function (x) { var d = DEP[x.i];
+      return '<div class="it" data-i="' + x.i + '"><span class="dot" style="background:' + C[d.k[0]].color + '"></span><b>' + esc(d.n) + '</b> <small>' + Math.round(x.km).toLocaleString() + ' km · ' + esc(d.m) + '</small></div>'; }).join('');
+  }
+  if ((sel >= 0 || (selPoint && !selPoint.loc)) && MG.length) { var c0 = sel >= 0 ? DEP[sel] : selPoint, nm = minNear(c0.lat, c0.lng, 60).slice(0, 4);
+    if (nm.length) h += '<div style="margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px"><b style="color:#7ff0dc;font-size:12px">💎 Atlas minerals within 60 km</b>' + nm.map(function (x) { var g = MG[x.i];
+      return '<div class="it" data-mg="' + x.i + '"><b>' + esc(g.place.split(',')[0]) + '</b> <small>' + Math.round(x.km) + ' km · ' + esc(g.items.slice(0, 5).map(function (y) { return y.name; }).join(', ')) + (g.items.length > 5 ? '…' : '') + '</small></div>'; }).join('') + '</div>'; }
+  if (mindatState) {
+    h += '<div style="margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px"><b style="color:#9fe6ff;font-size:12px">Mindat.org localities — ' + esc(mindatState.country || '') + (mindatState.txt ? ' · ' + esc(mindatState.txt) : '') + (mindatState.k && C[mindatState.k] ? ' · ' + esc(C[mindatState.k].name.split(' /')[0]) : '') + '</b>';
+    if (mindatState.loading) h += '<div class="sub">Searching Mindat…</div>';
+    else if (mindatState.error) h += '<div class="sub" style="color:#ffb0b0">' + esc(mindatState.error) + '</div>';
+    else if (!mindatState.list.length) h += '<div class="sub">No geolocated localities returned for this search.</div>';
+    else h += '<div class="list" style="max-height:24vh">' + mindatState.list.slice(0, 40).map(function (l, i) { return '<div class="it" data-loc="' + i + '"><b style="color:#bff3ff">' + esc(l.name) + '</b><br><small>' + fmtLL(l.lat, l.lng) + (l.km != null ? ' · ' + Math.round(l.km).toLocaleString() + ' km away' : '') + '</small></div>'; }).join('') + '</div>';
+    h += '</div>';
+  }
+  card.style.display = h ? 'block' : 'none'; card.innerHTML = h;
+  var x = document.getElementById('selX'); if (x) x.onclick = function () { sel = -1; selPoint = null; mindatState = null; pinGroup.clear(); pinGroup.userData.ll = null; locGroup.clear(); locHits = []; renderSel(); renderList(); };
+  var a = document.getElementById('addStop'); if (a) a.onclick = function () { if (selMin >= 0) { var gq = MG[selMin]; addStop({ name: gq.place.split(',')[0], lat: gq.lat, lng: gq.lng }); return; } if (sel >= 0) addStop({ name: DEP[sel].n, lat: DEP[sel].lat, lng: DEP[sel].lng }); else addStop({ name: selPoint.loc ? selPoint.loc.name : fmtLL(selPoint.lat, selPoint.lng), lat: selPoint.lat, lng: selPoint.lng }); document.getElementById('routeCard').open = true; };
+  var md = document.getElementById('mdNear'); if (md) md.onclick = function () {
+    if (sel >= 0) { var d = DEP[sel]; mindatNear(d.mc || d.c, d.mt || '', d.k[0], d); }
+    else if (selPoint && selPoint.country) mindatNear(MINDAT_COUNTRY[selPoint.country] || selPoint.country, '', Object.keys(F.kinds).filter(function (k) { return F.kinds[k]; })[0] || '', selPoint);
+  };
+  Array.prototype.forEach.call(card.querySelectorAll('[data-i]'), function (el) { el.onclick = function () { select(+el.dataset.i, true); }; });
+  Array.prototype.forEach.call(card.querySelectorAll('[data-mg]'), function (el) { el.onclick = function () { selectMin(+el.dataset.mg, true); }; });
+  Array.prototype.forEach.call(card.querySelectorAll('[data-loc]'), function (el) { el.onclick = function () { selectLoc(mindatState.list[+el.dataset.loc]); }; });
+}
+function renderList() {
+  var vis = DEP.map(function (d, i) { return i; }).filter(function (i) { return visible(DEP[i]); });
+  document.getElementById('listCount').textContent = '(' + vis.length + ')';
+  document.getElementById('list').innerHTML = vis.sort(function (a, b) { return (DEP[b].sig - DEP[a].sig) || DEP[a].n.localeCompare(DEP[b].n); }).map(function (i) { var d = DEP[i];
+    return '<div class="it' + (i === sel ? ' sel' : '') + '" data-j="' + i + '"><span class="dot" style="background:' + C[d.k[0]].color + '"></span><b>' + esc(d.n) + '</b> <span class="tag ' + d.s + '">' + STATUS[d.s] + '</span><br><small>' + esc(d.c) + ' · ' + esc(d.m) + '</small></div>'; }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#list [data-j]'), function (el) { el.onclick = function () { select(+el.dataset.j, true); }; });
+}
+function renderRoute() {
+  var tot = 0; for (var i = 1; i < route.length; i++) tot += km(route[i - 1], route[i]);
+  document.getElementById('routeCount').textContent = route.length ? '(' + route.length + ' stops · ' + Math.round(tot).toLocaleString() + ' km)' : '';
+  var h = route.length ? route.map(function (s, i) { var leg = i ? km(route[i - 1], s) : 0;
+    return '<div class="it" data-r="' + i + '"><b>' + (i + 1) + '. ' + esc(s.name) + '</b> <button class="btn sm" data-del="' + i + '" style="float:right">✕</button><br><small>' + fmtLL(s.lat, s.lng) + (i ? ' · +' + Math.round(leg).toLocaleString() + ' km (' + Math.round(leg * 0.621).toLocaleString() + ' mi)' : ' · start') + '</small></div>'; }).join('') : '<div class="sub" style="margin-top:6px">Add deposits or any point with “＋ Trip” to plan a prospecting route. Distances are great-circle (as the crow flies).</div>';
+  if (route.length > 1) h += '<div class="row" style="margin-top:8px"><a class="btn cyan" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/' + route.map(function (s) { return s.lat.toFixed(5) + ',' + s.lng.toFixed(5); }).join('/') + '">🚗 Directions ↗</a><button class="btn" id="rClear">Clear</button></div><div class="sub" style="margin-top:4px">Total ' + Math.round(tot).toLocaleString() + ' km · ' + Math.round(tot * 0.621).toLocaleString() + ' mi</div>';
+  var el = document.getElementById('route'); el.innerHTML = h;
+  Array.prototype.forEach.call(el.querySelectorAll('[data-del]'), function (b) { b.onclick = function (ev) { ev.stopPropagation(); route.splice(+b.dataset.del, 1); drawRoute(); renderRoute(); }; });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-r]'), function (b) { b.onclick = function () { var s = route[+b.dataset.r]; flyTo(s.lat, s.lng); }; });
+  var c = document.getElementById('rClear'); if (c) c.onclick = function () { route = []; drawRoute(); renderRoute(); };
+}
+renderList(); renderRoute(); renderSel();
+window.TMGlobe = { selectMin: selectMin, minerals: MG, flyTo: flyTo };
+
+/* deep link: globe.html?lat=..&lng=.. */
+(function () { var q = new URLSearchParams(location.search), la = parseFloat(q.get('lat')), ln = parseFloat(q.get('lng'));
+  if (isFinite(la) && isFinite(ln)) { cam.lat = la; cam.lng = ln; cam.dist = 2.2; opts.spin = false; syncToggles(); selectPoint(la, ln); }
+  else { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(function (p) { if (!goal && opts.spin) { cam.lat = p.coords.latitude; cam.lng = p.coords.longitude; } }, function () {}, { timeout: 4000, maximumAge: 3600000 }); } catch (_) {} } })();
+
+/* ── loop ── */
+function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+var lastSun = -1e9, t0 = performance.now();
+(function loop(now) {
+  requestAnimationFrame(loop);
+  var dt = Math.min(0.05, (now - t0) / 1000 || 0.016); t0 = now;
+  if (goal) { var dl = ((goal.lng - cam.lng + 540) % 360) - 180; cam.lng += dl * 0.08; cam.lat += (goal.lat - cam.lat) * 0.08; cam.dist += (goal.dist - cam.dist) * 0.08;
+    if (Math.abs(dl) < 0.05 && Math.abs(goal.lat - cam.lat) < 0.05 && Math.abs(goal.dist - cam.dist) < 0.005) goal = null; }
+  else if (!pointers.size) {
+    if (Math.abs(vel.lng) + Math.abs(vel.lat) > 0.01) { cam.lng += vel.lng * 0.9 * dt * 4; cam.lat = Math.max(-85, Math.min(85, cam.lat + vel.lat * 0.9 * dt * 4)); vel.lng *= 0.9; vel.lat *= 0.9; }
+    else if (opts.spin) cam.lng -= dt * 3.2;
+  }
+  if (now - lastSun > 10000) { lastSun = now; var s = subsolar(new Date()); var sd = vec(s.lat, s.lng, 1).normalize(); earthU.sunDir.value.copy(sd); sunLight.position.copy(sd.clone().multiplyScalar(10)); }
+  if (!opts.realSun) sunLight.position.copy(camera.position);
+  clouds.rotation.y += dt * 0.004;
+  var pulse = 1 + Math.sin(now * 0.006) * 0.35;
+  markers.forEach(function (m, i) { var s = (i === sel ? 1.8 * pulse : i === hovered ? 1.5 : 1) * Math.max(0.55, Math.min(1.25, (cam.dist - 1) * 0.75)); m.head.scale.setScalar(s); m.ring.scale.setScalar(s); });
+  placeCamera();
+  renderer.render(scene, camera);
+  updateLabels();
+})(performance.now());
+})();
+</script>
+</body>
+</html>
